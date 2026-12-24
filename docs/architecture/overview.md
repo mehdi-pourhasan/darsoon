@@ -49,8 +49,9 @@ darsoon/
   apps/web
   apps/admin
   apps/api
-  .agents/skills
-  .cursor/skills
+  .agents/skills/next
+  .agents/skills/vercel
+  .agents/skills/dotnet
 ```
 
 ## Principles

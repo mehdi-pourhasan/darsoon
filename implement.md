@@ -48,6 +48,7 @@ Product specs:
 | Yalda | Out of scope |
 | Google login | Later |
 | Docs | `implement.md` is the living status file; complete specs live in `docs/` |
+| Skills | All vendored skills live under `.agents/skills/{next,vercel,dotnet}/` |
 
 Full grill record: [`docs/decisions/locked.md`](docs/decisions/locked.md).
 
@@ -70,8 +71,9 @@ darsoon/
   apps/web
   apps/admin
   apps/api
-  .agents/skills
-  .cursor/skills
+  .agents/skills/next
+  .agents/skills/vercel
+  .agents/skills/dotnet
 ```
 
 ## Architecture
@@ -125,7 +127,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Local Postgres host port is `5433` because `5432` is already used on this machine. Docker networking still uses `postgres:5432`.
 - BFF stores the API Identity cookie, including chunks, in a base64url httpOnly Next cookie and forwards the decoded Cookie header to the API.
 - Account and admin dashboard pages set `instant = false` so cookie/API reads work with Cache Components.
-- Vendored Next.js, Vercel, and relevant .NET skills. Blazor/MAUI/WinForms skills are excluded.
+- Vendored Next.js, Vercel, and relevant .NET skills under `.agents/skills/`. Blazor/MAUI/WinForms skills are excluded.
 - `AGENTS.md`, `GLOSSARY.md`, README, env examples.
 - Complete documentation set under `docs/`.
 

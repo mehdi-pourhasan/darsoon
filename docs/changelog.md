@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — unified agent skills
+
+- Moved all vendored skills into `.agents/skills/next/`, `.agents/skills/vercel/`, and `.agents/skills/dotnet/`.
+- Removed the separate `.cursor/skills` tree.
+- Updated `AGENTS.md`, `implement.md`, `docs/skills.md`, `docs/architecture/overview.md`, `docs/decisions/locked.md`, and `docs/README.md` to the new paths.
+
 ## 2026-12-24 — documentation set
 
 - Added `docs/` as the complete product, architecture, API, phase, and operations record.

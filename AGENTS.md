@@ -15,8 +15,9 @@ This repository is a Next.js + .NET monorepo:
 
 Skills:
 
-- Next.js and Vercel: `.agents/skills/`
-- .NET: `.cursor/skills/`
+- Next.js: `.agents/skills/next/`
+- Vercel: `.agents/skills/vercel/`
+- .NET: `.agents/skills/dotnet/`
 
 Documentation rules:
 

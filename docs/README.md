@@ -72,7 +72,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 
 | Doc | Purpose |
 | --- | --- |
-| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q41 |
+| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q42 |
 | [changelog.md](changelog.md) | Written change log |
 | [known-issues.md](known-issues.md) | Current limitations and false alarms |
 | [skills.md](skills.md) | Vendored Next, Vercel, and .NET skills |
