@@ -43,6 +43,7 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q39 | `implement.md` is the living agent log and is updated after every change. |
 | Q40/Q41 | Plan accepted. Phase 0 skeleton built, committed, and pushed to `main`. |
 | Q42 | All vendored skills live under `.agents/skills/`, grouped as `next`, `vercel`, and `dotnet`. Cursor discovers them there recursively. |
+| Q43 | New or changed Next.js features follow vendored `nextjs-app-architecture`, adapted to the BFF and .NET API. SOLID, DRY, and single source of truth are required development rules. |
 
 ## Content correction after Q1/Q11
 

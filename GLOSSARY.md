@@ -16,3 +16,4 @@
 - **Admin**: Operations role. Required to enter `apps/admin`.
 - **BFF**: Next.js route handlers that keep API cookies off the browser.
 - **IFileStorage**: Upload abstraction. Local disk now, cloud later.
+- **Single source of truth**: Product data lives in PostgreSQL through the .NET API. Next, URL, and client UI state do not become a second copy of that data.

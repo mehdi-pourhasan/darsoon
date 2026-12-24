@@ -63,3 +63,5 @@ darsoon/
 - User uploads never go in `public/` or git
 - Fake seed data only
 - Later features land on branches, then merge to `main`
+- Next.js feature work follows [`frontend-rules.md`](frontend-rules.md) and `nextjs-app-architecture`
+- SOLID, DRY, and a single source of truth in the API

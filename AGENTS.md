@@ -6,6 +6,7 @@ Then read:
 
 1. `GLOSSARY.md` for domain terms
 2. `docs/README.md` for the full documentation map
+3. `docs/architecture/frontend-rules.md` before any Next.js change
 
 This repository is a Next.js + .NET monorepo:
 
@@ -13,9 +14,21 @@ This repository is a Next.js + .NET monorepo:
 - `apps/admin` separate admin app
 - `apps/api` ASP.NET Core API
 
+## Required development rules
+
+These rules apply to every later development stage.
+
+- Follow `docs/architecture/frontend-rules.md`.
+- Follow `.agents/skills/next/nextjs-app-architecture/SKILL.md` for every new or changed Next.js feature.
+- Product docs, locked decisions, and Darsikhoon architecture win when a generic skill conflicts with the BFF, API, or business-rule boundary.
+- Apply SOLID as module boundaries: pages compose, features own reads, API owns business rules, Next depends on API contracts.
+- Keep one source of truth. Product data lives in PostgreSQL through the .NET API. Do not mirror it into a client store.
+- Keep DRY. Shared session, i18n, and UI code is written once per app. Price and tax math stay in .NET.
+
 Skills:
 
 - Next.js: `.agents/skills/next/`
+- Next.js architecture, required for feature work: `.agents/skills/next/nextjs-app-architecture/`
 - Vercel: `.agents/skills/vercel/`
 - .NET: `.agents/skills/dotnet/`
 

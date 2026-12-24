@@ -15,3 +15,5 @@ Phase 0 is on `main`. Every later item should land on a feature branch, then mer
 | 8 | [08-payments.md](08-payments.md) | Rial, PayPal, crypto |
 
 Each phase doc lists scope, done criteria, and files that usually change. Update `implement.md` when a phase ships.
+
+Every later Next.js change follows [`../architecture/frontend-rules.md`](../architecture/frontend-rules.md) and the vendored `nextjs-app-architecture` skill.

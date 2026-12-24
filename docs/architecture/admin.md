@@ -35,3 +35,5 @@ Local separate port now. Separate Vercel project. Later `admin.<domain>`.
 ## Later operations
 
 Tutor applications, users, courses, packages, payouts, content, workshops. See `docs/phases/05-admin.md`.
+
+New or changed admin features follow [`frontend-rules.md`](frontend-rules.md) and `nextjs-app-architecture`. Refine remains the admin data layer against the admin BFF.

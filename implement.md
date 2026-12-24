@@ -49,6 +49,8 @@ Product specs:
 | Google login | Later |
 | Docs | `implement.md` is the living status file; complete specs live in `docs/` |
 | Skills | All vendored skills live under `.agents/skills/{next,vercel,dotnet}/` |
+| Next architecture | New or changed Next features follow `nextjs-app-architecture` and `docs/architecture/frontend-rules.md` |
+| Frontend principles | SOLID module boundaries, DRY shared code, and a single source of truth in the .NET API |
 
 Full grill record: [`docs/decisions/locked.md`](docs/decisions/locked.md).
 
@@ -80,9 +82,12 @@ darsoon/
 
 Details: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
+Frontend rules: [`docs/architecture/frontend-rules.md`](docs/architecture/frontend-rules.md).
+
 Frontend:
 
 - `apps/web` and `apps/admin` use Next.js App Router and `src/proxy.ts` for `next-intl`.
+- New or changed Next features follow `.agents/skills/next/nextjs-app-architecture/SKILL.md`.
 - Default locale `fa` with `localePrefix: as-needed`.
 - BFF route handlers store the API Identity cookie in a Next httpOnly cookie and forward it to the API.
 - Web cookie: `darsikhoon.session`. Admin cookie: `darsikhoon.admin.session`.
@@ -128,6 +133,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - BFF stores the API Identity cookie, including chunks, in a base64url httpOnly Next cookie and forwards the decoded Cookie header to the API.
 - Account and admin dashboard pages set `instant = false` so cookie/API reads work with Cache Components.
 - Vendored Next.js, Vercel, and relevant .NET skills under `.agents/skills/`. Blazor/MAUI/WinForms skills are excluded.
+- Vendored `nextjs-app-architecture` and locked SOLID, DRY, and single-source-of-truth rules for later Next work.
 - `AGENTS.md`, `GLOSSARY.md`, README, env examples.
 - Complete documentation set under `docs/`.
 
@@ -172,6 +178,7 @@ Future entities: User, Payer, Learner, Tutor, TutorProfile, Category, Topic, Cou
 ## Agent rules
 
 - Read this file first, then `docs/README.md`.
+- Follow `docs/architecture/frontend-rules.md` and `.agents/skills/next/nextjs-app-architecture/SKILL.md` for Next.js work.
 - Keep original Darsikhoon content.
 - Do not put user uploads in `public/`.
 - Update this file and `docs/changelog.md` after every change.

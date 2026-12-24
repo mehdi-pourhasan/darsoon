@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — Next architecture and frontend rules
+
+- Vendored `nextjs-app-architecture` under `.agents/skills/next/`.
+- Added `docs/architecture/frontend-rules.md` as the required Next.js development rules.
+- Locked SOLID, DRY, and single-source-of-truth rules in `AGENTS.md`, `implement.md`, and `docs/decisions/locked.md`.
+- Recorded Darsikhoon adaptations: BFF writes, API reads, and business rules stay outside the Next skill examples that assume a local database.
+
 ## 2026-12-25 — unified agent skills
 
 - Moved all vendored skills into `.agents/skills/next/`, `.agents/skills/vercel/`, and `.agents/skills/dotnet/`.

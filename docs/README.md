@@ -9,7 +9,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 1. [`../implement.md`](../implement.md) — living status, locked decisions, what is built
 2. [`../GLOSSARY.md`](../GLOSSARY.md) — domain terms
 3. Product docs — what Darsikhoon must become
-4. Architecture and API docs — how the code is shaped
+4. Architecture and API docs — how the code is shaped, including [`architecture/frontend-rules.md`](architecture/frontend-rules.md)
 5. Phase docs — what to build next
 6. Operations docs — how to run, test, and deploy
 
@@ -29,6 +29,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 | Doc | Purpose |
 | --- | --- |
 | [architecture/overview.md](architecture/overview.md) | Monorepo shape and runtime topology |
+| [architecture/frontend-rules.md](architecture/frontend-rules.md) | Required Next.js architecture, SOLID, DRY, and source of truth |
 | [architecture/web.md](architecture/web.md) | Public Next.js app |
 | [architecture/admin.md](architecture/admin.md) | Separate admin Next.js app |
 | [architecture/api.md](architecture/api.md) | .NET 10 layers, packages, conventions |
@@ -72,7 +73,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 
 | Doc | Purpose |
 | --- | --- |
-| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q42 |
+| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q43 |
 | [changelog.md](changelog.md) | Written change log |
 | [known-issues.md](known-issues.md) | Current limitations and false alarms |
 | [skills.md](skills.md) | Vendored Next, Vercel, and .NET skills |

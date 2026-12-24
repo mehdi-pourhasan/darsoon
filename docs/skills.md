@@ -21,6 +21,9 @@ Cursor discovers skill folders recursively under `.agents/skills/`. Category fol
 - `next-cache-components-optimizer`
 - `next-partial-prefetching-adoption`
 - `next-partial-prefetching-optimizer`
+- `nextjs-app-architecture` — required for every new or changed Next.js feature
+
+Source: [aurorascharff/nextjs-app-architecture-skill](https://github.com/aurorascharff/nextjs-app-architecture-skill), MIT, vendored at commit `e2b1bdd`. Project adaptations live in [`architecture/frontend-rules.md`](architecture/frontend-rules.md).
 
 ## Vercel (`.agents/skills/vercel/`)
 
@@ -43,4 +46,4 @@ Relevant ASP.NET, EF, test, MSBuild, and upgrade skills are vendored. Blazor con
 
 `mtp-hot-reload` has no `SKILL.md`; it points at `../dotnet-test-runner/SKILL.md`.
 
-Open a skill body only when the current task needs it.
+Open a skill body when the current task needs it. `nextjs-app-architecture` is required for Next.js feature work, not only for audits.

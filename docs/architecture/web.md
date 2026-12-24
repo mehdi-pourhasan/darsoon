@@ -47,6 +47,8 @@ Browser forms post to `/api/auth/*`, never directly to the API.
 
 Phase 0 uses a simple original Darsikhoon skeleton, not a finished visual system. Later pages should stay changeable and aligned with App Router.
 
+New or changed web features follow [`frontend-rules.md`](frontend-rules.md) and `nextjs-app-architecture`. Feature folders go under `src/features/`.
+
 ## Scripts
 
 - `npm run dev` — port 3000
