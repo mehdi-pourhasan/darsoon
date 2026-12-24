@@ -1,22 +1,33 @@
 # implement.md
 
-Living implementation log for Darsikhoon. Agents must read this file first and update it after every skeleton, feature, infrastructure change, or decision.
+Living implementation log for Darsikhoon. Agents must read this file first and update it after every skeleton, feature, infrastructure change, decision, or documentation change.
+
+Full documentation map: [`docs/README.md`](docs/README.md).
 
 ## Product
 
-Darsikhoon (درسخون) is an online private-tutoring marketplace. Structure, pages, roles, and business rules are rebuilt from the public Darsoon flow. Brand, copy, photos, bios, blog posts, and visual identity are original. Darsoon assets are not copied.
+Darsikhoon (درسخون) is an online private-tutoring marketplace. Structure, pages, roles, and business rules are rebuilt from a public tutoring-marketplace flow. Brand, copy, photos, bios, blog posts, and visual identity are original. Third-party assets are not copied.
 
 Current public domains: `*.vercel.app`. Future custom domain and `admin.<domain>` come later.
+
+Product specs:
+
+- [`docs/product/overview.md`](docs/product/overview.md)
+- [`docs/product/pages-and-routes.md`](docs/product/pages-and-routes.md)
+- [`docs/product/roles.md`](docs/product/roles.md)
+- [`docs/product/flows.md`](docs/product/flows.md)
+- [`docs/product/business-rules.md`](docs/product/business-rules.md)
+- [`docs/product/catalog-and-content.md`](docs/product/catalog-and-content.md)
 
 ## Locked decisions
 
 | Topic | Decision |
 | --- | --- |
 | Phase 0 | Runnable skeleton only |
-| Repo | Separate monorepo at `Desktop/darsoon`, not Mohaymen WebUI |
+| Repo | Separate monorepo at `Desktop/darsoon`, not another local workspace |
 | Frontend | Next.js 16.5.3, App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, npm |
 | Locale | Default `fa` unprefixed, English at `/en`, URLs stay English |
-| Backend | .NET 10, Reactivities-inspired layering with stricter production boundaries |
+| Backend | .NET 10, layered API with production boundaries |
 | Database | PostgreSQL |
 | Auth path | BFF in Next, httpOnly cookies, browser talks only to Next |
 | Skeleton auth | ASP.NET Identity email/password |
@@ -26,20 +37,23 @@ Current public domains: `*.vercel.app`. Future custom domain and `admin.<domain>
 | Static files | `public/` |
 | User uploads | `IFileStorage`; Local volume first, cloud later without changing upload API |
 | Skeleton email | MailHog |
-| API production host | Docker now, Azure later |
+| API production host | Docker now, production host later |
 | Vercel | Two projects, Root Directory `apps/web` and `apps/admin` |
 | Until public API | Vercel shows skeleton/empty states; full stack stays local Docker |
 | Git | Skeleton on `main`; later features on branches |
-| Blog | Infrastructure later, no Darsoon articles |
+| Blog | Infrastructure later, no imported third-party articles |
 | Workshops | After skeleton, fake data |
 | Seed | Fake data only |
-| Payments | Out of current scope |
+| Payments | Out of current scope; later rial / PayPal / crypto |
 | Yalda | Out of scope |
 | Google login | Later |
+| Docs | `implement.md` is the living status file; complete specs live in `docs/` |
+
+Full grill record: [`docs/decisions/locked.md`](docs/decisions/locked.md).
 
 ## Domain terms
 
-See `GLOSSARY.md`.
+See [`GLOSSARY.md`](GLOSSARY.md).
 
 ## Repository layout
 
@@ -50,6 +64,8 @@ darsoon/
   GLOSSARY.md
   README.md
   docker-compose.yml
+  .env.example
+  docs/
   .github/workflows/ci.yml
   apps/web
   apps/admin
@@ -60,13 +76,18 @@ darsoon/
 
 ## Architecture
 
+Details: [`docs/architecture/overview.md`](docs/architecture/overview.md).
+
 Frontend:
 
 - `apps/web` and `apps/admin` use Next.js App Router and `src/proxy.ts` for `next-intl`.
 - Default locale `fa` with `localePrefix: as-needed`.
 - BFF route handlers store the API Identity cookie in a Next httpOnly cookie and forward it to the API.
+- Web cookie: `darsikhoon.session`. Admin cookie: `darsikhoon.admin.session`.
+- API cookie: `darsikhoon.auth`, including chunks `darsikhoon.authC*`.
+- Next stores the decoded Cookie header as base64url.
 
-Backend layers:
+Backend layers as shipped:
 
 ```text
 Api            -> Application, Infrastructure
@@ -84,10 +105,15 @@ Skeleton API:
 - Identity cookie `darsikhoon.auth`
 - EF Core + PostgreSQL + migrations
 - `IFileStorage` Local
+- `POST /api/files` authenticated upload
+- `GET /api/admin/tutors` empty list
 - OpenAPI + Scalar in Development
-- SMTP to MailHog
+- SMTP to MailHog through `System.Net.Mail.SmtpClient`
 
 Contracts: DTOs not entities, FluentValidation, ProblemDetails, `DateTimeOffset`. MediatR is pinned to 12.5.0 (Apache-2.0). Later MediatR versions require a commercial/community license key.
+
+Current API: [`docs/api/current.md`](docs/api/current.md).  
+Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 
 ## Phase 0 implemented
 
@@ -101,12 +127,19 @@ Contracts: DTOs not entities, FluentValidation, ProblemDetails, `DateTimeOffset`
 - Account and admin dashboard pages set `instant = false` so cookie/API reads work with Cache Components.
 - Vendored Next.js, Vercel, and relevant .NET skills. Blazor/MAUI/WinForms skills are excluded.
 - `AGENTS.md`, `GLOSSARY.md`, README, env examples.
+- Complete documentation set under `docs/`.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 
+Local URLs: web `3000`, admin `3001`, API `5001`, MailHog `8025`, Postgres host `5433`.
+
+Daily start: [`docs/operations/local-development.md`](docs/operations/local-development.md).  
+Known issues: [`docs/known-issues.md`](docs/known-issues.md).  
+Change log: [`docs/changelog.md`](docs/changelog.md).
+
 ## Remaining phases
 
-Each later item should land on a feature branch, then merge to `main`:
+Each later item should land on a feature branch, then merge to `main`. Specs: [`docs/phases/README.md`](docs/phases/README.md).
 
 1. Full auth and profile
 2. Catalog and tutor profile
@@ -117,22 +150,27 @@ Each later item should land on a feature branch, then merge to `main`:
 7. Cloud files, real email, custom domain, production API
 8. Payments (rial / PayPal / crypto)
 
-Later business rules: intro before purchase, max 3 intro requests, packages 1/5/12/20, group class, tutor session logging, tutor payout.
+Later business rules: intro before purchase, max 3 intro requests, packages 1/5/12/20, group class, tutor session logging, tutor payout. Full rules: [`docs/product/business-rules.md`](docs/product/business-rules.md).
 
-Future entities: User, Payer, Learner, Tutor, TutorProfile, Category, Topic, Course, IntroRequest, Package, Session, Workshop, Post, Review, TutorApplication, Inbox.
+Future entities: User, Payer, Learner, Tutor, TutorProfile, Category, Topic, Course, CourseStudent, IntroRequest, Package, Session, Payment, TutorPayout, Gift, Coupon, ClubLedger, Reward, Redemption, Review, ProgressReport, Workshop, WorkshopRegistration, TutorApplication, Post, InboxMessage, AppConfig.
 
 ## Out of scope now
 
-- Copying Darsoon assets
+- Copying third-party assets
 - Yalda
 - Payments
-- Azure
+- Production API host / Azure
 - Google login
 - Custom domain
 
+## Manual follow-up
+
+- Import two Vercel projects with Root Directory `apps/web` and `apps/admin`.
+
 ## Agent rules
 
-- Read this file first.
+- Read this file first, then `docs/README.md`.
 - Keep original Darsikhoon content.
 - Do not put user uploads in `public/`.
-- Update this file after every change.
+- Update this file and `docs/changelog.md` after every change.
+- Do not treat chat history as the source of truth.

@@ -1,0 +1,64 @@
+# Architecture overview
+
+Darsikhoon is a monorepo at `C:\Users\m.pourhasan\Desktop\darsoon`. It is separate from any other local workspace.
+
+## Apps
+
+| App | Path | Local URL | Host later |
+| --- | --- | --- | --- |
+| Public site + payer/tutor dashboards | `apps/web` | http://localhost:3000 | Vercel, later custom domain |
+| Admin | `apps/admin` | http://localhost:3001 | Vercel, later `admin.<domain>` |
+| API | `apps/api` | http://localhost:5001 | Docker now; production host later |
+
+## Runtime topology
+
+```text
+Browser
+  -> apps/web :3000   or   apps/admin :3001
+       -> Next BFF route handlers
+            -> apps/api :5001
+                 -> PostgreSQL (host 5433 / container 5432)
+                 -> MailHog SMTP 1025
+                 -> local upload volume
+```
+
+The browser talks only to Next. Next stores the API Identity cookie in an httpOnly Next cookie and forwards it to the API.
+
+## Local processes
+
+Full local development uses three processes:
+
+1. `docker compose up` — Postgres, MailHog, API
+2. `apps/web` — `npm run dev`
+3. `apps/admin` — `npm run dev`
+
+Next apps stay outside Docker in Phase 0.
+
+## Repository layout
+
+```text
+darsoon/
+  AGENTS.md
+  implement.md
+  GLOSSARY.md
+  README.md
+  docker-compose.yml
+  .env.example
+  docs/
+  .github/workflows/ci.yml
+  apps/web
+  apps/admin
+  apps/api
+  .agents/skills
+  .cursor/skills
+```
+
+## Principles
+
+- DTOs, not entities, on the API boundary
+- FluentValidation and ProblemDetails
+- `DateTimeOffset` for timestamps
+- Price and tax math only in .NET
+- User uploads never go in `public/` or git
+- Fake seed data only
+- Later features land on branches, then merge to `main`

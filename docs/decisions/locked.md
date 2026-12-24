@@ -1,0 +1,48 @@
+# Locked decisions
+
+These answers closed the planning grill. Later changes need an explicit new decision and an `implement.md` update.
+
+| ID | Decision |
+| --- | --- |
+| Q1 | Product brand is Darsikhoon. Domain starts on Vercel, custom domain later. |
+| Q2 | Phase 0 is a runnable skeleton. Marketplace features come after. |
+| Q3 | One monorepo. Frontends on Vercel. API deployed separately. |
+| Q4 | Next App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, npm. Latest stable Next. .NET 10. Skills from day one. |
+| Q5 | Docker for local and CI. Production API host later. |
+| Q6 | PostgreSQL. |
+| Q7 | Next BFF. Auth cookie stays httpOnly. |
+| Q8 | Official Next skills, Vercel skills from the reference frontend, relevant .NET skills. No MAUI, WinForms, or Blazor. |
+| Q9 | GitHub Actions for quality. Vercel Git integration for deploy. |
+| Q10 | Payments ignored for now. Future rails: rial, PayPal, crypto. |
+| Q11 | Rebuild structure, pages, flows, and product feel. Original Darsikhoon text and images. Layout may stay close to a familiar marketplace. |
+| Q12 | Persian default, English URLs, `fa` unprefixed, English `/en`. |
+| Q13 | Skeleton auth is Identity email/password. Google later. |
+| Q14 | `fa` and `en` from day one. |
+| Q15 | Roles `Payer`, `Tutor`, `Admin` from day one. Dashboards later. |
+| Q16 | GitHub and Vercel accounts are available. |
+| Q17 | Production API later. Skeleton must run with Docker Compose. |
+| Q18 | Skeleton email uses MailHog. |
+| Q19 | Same structure and behavior; original Darsikhoon assets. Blog infrastructure later, current third-party posts not imported. |
+| Q20 | Skeleton first, then full product rebuild without copying third-party assets. |
+| Q21 | Separate from any other local Angular/.NET workspace. |
+| Q22 | First Vercel project root is `apps/web`. |
+| Q23 | Fake seed data only. |
+| Q24 | Until a public API exists, Vercel shows skeleton/empty states. Full stack stays local. |
+| Q25 | Blog infrastructure later, no imported articles. |
+| Q26 | Workshops stay, with fake data. Yalda is out. |
+| Q27 | Admin exists as a large-app structure, later `admin.<domain>`, custom UI on a free dashboard base. |
+| Q28/Q33 | Site assets in `public/`. User uploads on Docker volume first, cloud later. |
+| Q29/Q34 | Skeleton on `main`. Later features on branches, then merge. |
+| Q30 | Yalda removed. Workshops remain. |
+| Q31 | Separate `apps/admin`, separate local port, separate Vercel project. |
+| Q32 | Refine headless + custom UI, no Clerk. |
+| Q35 | Payer and tutor dashboards stay in `apps/web`. |
+| Q36 | Shared API Identity. Separate BFF per Next app. Admin login requires `Admin`. |
+| Q37 | Two Vercel projects. |
+| Q38 | Uploads only through `IFileStorage`. Local first, cloud later, same upload API. |
+| Q39 | `implement.md` is the living agent log and is updated after every change. |
+| Q40/Q41 | Plan accepted. Phase 0 skeleton built, committed, and pushed to `main`. |
+
+## Content correction after Q1/Q11
+
+An early request asked to keep third-party text and images unchanged. That copy was not placed in the repository. The locked product rule is original Darsikhoon content with rebuilt structure and behavior.
