@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Darsikhoon.Api/Darsikhoon.Api.csproj" />
+    <Project Path="src/Darsikhoon.Application/Darsikhoon.Application.csproj" />
+    <Project Path="src/Darsikhoon.Domain/Darsikhoon.Domain.csproj" />
+    <Project Path="src/Darsikhoon.Infrastructure/Darsikhoon.Infrastructure.csproj" />
+    <Project Path="src/Darsikhoon.Persistence/Darsikhoon.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Darsikhoon.Api.Tests/Darsikhoon.Api.Tests.csproj" />
+  </Folder>
+</Solution>

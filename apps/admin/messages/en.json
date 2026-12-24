@@ -1,0 +1,15 @@
+{
+  "brand": "Darsikhoon Admin",
+  "loginTitle": "Admin sign in",
+  "email": "Email",
+  "password": "Password",
+  "submitLogin": "Log in",
+  "dashboardTitle": "Admin dashboard",
+  "dashboardBody": "Tutor approval, users, courses, packages, payouts, content, and workshops arrive in the admin phase.",
+  "emptyTutors": "The tutor review list is empty.",
+  "logout": "Log out",
+  "notAdmin": "This account does not have the Admin role.",
+  "apiDown": "The local API is unavailable.",
+  "localeFa": "فارسی",
+  "localeEn": "English"
+}

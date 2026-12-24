@@ -1,0 +1,29 @@
+@host = http://localhost:5001
+
+GET {{host}}/health
+
+###
+
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "payer@darsikhoon.local",
+  "password": "ChangeMe_123",
+  "displayName": "Sample Payer",
+  "role": "Payer"
+}
+
+###
+
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@darsikhoon.local",
+  "password": "ChangeMe_Admin_123!"
+}
+
+###
+
+GET {{host}}/api/auth/me

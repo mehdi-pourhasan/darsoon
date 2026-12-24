@@ -1,0 +1,15 @@
+{
+  "brand": "درسخون ادمین",
+  "loginTitle": "ورود مدیر",
+  "email": "ایمیل",
+  "password": "رمز عبور",
+  "submitLogin": "ورود",
+  "dashboardTitle": "داشبورد ادمین",
+  "dashboardBody": "پذیرش معلم، کاربر، دوره، پکیج، تسویه، محتوا و ورکشاپ در فاز ادمین اضافه می‌شود.",
+  "emptyTutors": "فهرست معلم برای بررسی خالی است.",
+  "logout": "خروج",
+  "notAdmin": "این حساب نقش Admin ندارد.",
+  "apiDown": "API محلی در دسترس نیست.",
+  "localeFa": "فارسی",
+  "localeEn": "English"
+}
