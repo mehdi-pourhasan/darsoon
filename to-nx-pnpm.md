@@ -1,6 +1,6 @@
-# برنامه کامل مهاجرت به pnpm و Nx
+﻿# برنامه کامل مهاجرت به pnpm و Nx
 
-این فایل برنامه اجرایی است. فاز ۰ تا فاز ۶ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
+این فایل برنامه اجرایی است. فاز ۰ تا فاز ۹ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است. فاز ۱۰ و ۱۱ هنوز مانده‌اند.
 
 بعد از انجام همه تودوها باید این سه کار با هم تمام شده باشند:
 
@@ -613,32 +613,36 @@ dotnet run --project src/Darsikhoon.Api
 
 ### فاز ۷. CI
 
-- [ ] Node همان `22` بماند
-- [ ] `pnpm/action-setup` با نسخه `12.15.0` اضافه شود
-- [ ] کش به `pnpm-lock.yaml` ریشه وصل شود
-- [ ] نصب CI برابر `pnpm install --frozen-lockfile` باشد
-- [ ] job وب دیگر `working-directory: apps/web` با `npm ci` نباشد
-- [ ] job ادمین دیگر `working-directory: apps/admin` با `npm ci` نباشد
-- [ ] ترتیب lint سپس build سپس typecheck حفظ شود
-- [ ] lint رسمی CI همان `pnpm nx lint web` و `pnpm nx lint admin` باشد
+- [x] Node همان `22` بماند
+- [x] `pnpm/action-setup` با نسخه `12.15.0` اضافه شود
+- [x] کش به `pnpm-lock.yaml` ریشه وصل شود
+- [x] نصب CI برابر `pnpm install --frozen-lockfile` باشد
+- [x] job وب دیگر `working-directory: apps/web` با `npm ci` نباشد
+- [x] job ادمین دیگر `working-directory: apps/admin` با `npm ci` نباشد
+- [x] ترتیب lint سپس build سپس typecheck حفظ شود
+- [x] lint رسمی CI همان `pnpm nx lint web` و `pnpm nx lint admin` باشد
 - [ ] بعد از فاز ۱۰، CI یک گام `pnpm nx format:check --all` داشته باشد
-- [ ] job مربوط به API یا همان `dotnet restore/build/test` بماند یا بعد از restore از Nx استفاده کند
-- [ ] اگر API با Nx ساخته شد، مرحله restore حذف نشود
-- [ ] job مربوط به `docker compose config` بماند
-- [ ] در این مرحله `nx affected` اجباری نشود
+- [x] job مربوط به API یا همان `dotnet restore/build/test` بماند یا بعد از restore از Nx استفاده کند
+- [x] اگر API با Nx ساخته شد، مرحله restore حذف نشود
+- [x] job مربوط به `docker compose config` بماند
+- [x] در این مرحله `nx affected` اجباری نشود
+
+یادداشت فاز ۷: jobهای وب و ادمین از ریشه با pnpm `12.15.0` و Node `22` نصب می‌شوند و همان ترتیب lint، build، typecheck را با Nx اجرا می‌کنند. job API همان `dotnet restore/build/test` ماند، چون پلن هر دو مسیر را مجاز کرده بود. restore حذف نشد. `nx affected` اضافه نشد. گام `format:check` مال فاز ۱۰ است. معادل همین دستورها محلی، از جمله بدون کش Nx، سبز شد. اجرای واقعی GitHub Actions بعد از ساخت pull request یا پوش به `main` دیده می‌شود؛ این workflow روی پوش شاخه feature اجرا نمی‌شود.
 
 ### فاز ۸. Vercel
 
-- [ ] Root Directory هر پروژه همان `apps/web` و `apps/admin` بماند
-- [ ] Framework همان Next.js بماند
-- [ ] Production branch همان `main` بماند
-- [ ] گزینه دیدن فایل‌های بیرون از Root Directory روشن بماند تا `pnpm-lock.yaml` ریشه دیده شود
-- [ ] Vercel باید pnpm را از `packageManager` ریشه یا lockfile تشخیص دهد
-- [ ] Install Command در صورت نیاز از ریشه با pnpm باشد، مثلاً نصب workspace
-- [ ] Build Command فعلاً همان build خود اپ بماند، چون Root Directory هنوز پوشه اپ است
-- [ ] خروجی همان `.next` خود اپ بماند
-- [ ] انتقال build به `nx build web` از ریشه برای مرحله بعد بماند، چون Root Directory قفل‌شده را عوض می‌کند
-- [ ] اگر پروژه‌ها هنوز import نشده‌اند، همین تنظیم هنگام import اعمال شود
+- [x] Root Directory هر پروژه همان `apps/web` و `apps/admin` بماند
+- [x] Framework همان Next.js بماند
+- [x] Production branch همان `main` بماند
+- [x] گزینه دیدن فایل‌های بیرون از Root Directory روشن بماند تا `pnpm-lock.yaml` ریشه دیده شود
+- [x] Vercel باید pnpm را از `packageManager` ریشه یا lockfile تشخیص دهد
+- [x] Install Command در صورت نیاز از ریشه با pnpm باشد، مثلاً نصب workspace
+- [x] Build Command فعلاً همان build خود اپ بماند، چون Root Directory هنوز پوشه اپ است
+- [x] خروجی همان `.next` خود اپ بماند
+- [x] انتقال build به `nx build web` از ریشه برای مرحله بعد بماند، چون Root Directory قفل‌شده را عوض می‌کند
+- [x] اگر پروژه‌ها هنوز import نشده‌اند، همین تنظیم هنگام import اعمال شود
+
+یادداشت فاز ۸: روی این ماشین Vercel CLI نصب نیست و `.vercel` وجود ندارد. پروژه‌ها هنوز import نشده‌اند. تنظیمات لازم در `docs/operations/vercel.md` ثبت شد تا هنگام import دستی اعمال شود. Root Directory عوض نشد و build به Nx از ریشه منتقل نشد.
 
 ### فاز ۹. به‌روزرسانی مستندات و فایل‌های پروژه
 
@@ -646,14 +650,16 @@ dotnet run --project src/Darsikhoon.Api
 
 ترتیب پیشنهادی به‌روزرسانی داک بعد از سبز شدن کد:
 
-1. تصمیم‌ها: `docs/decisions/locked.md` و در صورت ساخت ADR، `docs/adr/0003-pnpm-nx-workspace.md`
-2. وضعیت زنده: `implement.md` و `docs/changelog.md`
-3. معماری: `docs/architecture/overview.md`، `web.md`، `admin.md`، `api.md`، `frontend-rules.md`
-4. عملیات: `docs/operations/local-development.md`، `ci-cd.md`، `vercel.md`، `docker.md`، در صورت نیاز `environment.md`
-5. ورودی انسان و ایجنت: `README.md`، `apps/web/README.md`، `apps/admin/README.md`، `AGENTS.md`، `GLOSSARY.md`، `docs/README.md`
-6. موارد محدود: `docs/known-issues.md`، `docs/phases/00-skeleton.md`
-7. جست‌وجوی نهایی `npm` در مستندات رسمی
-8. بعد از فاز ۱۰ و ۱۱، دستورهای Prettier و lint رسمی در `local-development.md` و `ci-cd.md` نوشته شوند
+1. [x] تصمیم‌ها: `docs/decisions/locked.md` و در صورت ساخت ADR، `docs/adr/0003-pnpm-nx-workspace.md`
+2. [x] وضعیت زنده: `implement.md` و `docs/changelog.md`
+3. [x] معماری: `docs/architecture/overview.md`، `web.md`، `admin.md`، `api.md`، `frontend-rules.md`
+4. [x] عملیات: `docs/operations/local-development.md`، `ci-cd.md`، `vercel.md`، `docker.md`، در صورت نیاز `environment.md`
+5. [x] ورودی انسان و ایجنت: `README.md`، `apps/web/README.md`، `apps/admin/README.md`، `AGENTS.md`، `GLOSSARY.md`، `docs/README.md`
+6. [x] موارد محدود: `docs/known-issues.md`، `docs/phases/00-skeleton.md`
+7. [x] جست‌وجوی نهایی `npm` در مستندات رسمی
+8. [ ] بعد از فاز ۱۰ و ۱۱، دستورهای Prettier و lint رسمی در `local-development.md` و `ci-cd.md` نوشته شوند
+
+یادداشت فاز ۹: داک‌های زنده با pnpm، Nx، CI جدید و تنظیمات Vercel هم‌تراز شدند. ADR 0003 ساخته شد. جست‌وجوی `npm install`، `npm ci` و `npm run` در مستندات رسمی مسیر اجرایی برنگرداند. اشاره‌های تاریخی در changelog، ADR و یادداشت follow-up فاز ۰ ماندند. دستورهای Prettier مال فاز ۱۰ و ۱۱ است.
 
 ### فاز ۱۰. آوردن Prettier و راه انداختن format
 
@@ -783,13 +789,13 @@ ESLint از قبل در هر دو اپ Next هست. این فاز باید lint 
 
 بعد از پیاده‌سازی باید این‌ها عوض شوند:
 
-- [ ] ردیف Frontend از `npm` به `pnpm`
-- [ ] ردیف جدید برای Nx
-- [ ] ردیف جدید: Next apps stay on the host; Compose runs Postgres, MailHog, and API
-- [ ] layout ریشه با `package.json`، `pnpm-workspace.yaml`، `pnpm-lock.yaml`، `nx.json`
-- [ ] یک بخش کوتاه مثل `pnpm and Nx` یا به‌روزرسانی Phase 0 implemented که مهاجرت زیرساخت را ثبت کند
-- [ ] دستور روزانه به `pnpm nx dev web` و `pnpm nx dev admin`
-- [ ] Agent rules اگر لازم شد بگوید نصب از ریشه است
+- [x] ردیف Frontend از `npm` به `pnpm`
+- [x] ردیف جدید برای Nx
+- [x] ردیف جدید: Next apps stay on the host; Compose runs Postgres, MailHog, and API
+- [x] layout ریشه با `package.json`، `pnpm-workspace.yaml`، `pnpm-lock.yaml`، `nx.json`
+- [x] یک بخش کوتاه مثل `pnpm and Nx` یا به‌روزرسانی Phase 0 implemented که مهاجرت زیرساخت را ثبت کند
+- [x] دستور روزانه به `pnpm nx dev web` و `pnpm nx dev admin`
+- [x] Agent rules اگر لازم شد بگوید نصب از ریشه است
 
 متن پیشنهادی ردیف Frontend:
 
@@ -822,12 +828,12 @@ darsoon/
 
 #### `docs/changelog.md`
 
-- [ ] یک ورودی جدید با تاریخ پیاده‌سازی، بالای فهرست فعلی اضافه شود
-- [ ] مهاجرت npm به pnpm نوشته شود
-- [ ] اضافه شدن Nx نوشته شود
-- [ ] حذف `package-lock.json` اپ‌ها نوشته شود
-- [ ] تغییر CI نوشته شود
-- [ ] به‌روزرسانی READMEها و داک‌های عملیات نوشته شود
+- [x] یک ورودی جدید با تاریخ پیاده‌سازی، بالای فهرست فعلی اضافه شود
+- [x] مهاجرت npm به pnpm نوشته شود
+- [x] اضافه شدن Nx نوشته شود
+- [x] حذف `package-lock.json` اپ‌ها نوشته شود
+- [x] تغییر CI نوشته شود
+- [x] به‌روزرسانی READMEها و داک‌های عملیات نوشته شود
 
 ورودی پیشنهادی:
 
@@ -842,10 +848,10 @@ darsoon/
 
 #### `docs/decisions/locked.md`
 
-- [ ] `Q4` به‌روز شود
-- [ ] `Q44` تا `Q46` اضافه شوند
-- [ ] مقدمه فایل حفظ شود: تغییر بعدی نیاز به تصمیم جدید و به‌روزرسانی `implement.md` دارد
-- [ ] بخش Content correction حفظ شود
+- [x] `Q4` به‌روز شود
+- [x] `Q44` تا `Q46` اضافه شوند
+- [x] مقدمه فایل حفظ شود: تغییر بعدی نیاز به تصمیم جدید و به‌روزرسانی `implement.md` دارد
+- [x] بخش Content correction حفظ شود
 
 #### `docs/architecture/overview.md`
 
@@ -853,11 +859,11 @@ darsoon/
 
 بعد از پیاده‌سازی:
 
-- [ ] توضیح workspace ریشه اضافه شود
-- [ ] اجرای محلی با Compose و Nx نوشته شود
-- [ ] layout ریشه به‌روز شود
-- [ ] نوشته شود Next apps stay outside Docker
-- [ ] اصول دامنه حفظ شوند
+- [x] توضیح workspace ریشه اضافه شود
+- [x] اجرای محلی با Compose و Nx نوشته شود
+- [x] layout ریشه به‌روز شود
+- [x] نوشته شود Next apps stay outside Docker
+- [x] اصول دامنه حفظ شوند
 
 متن پیشنهادی Local processes:
 
@@ -883,11 +889,11 @@ Install frontend dependencies once from the repo root with `pnpm install`. Next 
 
 بعد از پیاده‌سازی:
 
-- [ ] stack به `TypeScript, pnpm workspace` تغییر کند
-- [ ] اسکریپت‌های خود `package.json` حفظ شوند، چون Nx همان‌ها را اجرا می‌کند
-- [ ] مسیر رسمی اجرا `pnpm nx dev web` نوشته شود
-- [ ] جمله CI به pnpm/Nx تغییر کند
-- [ ] صفحات، BFF، locale و feature-folder rule حفظ شوند
+- [x] stack به `TypeScript, pnpm workspace` تغییر کند
+- [x] اسکریپت‌های خود `package.json` حفظ شوند، چون Nx همان‌ها را اجرا می‌کند
+- [x] مسیر رسمی اجرا `pnpm nx dev web` نوشته شود
+- [x] جمله CI به pnpm/Nx تغییر کند
+- [x] صفحات، BFF، locale و feature-folder rule حفظ شوند
 
 متن پیشنهادی Scripts:
 
@@ -916,19 +922,19 @@ CI runs lint, build, then typecheck, because `next-env.d.ts` is generated by the
 
 وضعیت فعلی stack یا دستور `npm` ندارد. بعد از پیاده‌سازی:
 
-- [ ] یک بخش کوتاه Scripts اضافه شود، هم‌تراز وب، با پورت `3001` و `pnpm nx dev admin`
-- [ ] جدا بودن اپ، Refine، کوکی و شرط `Admin` حفظ شود
+- [x] یک بخش کوتاه Scripts اضافه شود، هم‌تراز وب، با پورت `3001` و `pnpm nx dev admin`
+- [x] جدا بودن اپ، Refine، کوکی و شرط `Admin` حفظ شود
 
 #### `docs/architecture/api.md`
 
-- [ ] لایه‌ها، پکیج‌ها و قراردادها حفظ شوند
-- [ ] یک بند کوتاه اضافه شود: Nx discovers the `.csproj` projects. Official solution path stays `apps/api/Darsikhoon.slnx`. Restore still happens with `dotnet restore` before an Nx build that uses `--no-restore`. Local runtime stays Compose, or `dotnet run` outside Docker.
+- [x] لایه‌ها، پکیج‌ها و قراردادها حفظ شوند
+- [x] یک بند کوتاه اضافه شود: Nx discovers the `.csproj` projects. Official solution path stays `apps/api/Darsikhoon.slnx`. Restore still happens with `dotnet restore` before an Nx build that uses `--no-restore`. Local runtime stays Compose, or `dotnet run` outside Docker.
 
 #### `docs/architecture/frontend-rules.md`
 
-- [ ] قانون جدا ماندن `session.ts` وب و ادمین حفظ شود
-- [ ] ساخته شدن `packages/` به‌خاطر Nx اجباری نوشته نشود
-- [ ] یک جمله اضافه شود: frontend install and task running happen from the root pnpm/Nx workspace. App architecture rules do not change.
+- [x] قانون جدا ماندن `session.ts` وب و ادمین حفظ شود
+- [x] ساخته شدن `packages/` به‌خاطر Nx اجباری نوشته نشود
+- [x] یک جمله اضافه شود: frontend install and task running happen from the root pnpm/Nx workspace. App architecture rules do not change.
 
 #### `docs/operations/local-development.md`
 
@@ -943,14 +949,14 @@ CI runs lint, build, then typecheck, because `next-env.d.ts` is generated by the
 
 بعد از پیاده‌سازی:
 
-- [ ] پیش‌نیاز: Docker Desktop، Node.js 22، pnpm، و .NET 10 اگر API بیرون Docker اجرا شود
-- [ ] first-time setup: `pnpm install` از ریشه، بعد Compose، بعد دو دستور Nx
-- [ ] daily start: اگر lockfile عوض نشده، فقط Compose و دو دستور Nx
-- [ ] حذف `cd apps/web && npm install`
-- [ ] نکته: `pnpm install` فقط بار اول و بعد از تغییر `package.json` یا `pnpm-lock.yaml`
-- [ ] توقف Next و Compose مثل قبل بماند
-- [ ] اجرای API بیرون Docker مثل قبل بماند
-- [ ] بخش Editor می‌تواند بگوید `.nx` در صورت نیاز مخفی می‌شود
+- [x] پیش‌نیاز: Docker Desktop، Node.js 22، pnpm، و .NET 10 اگر API بیرون Docker اجرا شود
+- [x] first-time setup: `pnpm install` از ریشه، بعد Compose، بعد دو دستور Nx
+- [x] daily start: اگر lockfile عوض نشده، فقط Compose و دو دستور Nx
+- [x] حذف `cd apps/web && npm install`
+- [x] نکته: `pnpm install` فقط بار اول و بعد از تغییر `package.json` یا `pnpm-lock.yaml`
+- [x] توقف Next و Compose مثل قبل بماند
+- [x] اجرای API بیرون Docker مثل قبل بماند
+- [x] بخش Editor می‌تواند بگوید `.nx` در صورت نیاز مخفی می‌شود
 - [ ] بعد از فاز ۱۰ نوشته شود: `pnpm nx format:write` و `pnpm nx format:check --all`
 - [ ] بعد از فاز ۱۱ نوشته شود: `pnpm nx lint web` و `pnpm nx lint admin`
 
@@ -994,46 +1000,46 @@ pnpm nx dev admin
 
 #### `docs/operations/ci-cd.md`
 
-- [ ] `npm ci` حذف شود
-- [ ] نصب با `pnpm install --frozen-lockfile` از ریشه نوشته شود
-- [ ] اجرای lint/build/typecheck با `pnpm nx ...` نوشته شود
-- [ ] lint رسمی `pnpm nx lint web` و `pnpm nx lint admin` باشد
+- [x] `npm ci` حذف شود
+- [x] نصب با `pnpm install --frozen-lockfile` از ریشه نوشته شود
+- [x] اجرای lint/build/typecheck با `pnpm nx ...` نوشته شود
+- [x] lint رسمی `pnpm nx lint web` و `pnpm nx lint admin` باشد
 - [ ] بعد از فاز ۱۰، `pnpm nx format:check --all` در CI نوشته شود
-- [ ] ترتیب build قبل از typecheck حفظ شود
-- [ ] job مربوط به API و compose حفظ شود
-- [ ] Deploy و عدم استفاده از Vercel CLI Action حفظ شود
+- [x] ترتیب build قبل از typecheck حفظ شود
+- [x] job مربوط به API و compose حفظ شود
+- [x] Deploy و عدم استفاده از Vercel CLI Action حفظ شود
 
 #### `docs/operations/vercel.md`
 
-- [ ] Root Directory فعلاً حفظ شود
-- [ ] جمله `Do not set Root Directory to the repo root` فعلاً حفظ شود
-- [ ] اضافه شود که lockfile رسمی `pnpm-lock.yaml` ریشه است
-- [ ] اضافه شود که Vercel باید فایل‌های بیرون Root Directory را ببیند
-- [ ] Framework و branch عوض نشوند
-- [ ] وضعیت import دستی حفظ شود
+- [x] Root Directory فعلاً حفظ شود
+- [x] جمله `Do not set Root Directory to the repo root` فعلاً حفظ شود
+- [x] اضافه شود که lockfile رسمی `pnpm-lock.yaml` ریشه است
+- [x] اضافه شود که Vercel باید فایل‌های بیرون Root Directory را ببیند
+- [x] Framework و branch عوض نشوند
+- [x] وضعیت import دستی حفظ شود
 
 #### `docs/operations/docker.md`
 
-- [ ] سرویس‌ها، پورت‌ها و volumeها عوض نشوند
-- [ ] یک جمله اضافه شود: Next apps are not Compose services. Start them on the host with `pnpm nx dev web` and `pnpm nx dev admin`.
+- [x] سرویس‌ها، پورت‌ها و volumeها عوض نشوند
+- [x] یک جمله اضافه شود: Next apps are not Compose services. Start them on the host with `pnpm nx dev web` and `pnpm nx dev admin`.
 
 #### `docs/operations/environment.md`
 
-- [ ] متغیرهای env عوض نشوند
-- [ ] اگر لازم شد نوشته شود: Next env files stay in `apps/web` and `apps/admin`. Running from the repo root with Nx does not move those files.
+- [x] متغیرهای env عوض نشوند
+- [x] اگر لازم شد نوشته شود: Next env files stay in `apps/web` and `apps/admin`. Running from the repo root with Nx does not move those files.
 
 #### `README.md` ریشه
 
-- [ ] First start و Daily start به `pnpm install` و `pnpm nx dev` تغییر کند
-- [ ] پیش‌نیاز pnpm اضافه شود
-- [ ] توضیح Vercel فعلاً با Root Directory فعلی بماند
-- [ ] Seed admin و پورت Postgres `5433` حفظ شود
+- [x] First start و Daily start به `pnpm install` و `pnpm nx dev` تغییر کند
+- [x] پیش‌نیاز pnpm اضافه شود
+- [x] توضیح Vercel فعلاً با Root Directory فعلی بماند
+- [x] Seed admin و پورت Postgres `5433` حفظ شود
 
 #### `apps/web/README.md`
 
-- [ ] `npm install` و `npm run dev` حذف شود
-- [ ] نوشته شود نصب از ریشه است
-- [ ] اجرای محلی `pnpm nx dev web`
+- [x] `npm install` و `npm run dev` حذف شود
+- [x] نوشته شود نصب از ریشه است
+- [x] اجرای محلی `pnpm nx dev web`
 
 متن پیشنهادی:
 
@@ -1050,59 +1056,59 @@ pnpm nx dev web
 
 #### `apps/admin/README.md`
 
-- [ ] همان تغییر README وب، با `pnpm nx dev admin` و حفظ seed admin
+- [x] همان تغییر README وب، با `pnpm nx dev admin` و حفظ seed admin
 
 #### `AGENTS.md`
 
-- [ ] monorepo بودن حفظ شود
-- [ ] اضافه شود که workspace با pnpm و Nx است و نصب از ریشه انجام می‌شود
-- [ ] قانون به‌روزرسانی `implement.md` و changelog حفظ شود
-- [ ] قانون DRY مربوط به session جدا حفظ شود
-- [ ] مسیر skillها حفظ شود
+- [x] monorepo بودن حفظ شود
+- [x] اضافه شود که workspace با pnpm و Nx است و نصب از ریشه انجام می‌شود
+- [x] قانون به‌روزرسانی `implement.md` و changelog حفظ شود
+- [x] قانون DRY مربوط به session جدا حفظ شود
+- [x] مسیر skillها حفظ شود
 
 #### `docs/README.md`
 
-- [ ] جدول تصمیم‌ها از `Q1–Q43` به بازه جدید بعد از `Q46` تغییر کند
-- [ ] اگر ADR 0003 ساخته شد، در جدول Reference لینک شود
-- [ ] سند عملیات جدید اجباری نیست. همان سندهای فعلی کافی‌اند اگر دقیق به‌روز شوند
-- [ ] اگر بعداً `docs/operations/workspace.md` ساخته شد، به جدول Operations اضافه شود. پیشنهاد این برنامه: ساخته نشود
+- [x] جدول تصمیم‌ها از `Q1–Q43` به بازه جدید بعد از `Q46` تغییر کند
+- [x] اگر ADR 0003 ساخته شد، در جدول Reference لینک شود
+- [x] سند عملیات جدید اجباری نیست. همان سندهای فعلی کافی‌اند اگر دقیق به‌روز شوند
+- [x] اگر بعداً `docs/operations/workspace.md` ساخته شد، به جدول Operations اضافه شود. پیشنهاد این برنامه: ساخته نشود
 
 #### `docs/known-issues.md`
 
-- [ ] مورد Vercel import حفظ شود و اضافه شود که بعد از مهاجرت باید pnpm workspace و دیدن فایل‌های بیرون Root Directory هم هنگام import تنظیم شود
-- [ ] اگر هنگام پیاده‌سازی مشکل resolve پکیج، نام تسک Nx یا تشخیص pnpm در Vercel پیش آمد، ثبت شود
-- [ ] مورد پورت Postgres `5433` حفظ شود
-- [ ] بقیه موارد حفظ شوند
+- [x] مورد Vercel import حفظ شود و اضافه شود که بعد از مهاجرت باید pnpm workspace و دیدن فایل‌های بیرون Root Directory هم هنگام import تنظیم شود
+- [x] اگر هنگام پیاده‌سازی مشکل resolve پکیج، نام تسک Nx یا تشخیص pnpm در Vercel پیش آمد، ثبت شود
+- [x] مورد پورت Postgres `5433` حفظ شود
+- [x] بقیه موارد حفظ شوند
 
 #### `docs/phases/00-skeleton.md`
 
-- [ ] وضعیت done و commit `b285acd` حفظ شود
-- [ ] تاریخچه Phase 0 بازنویسی کامل نشود
-- [ ] یک یادداشت follow-up اضافه شود: after Phase 0, the repo moved from per-app npm installs to a root pnpm workspace and Nx. Current run instructions live in `docs/operations/local-development.md`.
+- [x] وضعیت done و commit `b285acd` حفظ شود
+- [x] تاریخچه Phase 0 بازنویسی کامل نشود
+- [x] یک یادداشت follow-up اضافه شود: after Phase 0, the repo moved from per-app npm installs to a root pnpm workspace and Nx. Current run instructions live in `docs/operations/local-development.md`.
 
 #### `GLOSSARY.md`
 
-- [ ] اصطلاح‌های دامنه حفظ شوند
-- [ ] سه اصطلاح اضافه شود:
+- [x] اصطلاح‌های دامنه حفظ شوند
+- [x] سه اصطلاح اضافه شود:
   - **pnpm**: Root workspace package manager. It owns `pnpm-lock.yaml` and installs `apps/web` and `apps/admin`.
   - **Nx**: Monorepo task runner. It runs app scripts, caches eligible tasks, and can build or test the .NET projects.
   - **Workspace**: The root pnpm install that treats `apps/web` and `apps/admin` as packages.
 
 #### `.vscode/settings.json`
 
-- [ ] مخفی بودن `bin` و `obj` حفظ شود
+- [x] مخفی بودن `bin` و `obj` حفظ شود
 - [ ] در صورت شلوغی explorer، `.nx` به exclude اضافه شود. این کار اختیاری است و اگر انجام شد باید در `implement.md` و local-development ثبت شود
 - [ ] بعد از فاز ۱۰، اگر format on save اضافه شد، فرمتر پیش‌فرض فایل‌های JS/TS/JSON باید Prettier باشد و C# فرمتر دات‌نت بماند
 
 #### `.gitignore` ریشه
 
-- [ ] ignore مربوط به Nx و pnpm اضافه شود
-- [ ] ignoreهای فعلی OS، IDE، .NET، Node و env حفظ شوند
+- [x] ignore مربوط به Nx و pnpm اضافه شود
+- [x] ignoreهای فعلی OS، IDE، .NET، Node و env حفظ شوند
 
 #### `.github/workflows/ci.yml`
 
-- [ ] مطابق فاز ۷ بازنویسی شود
-- [ ] بعد از آن `docs/operations/ci-cd.md` باید همان رفتار را توصیف کند
+- [x] مطابق فاز ۷ بازنویسی شود
+- [x] بعد از آن `docs/operations/ci-cd.md` باید همان رفتار را توصیف کند
 
 ### ۷.۲ باید بررسی شوند و معمولاً متن اصلی‌شان حفظ شود
 
@@ -1146,12 +1152,12 @@ pnpm nx dev web
 
 ### ۷.۳ ADR پیشنهادی
 
-- [ ] `docs/adr/0003-pnpm-nx-workspace.md` ساخته شود
-- [ ] زمینه: ریپو monorepo پوشه‌ای با npm جدا بود
-- [ ] تصمیم: pnpm workspace + Nx، Next روی میزبان، Compose برای سرویس‌ها
-- [ ] پیامد: یک lockfile ریشه، CI جدید، مستندات عملیات جدید
-- [ ] `docs/README.md` این ADR را در جدول Reference لینک کند
-- [ ] `docs/phases/00-skeleton.md` به همین ADR یا به changelog follow-up اشاره کند
+- [x] `docs/adr/0003-pnpm-nx-workspace.md` ساخته شود
+- [x] زمینه: ریپو monorepo پوشه‌ای با npm جدا بود
+- [x] تصمیم: pnpm workspace + Nx، Next روی میزبان، Compose برای سرویس‌ها
+- [x] پیامد: یک lockfile ریشه، CI جدید، مستندات عملیات جدید
+- [x] `docs/README.md` این ADR را در جدول Reference لینک کند
+- [x] `docs/phases/00-skeleton.md` به همین ADR یا به changelog follow-up اشاره کند
 
 متن پیشنهادی ADR:
 

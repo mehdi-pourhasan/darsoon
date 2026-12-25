@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — CI, Vercel notes, and pnpm/Nx docs
+
+- Moved GitHub Actions frontend jobs to root `pnpm install --frozen-lockfile` and Nx lint, build, then typecheck.
+- Kept the API CI job on `dotnet restore/build/test` and kept `docker compose config`.
+- Recorded Vercel import settings: Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. The projects are still imported by hand.
+- Added ADR 0003 for the pnpm workspace and Nx decision.
+- Updated living docs so CI and Vercel no longer describe per-app npm installs.
+
 ## 2026-12-25 — local Compose and Nx verification
 
 - Kept `docker-compose.yml` without web or admin services. Next apps still run on the host.

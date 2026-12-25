@@ -14,11 +14,7 @@ Npgsql may log that `libgssapi_krb5.so.2` is missing. Migrations and `/health` s
 
 ## Vercel projects not imported yet
 
-The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. After the pnpm workspace, import must also keep files outside the Root Directory visible so the root `pnpm-lock.yaml` is available.
-
-## GitHub Actions still use npm
-
-`.github/workflows/ci.yml` still runs `npm ci` inside each app. That job will fail on this branch until the later CI migration phase, because the per-app `package-lock.json` files are gone. Nx is already installed locally; CI does not use it yet.
+The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml` is available. This machine has no Vercel CLI link.
 
 ## pnpm peer warnings for ESLint 10
 

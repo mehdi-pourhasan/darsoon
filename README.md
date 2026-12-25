@@ -4,6 +4,8 @@ Runnable Phase 0 skeleton for the Darsikhoon tutoring marketplace.
 
 Read `implement.md` before changing architecture. The full written map is `docs/README.md`.
 
+Local frontend work needs Node.js 22 and pnpm 12. Install from the repo root.
+
 ## Apps
 
 - `apps/web` — public site on http://localhost:3000
@@ -59,6 +61,6 @@ More detail: `docs/operations/local-development.md`.
 
 ## Deploy later
 
-Create two Vercel projects with Root Directory `apps/web` and `apps/admin`. Until a public API exists, those deployments show the skeleton and empty data states.
+Create two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, and files outside the Root Directory visible so Vercel can use the root pnpm workspace. Until a public API exists, those deployments show the skeleton and empty data states.
 
 See `docs/operations/vercel.md`.

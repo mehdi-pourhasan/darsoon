@@ -27,7 +27,7 @@ pnpm nx dev web
 pnpm nx dev admin
 ```
 
-`pnpm install` is required the first time, and again after `package.json` or `pnpm-lock.yaml` changes. Do not run `npm install` inside `apps/web` or `apps/admin`. `pnpm nx dev web` runs the existing `dev` script, so the site stays on port 3000. `pnpm nx dev admin` stays on port 3001. The plugin targets `next:dev` and `next:start` use the same ports.
+`pnpm install` is required the first time, and again after `package.json` or `pnpm-lock.yaml` changes. Do not install `apps/web` or `apps/admin` with npm. `pnpm nx dev web` runs the existing `dev` script, so the site stays on port 3000. `pnpm nx dev admin` stays on port 3001. The plugin targets `next:dev` and `next:start` use the same ports.
 
 ## Daily start
 
