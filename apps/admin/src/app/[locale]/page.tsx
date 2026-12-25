@@ -30,11 +30,7 @@ async function loadAdmin(): Promise<CurrentUser | null | "down"> {
   }
 }
 
-export default async function AdminHomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function AdminHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();

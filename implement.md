@@ -73,6 +73,8 @@ darsoon/
   pnpm-workspace.yaml
   pnpm-lock.yaml
   nx.json
+  .prettierrc
+  .prettierignore
   docker-compose.yml
   .env.example
   docs/
@@ -144,9 +146,9 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Vendored `nextjs-app-architecture` and locked SOLID, DRY, and single-source-of-truth rules for later Next work.
 - `AGENTS.md`, `GLOSSARY.md`, README, env examples.
 - Complete documentation set under `docs/`.
-- Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search.
+- Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search. Official formatting stays on `pnpm nx format:write` and `pnpm nx format:check --all`.
 
-The root pnpm workspace and Nx `24.2.1` are in place. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Those targets run the existing app scripts, so web stays on port 3000 and admin stays on port 3001. The inferred plugin targets `next:dev`, `next:start`, and `serve-static` are overridden in each app `package.json` so they keep the same ports. `@nx/dotnet` lists the six API projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`, because plugin builds use `--no-restore`. `apps/api/global.json` and `apps/api/Directory.Build.props` stay in `apps/api`. Nx Cloud is not connected. GitHub Actions install from the repo root with `pnpm install --frozen-lockfile` and run `pnpm nx lint`, `pnpm nx build`, then `pnpm nx typecheck` for `web` and `admin`. The API job stays on `dotnet restore/build/test`. Daily local start is Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Local quality, cache, health, admin login, register mail, and the account page were verified on that stack. Vercel projects are still imported by hand with Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. Prettier is not installed yet. The remaining migration plan in `to-nx-pnpm.md` now requires Prettier format checks and working Nx lint for web and admin before closeout.
+The root pnpm workspace and Nx `24.2.1` are in place. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Those targets run the existing app scripts, so web stays on port 3000 and admin stays on port 3001. The inferred plugin targets `next:dev`, `next:start`, and `serve-static` are overridden in each app `package.json` so they keep the same ports. `@nx/dotnet` lists the six API projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`, because plugin builds use `--no-restore`. `apps/api/global.json` and `apps/api/Directory.Build.props` stay in `apps/api`. Nx Cloud is not connected. Prettier is installed at the root. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. The `@nx/eslint` plugin stays scoped to `apps/web` and `apps/admin` and infers `eslint:lint` as a plugin target only. GitHub Actions install from the repo root with `pnpm install --frozen-lockfile`, run `pnpm nx format:check --all`, then `pnpm nx lint`, `pnpm nx build`, and `pnpm nx typecheck` for `web` and `admin`. The API job stays on `dotnet restore/build/test`. Daily local start is Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Local quality, cache, health, admin login, register mail, and the account page were verified on that stack. Vercel projects are still imported by hand with Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. The pnpm and Nx migration plan in `to-nx-pnpm.md` is complete.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 

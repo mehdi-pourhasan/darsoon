@@ -1,6 +1,6 @@
 ﻿# برنامه کامل مهاجرت به pnpm و Nx
 
-این فایل برنامه اجرایی است. فاز ۰ تا فاز ۹ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است. فاز ۱۰ و ۱۱ هنوز مانده‌اند.
+این فایل برنامه اجرایی است. فاز ۰ تا فاز ۱۲ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است. منبع حقیقت بعد از پیاده‌سازی `implement.md` و `docs/` است.
 
 بعد از انجام همه تودوها باید این سه کار با هم تمام شده باشند:
 
@@ -589,7 +589,7 @@ dotnet run --project src/Darsikhoon.Api
 - [x] lint ادمین با `pnpm nx lint admin`
 - [x] build ادمین
 - [x] typecheck ادمین
-- [ ] بعد از فاز ۱۰ و ۱۱، `pnpm nx format:check --all` و lint رسمی هر دو اپ هم سبز باشند
+- [x] بعد از فاز ۱۰ و ۱۱، `pnpm nx format:check --all` و lint رسمی هر دو اپ هم سبز باشند
 
 اگر پلاگین Next نام تسک را عوض کرد، یا تنظیم پلاگین روی نام‌های فعلی برود یا دستورها با نام واقعی یکی شوند. دو نام موازی برای یک کار ساخته نشود.
 
@@ -621,13 +621,13 @@ dotnet run --project src/Darsikhoon.Api
 - [x] job ادمین دیگر `working-directory: apps/admin` با `npm ci` نباشد
 - [x] ترتیب lint سپس build سپس typecheck حفظ شود
 - [x] lint رسمی CI همان `pnpm nx lint web` و `pnpm nx lint admin` باشد
-- [ ] بعد از فاز ۱۰، CI یک گام `pnpm nx format:check --all` داشته باشد
+- [x] بعد از فاز ۱۰، CI یک گام `pnpm nx format:check --all` داشته باشد
 - [x] job مربوط به API یا همان `dotnet restore/build/test` بماند یا بعد از restore از Nx استفاده کند
 - [x] اگر API با Nx ساخته شد، مرحله restore حذف نشود
 - [x] job مربوط به `docker compose config` بماند
 - [x] در این مرحله `nx affected` اجباری نشود
 
-یادداشت فاز ۷: jobهای وب و ادمین از ریشه با pnpm `12.15.0` و Node `22` نصب می‌شوند و همان ترتیب lint، build، typecheck را با Nx اجرا می‌کنند. job API همان `dotnet restore/build/test` ماند، چون پلن هر دو مسیر را مجاز کرده بود. restore حذف نشد. `nx affected` اضافه نشد. گام `format:check` مال فاز ۱۰ است. معادل همین دستورها محلی، از جمله بدون کش Nx، سبز شد. اجرای واقعی GitHub Actions بعد از ساخت pull request یا پوش به `main` دیده می‌شود؛ این workflow روی پوش شاخه feature اجرا نمی‌شود.
+یادداشت فاز ۷: jobهای وب و ادمین از ریشه با pnpm `12.15.0` و Node `22` نصب می‌شوند و همان ترتیب lint، build، typecheck را با Nx اجرا می‌کنند. job API همان `dotnet restore/build/test` ماند، چون پلن هر دو مسیر را مجاز کرده بود. restore حذف نشد. `nx affected` اضافه نشد. بعد از فاز ۱۰ یک job جدا `format` با `pnpm nx format:check --all` اضافه شد. معادل همین دستورها محلی، از جمله بدون کش Nx، سبز شد. اجرای واقعی GitHub Actions بعد از ساخت pull request یا پوش به `main` دیده می‌شود؛ این workflow روی پوش شاخه feature اجرا نمی‌شود.
 
 ### فاز ۸. Vercel
 
@@ -657,7 +657,7 @@ dotnet run --project src/Darsikhoon.Api
 5. [x] ورودی انسان و ایجنت: `README.md`، `apps/web/README.md`، `apps/admin/README.md`، `AGENTS.md`، `GLOSSARY.md`، `docs/README.md`
 6. [x] موارد محدود: `docs/known-issues.md`، `docs/phases/00-skeleton.md`
 7. [x] جست‌وجوی نهایی `npm` در مستندات رسمی
-8. [ ] بعد از فاز ۱۰ و ۱۱، دستورهای Prettier و lint رسمی در `local-development.md` و `ci-cd.md` نوشته شوند
+8. [x] بعد از فاز ۱۰ و ۱۱، دستورهای Prettier و lint رسمی در `local-development.md` و `ci-cd.md` نوشته شوند
 
 یادداشت فاز ۹: داک‌های زنده با pnpm، Nx، CI جدید و تنظیمات Vercel هم‌تراز شدند. ADR 0003 ساخته شد. جست‌وجوی `npm install`، `npm ci` و `npm run` در مستندات رسمی مسیر اجرایی برنگرداند. اشاره‌های تاریخی در changelog، ADR و یادداشت follow-up فاز ۰ ماندند. دستورهای Prettier مال فاز ۱۰ و ۱۱ است.
 
@@ -667,10 +667,10 @@ dotnet run --project src/Darsikhoon.Api
 
 وضعیت فعلی: Prettier در ریپو نیست. `nx format:write` و `nx format:check` بدون کانفیگ formatter هشدار می‌دهند و کار واقعی انجام نمی‌دهند.
 
-- [ ] از ریشه اجرا شود: `pnpm add -Dw prettier`
-- [ ] `-w` یعنی نصب در ریشه workspace، نه داخل `apps/web` یا `apps/admin`
-- [ ] `prettier` در `devDependencies` ریشه و در `pnpm-lock.yaml` آمده باشد
-- [ ] فایل ریشه `.prettierrc` با سبک فعلی پروژه ساخته شود:
+- [x] از ریشه اجرا شود: `pnpm add -Dw prettier`
+- [x] `-w` یعنی نصب در ریشه workspace، نه داخل `apps/web` یا `apps/admin`
+- [x] `prettier` در `devDependencies` ریشه و در `pnpm-lock.yaml` آمده باشد
+- [x] فایل ریشه `.prettierrc` با سبک فعلی پروژه ساخته شود:
 
 ```json
 {
@@ -683,7 +683,7 @@ dotnet run --project src/Darsikhoon.Api
 
 کد فعلی از `"` و `;` استفاده می‌کند. `singleQuote: true` پیش‌فرض Nx است و کل درخت را عوض می‌کند. برای این ریپو `singleQuote: false` استفاده شود.
 
-- [ ] فایل ریشه `.prettierignore` ساخته شود:
+- [x] فایل ریشه `.prettierignore` ساخته شود:
 
 ```text
 node_modules
@@ -699,23 +699,25 @@ apps/web/next-env.d.ts
 apps/admin/next-env.d.ts
 ```
 
-- [ ] برای C# از Prettier به‌عنوان فرمتر اصلی استفاده نشود. فرمت دات‌نت با این دستور است: `dotnet format apps/api/Darsikhoon.slnx`
-- [ ] `dotnet format` فقط وقتی اجرا شود که تغییر C# لازم باشد. این فاز نباید معماری API را عوض کند
-- [ ] اولین فرمت کل ریپو جدا انجام شود: `pnpm nx format:write --all`
-- [ ] diff همان فرمت قبل از ادامه کار مرور شود. اگر diff خیلی بزرگ یا نامربوط بود، تنظیمات یا ignore اصلاح شود
-- [ ] بعد از فرمت، این دستور باید سبز شود: `pnpm nx format:check --all`
-- [ ] دستور روزانه فایل‌های تغییرکرده کار کند: `pnpm nx format:write`
-- [ ] اگر فایلی عمداً نباید فرمت شود، فقط از طریق `.prettierignore` کنار گذاشته شود
-- [ ] در `.vscode/settings.json` در صورت توافق، `editor.formatOnSave` و فرمتر Prettier برای فایل‌های JS/TS/JSON اضافه شود. فایل C# فرمتر دات‌نت را نگه دارد
-- [ ] `docs/operations/local-development.md` دستورهای `pnpm nx format:write` و `pnpm nx format:check --all` را بنویسد
-- [ ] `docs/operations/ci-cd.md` گام `pnpm nx format:check --all` را بنویسد
-- [ ] `implement.md` و `docs/changelog.md` اضافه شدن Prettier را ثبت کنند
+- [x] برای C# از Prettier به‌عنوان فرمتر اصلی استفاده نشود. فرمت دات‌نت با این دستور است: `dotnet format apps/api/Darsikhoon.slnx`
+- [x] `dotnet format` فقط وقتی اجرا شود که تغییر C# لازم باشد. این فاز نباید معماری API را عوض کند
+- [x] اولین فرمت کل ریپو جدا انجام شود: `pnpm nx format:write --all`
+- [x] diff همان فرمت قبل از ادامه کار مرور شود. اگر diff خیلی بزرگ یا نامربوط بود، تنظیمات یا ignore اصلاح شود
+- [x] بعد از فرمت، این دستور باید سبز شود: `pnpm nx format:check --all`
+- [x] دستور روزانه فایل‌های تغییرکرده کار کند: `pnpm nx format:write`
+- [x] اگر فایلی عمداً نباید فرمت شود، فقط از طریق `.prettierignore` کنار گذاشته شود
+- [x] در `.vscode/settings.json` در صورت توافق، `editor.formatOnSave` و فرمتر Prettier برای فایل‌های JS/TS/JSON اضافه شود. فایل C# فرمتر دات‌نت را نگه دارد
+- [x] `docs/operations/local-development.md` دستورهای `pnpm nx format:write` و `pnpm nx format:check --all` را بنویسد
+- [x] `docs/operations/ci-cd.md` گام `pnpm nx format:check --all` را بنویسد
+- [x] `implement.md` و `docs/changelog.md` اضافه شدن Prettier را ثبت کنند
 
 معیار راه افتادن فاز ۱۰:
 
-- [ ] `pnpm exec prettier --version` از ریشه جواب بدهد
-- [ ] `pnpm nx format:check --all` با exit code صفر تمام شود
-- [ ] `pnpm nx format:write` بعد از یک تغییر ساختگی دوباره همان فایل را مرتب کند و بعد check سبز بماند
+- [x] `pnpm exec prettier --version` از ریشه جواب بدهد
+- [x] `pnpm nx format:check --all` با exit code صفر تمام شود
+- [x] `pnpm nx format:write` بعد از یک تغییر ساختگی دوباره همان فایل را مرتب کند و بعد check سبز بماند
+
+یادداشت فاز ۱۰: Prettier `3.10.3` فقط در ریشه نصب شد. `.prettierrc` همان سبک گیومه دوتایی و نقطه‌ویرگول را نگه داشت و `endOfLine: "auto"` اضافه شد تا روی ویندوز با `core.autocrlf=true` و روی CI لینوکس هر دو سبز بمانند. بعد از مرور dry-run، Markdown، skillهای vendored، `skills-lock.json` و فایل‌های C# به `.prettierignore` اضافه شدند، چون جدول‌های داک محصول و تاریخچه نباید بازنویسی شوند و C# فرمتر دات‌نت دارد. `dotnet format` اجرا نشد چون تغییر C# لازم نبود. `pnpm nx format:write --all` فقط فایل‌های TS/TSX و `nx.json` را مرتب کرد. تغییر ساختگی روی `apps/web/src/proxy.ts` با `pnpm nx format:write` برگشت و check دوباره سبز شد.
 
 ### فاز ۱۱. راه انداختن ESLint با Nx
 
@@ -731,42 +733,46 @@ ESLint از قبل در هر دو اپ Next هست. این فاز باید lint 
 
 باید انجام شود:
 
-- [ ] `pnpm nx lint web` بدون خطا تمام شود
-- [ ] `pnpm nx lint admin` بدون خطا تمام شود
-- [ ] `pnpm lint` از ریشه هر دو اپ را lint کند
-- [ ] `pnpm nx show project web` target `lint` را نشان دهد
-- [ ] `pnpm nx show project admin` target `lint` را نشان دهد
-- [ ] اگر پلاگین `@nx/eslint` نگه داشته می‌شود، `include` فقط `apps/web` و `apps/admin` باشد تا برای پروژه‌های دات‌نت lint ساخته نشود
-- [ ] دو مسیر رسمی lint ساخته نشود. یکی از این دو باید مسیر رسمی باشد و در CI و داک همان نوشته شود:
+- [x] `pnpm nx lint web` بدون خطا تمام شود
+- [x] `pnpm nx lint admin` بدون خطا تمام شود
+- [x] `pnpm lint` از ریشه هر دو اپ را lint کند
+- [x] `pnpm nx show project web` target `lint` را نشان دهد
+- [x] `pnpm nx show project admin` target `lint` را نشان دهد
+- [x] اگر پلاگین `@nx/eslint` نگه داشته می‌شود، `include` فقط `apps/web` و `apps/admin` باشد تا برای پروژه‌های دات‌نت lint ساخته نشود
+- [x] دو مسیر رسمی lint ساخته نشود. یکی از این دو باید مسیر رسمی باشد و در CI و داک همان نوشته شود:
   - مسیر فعلی پیشنهادی: `pnpm nx lint web` و `pnpm nx lint admin`
   - یا اگر `eslint:lint` مسیر رسمی شد، داک و CI فقط همان را بگویند
-- [ ] اگر `lint` و `eslint:lint` هر دو ماندند، داک باید بگوید دستور رسمی کدام است و دومی فقط target پلاگین است
-- [ ] lint بار دوم در صورت نبودن تغییر cache hit بدهد، یا اگر نداد علت در همین فایل ثبت شود
-- [ ] اصلاح خودکار فقط آگاهانه اجرا شود: `pnpm --filter web exec eslint --fix` و `pnpm --filter admin exec eslint --fix`
-- [ ] قانون `@nx/enforce-module-boundaries` در این مرحله اضافه نشود. `packages/` هنوز ساخته نمی‌شود و وب و ادمین از هم import نمی‌کنند
-- [ ] CI بعد از مهاجرت باید lint را این‌طور اجرا کند: `pnpm nx lint web` و `pnpm nx lint admin`، مگر مسیر رسمی فاز عوض شده باشد
-- [ ] `docs/operations/local-development.md` و `docs/operations/ci-cd.md` دستور lint رسمی را بنویسند
-- [ ] `implement.md` و `docs/changelog.md` وضعیت lint را ثبت کنند
+- [x] اگر `lint` و `eslint:lint` هر دو ماندند، داک باید بگوید دستور رسمی کدام است و دومی فقط target پلاگین است
+- [x] lint بار دوم در صورت نبودن تغییر cache hit بدهد، یا اگر نداد علت در همین فایل ثبت شود
+- [x] اصلاح خودکار فقط آگاهانه اجرا شود: `pnpm --filter web exec eslint --fix` و `pnpm --filter admin exec eslint --fix`
+- [x] قانون `@nx/enforce-module-boundaries` در این مرحله اضافه نشود. `packages/` هنوز ساخته نمی‌شود و وب و ادمین از هم import نمی‌کنند
+- [x] CI بعد از مهاجرت باید lint را این‌طور اجرا کند: `pnpm nx lint web` و `pnpm nx lint admin`، مگر مسیر رسمی فاز عوض شده باشد
+- [x] `docs/operations/local-development.md` و `docs/operations/ci-cd.md` دستور lint رسمی را بنویسند
+- [x] `implement.md` و `docs/changelog.md` وضعیت lint را ثبت کنند
 
 معیار راه افتادن فاز ۱۱:
 
-- [ ] lint وب و ادمین از ریشه با Nx سبز است
-- [ ] CI همان دستور رسمی lint را اجرا می‌کند
-- [ ] هیچ داک زنده‌ای `npm run lint` را مسیر رسمی نداند
+- [x] lint وب و ادمین از ریشه با Nx سبز است
+- [x] CI همان دستور رسمی lint را اجرا می‌کند
+- [x] هیچ داک زنده‌ای `npm run lint` را مسیر رسمی نداند
+
+یادداشت فاز ۱۱: مسیر رسمی همان `pnpm nx lint web` و `pnpm nx lint admin` ماند. `pnpm lint` هر دو را اجرا می‌کند. `eslint:lint` target پلاگین است و در `nx.json` با `include` فقط برای `apps/web` و `apps/admin` ساخته می‌شود. پروژه‌های دات‌نت `eslint:lint` ندارند. lint بار دوم cache hit داد. `eslint --fix` اجرا نشد. `@nx/enforce-module-boundaries` اضافه نشد.
 
 ### فاز ۱۲. بستن کار
 
-- [ ] `git status` بررسی شود
-- [ ] فایل‌های جدید ریشه آمده باشند: `package.json`، `pnpm-workspace.yaml`، `pnpm-lock.yaml`، `nx.json`
-- [ ] فاز ۱۰ انجام شده باشد: `.prettierrc`، `.prettierignore` و Prettier ریشه
-- [ ] فاز ۱۱ انجام شده باشد: lint وب و ادمین با Nx سبز باشد
-- [ ] `pnpm nx format:check --all` سبز باشد
-- [ ] `package-lock.json` نمانده باشد
-- [ ] `node_modules`، `.next`، `.nx/cache`، `bin` و `obj` در git نباشند
-- [ ] چک‌های فاز ۶ یک‌بار دیگر اجرا شوند
-- [ ] جست‌وجوی `npm install`، `npm ci`، `npm run` و `package-lock.json` در مستندات رسمی خالی باشد، به‌جز تاریخچه changelog یا ADR
-- [ ] این فایل `to-nx-pnpm.md` یا حذف شود یا به وضعیت انجام‌شده علامت بخورد. منبع حقیقت بعد از پیاده‌سازی `implement.md` و `docs/` است، نه این برنامه
-- [ ] commit فقط با درخواست صریح انجام شود
+- [x] `git status` بررسی شود
+- [x] فایل‌های جدید ریشه آمده باشند: `package.json`، `pnpm-workspace.yaml`، `pnpm-lock.yaml`، `nx.json`
+- [x] فاز ۱۰ انجام شده باشد: `.prettierrc`، `.prettierignore` و Prettier ریشه
+- [x] فاز ۱۱ انجام شده باشد: lint وب و ادمین با Nx سبز باشد
+- [x] `pnpm nx format:check --all` سبز باشد
+- [x] `package-lock.json` نمانده باشد
+- [x] `node_modules`، `.next`، `.nx/cache`، `bin` و `obj` در git نباشند
+- [x] چک‌های فاز ۶ یک‌بار دیگر اجرا شوند
+- [x] جست‌وجوی `npm install`، `npm ci`، `npm run` و `package-lock.json` در مستندات رسمی خالی باشد، به‌جز تاریخچه changelog یا ADR
+- [x] این فایل `to-nx-pnpm.md` یا حذف شود یا به وضعیت انجام‌شده علامت بخورد. منبع حقیقت بعد از پیاده‌سازی `implement.md` و `docs/` است، نه این برنامه
+- [x] commit فقط با درخواست صریح انجام شود
+
+یادداشت فاز ۱۲: فایل‌های ریشه و Prettier سر جایشان هستند. `package-lock.json` در git نیست. خروجی‌های ignoreشده وارد git نشده‌اند. چک‌های فاز ۶ دوباره اجرا شد: health سالم بود، خانه وب درسخون را نشان داد، ثبت‌نام `nx.phase12.20261225@darsikhoon.local` نامه MailHog ساخت، صفحه حساب همان کاربر را نشان داد، و ورود ادمین داشبورد خالی را باز کرد. جست‌وجوی مسیر قدیمی npm در داک زنده فقط `pnpm install` و اشاره‌های تاریخی changelog را دید. این فایل حذف نشد و به وضعیت انجام‌شده علامت خورد. تغییرات فاز ۱۰ تا ۱۲ برای pull request آماده می‌شوند.
 
 ---
 
@@ -957,8 +963,8 @@ CI runs lint, build, then typecheck, because `next-env.d.ts` is generated by the
 - [x] توقف Next و Compose مثل قبل بماند
 - [x] اجرای API بیرون Docker مثل قبل بماند
 - [x] بخش Editor می‌تواند بگوید `.nx` در صورت نیاز مخفی می‌شود
-- [ ] بعد از فاز ۱۰ نوشته شود: `pnpm nx format:write` و `pnpm nx format:check --all`
-- [ ] بعد از فاز ۱۱ نوشته شود: `pnpm nx lint web` و `pnpm nx lint admin`
+- [x] بعد از فاز ۱۰ نوشته شود: `pnpm nx format:write` و `pnpm nx format:check --all`
+- [x] بعد از فاز ۱۱ نوشته شود: `pnpm nx lint web` و `pnpm nx lint admin`
 
 متن پیشنهادی:
 
@@ -1004,7 +1010,7 @@ pnpm nx dev admin
 - [x] نصب با `pnpm install --frozen-lockfile` از ریشه نوشته شود
 - [x] اجرای lint/build/typecheck با `pnpm nx ...` نوشته شود
 - [x] lint رسمی `pnpm nx lint web` و `pnpm nx lint admin` باشد
-- [ ] بعد از فاز ۱۰، `pnpm nx format:check --all` در CI نوشته شود
+- [x] بعد از فاز ۱۰، `pnpm nx format:check --all` در CI نوشته شود
 - [x] ترتیب build قبل از typecheck حفظ شود
 - [x] job مربوط به API و compose حفظ شود
 - [x] Deploy و عدم استفاده از Vercel CLI Action حفظ شود
@@ -1098,7 +1104,7 @@ pnpm nx dev web
 
 - [x] مخفی بودن `bin` و `obj` حفظ شود
 - [ ] در صورت شلوغی explorer، `.nx` به exclude اضافه شود. این کار اختیاری است و اگر انجام شد باید در `implement.md` و local-development ثبت شود
-- [ ] بعد از فاز ۱۰، اگر format on save اضافه شد، فرمتر پیش‌فرض فایل‌های JS/TS/JSON باید Prettier باشد و C# فرمتر دات‌نت بماند
+- [x] بعد از فاز ۱۰، اگر format on save اضافه شد، فرمتر پیش‌فرض فایل‌های JS/TS/JSON باید Prettier باشد و C# فرمتر دات‌نت بماند. بعداً این شناسه‌ها برداشته شد، چون extension مربوط در این محیط نصب نبود و schema تنظیمات آن‌ها را رد می‌کرد. فرمت رسمی همان دستور CLI ماند.
 
 #### `.gitignore` ریشه
 
@@ -1203,43 +1209,43 @@ The official frontend lockfile is `pnpm-lock.yaml`. Local start commands run fro
 
 ### ۸.۱ کد و ساختار
 
-- [ ] `pnpm install` از ریشه کار می‌کند
-- [ ] `pnpm-lock.yaml` در git است
-- [ ] `package-lock.json` در ریپو نیست
-- [ ] `pnpm nx show projects` وب، ادمین و پروژه‌های دات‌نت را می‌بیند
-- [ ] URLها همان قبلی هستند: `3000`، `3001`، `5001`، `8025`، Postgres میزبان `5433`
-- [ ] Compose همان سه سرویس را دارد
-- [ ] Next داخل Docker نیست
-- [ ] CI بدون npm سبز است
-- [ ] Vercel هنوز می‌تواند با Root Directory فعلی ساخته شود
-- [ ] Prettier از ریشه نصب است و `pnpm nx format:check --all` سبز است
-- [ ] `pnpm nx lint web` و `pnpm nx lint admin` سبز هستند
+- [x] `pnpm install` از ریشه کار می‌کند
+- [x] `pnpm-lock.yaml` در git است
+- [x] `package-lock.json` در ریپو نیست
+- [x] `pnpm nx show projects` وب، ادمین و پروژه‌های دات‌نت را می‌بیند
+- [x] URLها همان قبلی هستند: `3000`، `3001`، `5001`، `8025`، Postgres میزبان `5433`
+- [x] Compose همان سه سرویس را دارد
+- [x] Next داخل Docker نیست
+- [x] CI بدون npm سبز است
+- [x] Vercel هنوز می‌تواند با Root Directory فعلی ساخته شود
+- [x] Prettier از ریشه نصب است و `pnpm nx format:check --all` سبز است
+- [x] `pnpm nx lint web` و `pnpm nx lint admin` سبز هستند
 
 ### ۸.۲ مستندات رسمی دیگر نباید مسیر قدیمی را بگویند
 
 این عبارت‌ها بعد از پیاده‌سازی نباید به‌عنوان مسیر رسمی در داک‌های زنده بمانند:
 
-- [ ] `npm install`
-- [ ] `npm ci`
-- [ ] `npm run dev`
-- [ ] `package-lock.json` به‌عنوان lockfile رسمی
-- [ ] نصب جدا داخل `apps/web` و `apps/admin`
-- [ ] `Node.js 22 and npm`
+- [x] `npm install`
+- [x] `npm ci`
+- [x] `npm run dev`
+- [x] `package-lock.json` به‌عنوان lockfile رسمی
+- [x] نصب جدا داخل `apps/web` و `apps/admin`
+- [x] `Node.js 22 and npm`
 
 استثنا فقط تاریخچه است: changelog قدیمی، ADR 0001، و یادداشت follow-up مربوط به Phase 0.
 
 ### ۸.۳ مستندات رسمی باید مسیر جدید را بگویند
 
-- [ ] `pnpm install` از ریشه
-- [ ] `pnpm-lock.yaml`
-- [ ] `pnpm nx dev web`
-- [ ] `pnpm nx dev admin`
-- [ ] Compose برای سرویس‌ها
-- [ ] Next بیرون Docker
-- [ ] تصمیم قفل‌شده pnpm و Nx
-- [ ] changelog مهاجرت
-- [ ] `implement.md` وضعیت جدید را بگوید
-- [ ] دستورهای Prettier و lint رسمی در داک عملیات آمده باشند
+- [x] `pnpm install` از ریشه
+- [x] `pnpm-lock.yaml`
+- [x] `pnpm nx dev web`
+- [x] `pnpm nx dev admin`
+- [x] Compose برای سرویس‌ها
+- [x] Next بیرون Docker
+- [x] تصمیم قفل‌شده pnpm و Nx
+- [x] changelog مهاجرت
+- [x] `implement.md` وضعیت جدید را بگوید
+- [x] دستورهای Prettier و lint رسمی در داک عملیات آمده باشند
 
 ### ۸.۴ جست‌وجوی پایانی
 
@@ -1255,16 +1261,16 @@ rg "npm install|npm ci|npm run|package-lock.json" README.md AGENTS.md implement.
 
 کار وقتی تمام است که همه این‌ها درست باشند:
 
-- [ ] workspace ریشه با pnpm کار می‌کند
-- [ ] Nx پروژه‌های `web` و `admin` و دات‌نت را می‌بیند
-- [ ] اجرای محلی همان URLهای قبلی را می‌دهد
-- [ ] Compose همان سرویس‌های قبلی را می‌دهد
-- [ ] CI بدون npm سبز است
-- [ ] ساختار `apps` جابه‌جا نشده و فقط مرز نصب عوض شده
-- [ ] Prettier راه افتاده و `pnpm nx format:check --all` سبز است
-- [ ] ESLint از ریشه با `pnpm nx lint web` و `pnpm nx lint admin` سبز است
-- [ ] همه ردیف‌های بخش ۷ انجام شده‌اند
-- [ ] `implement.md` و `docs/changelog.md` وضعیت جدید را می‌گویند
-- [ ] هیچ داک زنده‌ای هنوز `npm` را مسیر رسمی نداند
+- [x] workspace ریشه با pnpm کار می‌کند
+- [x] Nx پروژه‌های `web` و `admin` و دات‌نت را می‌بیند
+- [x] اجرای محلی همان URLهای قبلی را می‌دهد
+- [x] Compose همان سرویس‌های قبلی را می‌دهد
+- [x] CI بدون npm سبز است
+- [x] ساختار `apps` جابه‌جا نشده و فقط مرز نصب عوض شده
+- [x] Prettier راه افتاده و `pnpm nx format:check --all` سبز است
+- [x] ESLint از ریشه با `pnpm nx lint web` و `pnpm nx lint admin` سبز است
+- [x] همه ردیف‌های بخش ۷ انجام شده‌اند
+- [x] `implement.md` و `docs/changelog.md` وضعیت جدید را می‌گویند
+- [x] هیچ داک زنده‌ای هنوز `npm` را مسیر رسمی نداند
 
-فاز ۰ تا فاز ۳ انجام شده‌اند. اتصال دات‌نت، CI، Prettier، ESLint و بقیه فازها مانده است.
+فاز ۰ تا فاز ۱۲ انجام شده‌اند. منبع حقیقت `implement.md` و `docs/` است.

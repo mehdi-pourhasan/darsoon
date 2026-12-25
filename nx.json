@@ -2,9 +2,7 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "defaultBase": "main",
   "namedInputs": {
-    "default": [
-      "{projectRoot}/**/*"
-    ],
+    "default": ["{projectRoot}/**/*"],
     "production": [
       "default",
       "!{projectRoot}/**/*.Tests/**/*",
@@ -21,14 +19,9 @@
       },
       {
         "filter": {
-          "projects": [
-            "web",
-            "admin"
-          ]
+          "projects": ["web", "admin"]
         },
-        "outputs": [
-          "{projectRoot}/.next"
-        ]
+        "outputs": ["{projectRoot}/.next"]
       }
     ],
     "lint": {
@@ -42,9 +35,7 @@
     },
     "next:build": {
       "cache": true,
-      "outputs": [
-        "{projectRoot}/.next"
-      ]
+      "outputs": ["{projectRoot}/.next"]
     },
     "dev": {
       "cache": false,
@@ -78,6 +69,7 @@
     "@nx/dotnet",
     {
       "plugin": "@nx/eslint/plugin",
+      "include": ["apps/web/**/*", "apps/admin/**/*"],
       "options": {
         "targetName": "eslint:lint"
       }

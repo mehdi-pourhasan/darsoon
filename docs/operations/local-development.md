@@ -11,6 +11,8 @@
 
 `.vscode/settings.json` hides every `bin` and `obj` folder from the Cursor/VS Code file explorer, search, and file watcher. The folders still exist on disk after `dotnet build` or `dotnet test`. Reload the window if they stay visible.
 
+Official formatting stays on the CLI: `pnpm nx format:write` and `pnpm nx format:check --all`. Workspace settings do not pin an editor formatter extension.
+
 ## First-time setup
 
 From the repo root:
@@ -100,6 +102,29 @@ Nx `build` runs `dotnet build --no-restore --no-dependencies`, so restore stays 
 - Compose: `docker compose down`
 - Keep volumes unless you intend to wipe data: `docker compose down -v` deletes Postgres and uploads
 
+## Format and lint
+
+From the repo root:
+
+```bash
+pnpm nx format:write
+pnpm nx format:check --all
+pnpm nx lint web
+pnpm nx lint admin
+pnpm lint
+```
+
+`pnpm nx format:write` formats files changed since the last commit. `pnpm nx format:check --all` checks the whole repo. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. Those targets run the existing app `eslint` scripts. `pnpm lint` runs both. The plugin target `eslint:lint` is inferred by `@nx/eslint` for `web` and `admin` only. It is not the official lint command.
+
+C# is not formatted with Prettier. Use `dotnet format apps/api/Darsikhoon.slnx` only when a C# change needs formatting.
+
+Automatic ESLint fixes are opt-in:
+
+```bash
+pnpm --filter web exec eslint --fix
+pnpm --filter admin exec eslint --fix
+```
+
 ## Checks
 
 - http://localhost:5001/health should return healthy
@@ -108,7 +133,7 @@ Nx `build` runs `dotnet build --no-restore --no-dependencies`, so restore stays 
 - Register/login mail appears in MailHog
 - The web account page should show the signed-in user while the API is up
 
-These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`.
+These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, and `pnpm nx lint admin`.
 
 ## Common mistakes
 

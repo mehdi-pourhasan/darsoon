@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-25 — drop editor formatter IDs from workspace settings
+
+- Removed `editor.formatOnSave` and `editor.defaultFormatter` from `.vscode/settings.json`. Those formatter extension IDs are not installed in this Cursor environment, so the settings schema rejected them.
+- Kept the `bin`/`obj` explorer hides. Official formatting remains `pnpm nx format:write` and `pnpm nx format:check --all`.
+
+## 2026-12-25 — Prettier and official Nx lint
+
+- Installed Prettier at the workspace root and added `.prettierrc` and `.prettierignore`.
+- Formatted TypeScript, TSX, and `nx.json` with the current double-quote and semicolon style.
+- Kept Markdown, vendored skills, C#, lockfiles, and generated Next files out of Prettier through `.prettierignore`.
+- Made `pnpm nx lint web` and `pnpm nx lint admin` the official lint path. `eslint:lint` remains a plugin target scoped to the two Next apps.
+- Added a CI format job that runs `pnpm nx format:check --all`.
+- Documented format and lint commands in local development and CI docs.
+
 ## 2026-12-25 — CI, Vercel notes, and pnpm/Nx docs
 
 - Moved GitHub Actions frontend jobs to root `pnpm install --frozen-lockfile` and Nx lint, build, then typecheck.

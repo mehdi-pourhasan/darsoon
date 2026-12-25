@@ -48,6 +48,8 @@ darsoon/
   pnpm-workspace.yaml
   pnpm-lock.yaml
   nx.json
+  .prettierrc
+  .prettierignore
   docker-compose.yml
   .env.example
   docs/

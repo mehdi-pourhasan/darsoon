@@ -34,11 +34,21 @@ export function AdminLoginForm() {
     <form onSubmit={onSubmit} className="flex flex-col gap-3 rounded-2xl bg-slate-900 p-6">
       <label className="flex flex-col gap-1 text-sm">
         {t("email")}
-        <input name="email" type="email" required className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
+        <input
+          name="email"
+          type="email"
+          required
+          className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         {t("password")}
-        <input name="password" type="password" required className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
+        <input
+          name="password"
+          type="password"
+          required
+          className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
+        />
       </label>
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
       <button type="submit" className="rounded-full bg-teal-600 px-4 py-2">

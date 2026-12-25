@@ -18,7 +18,8 @@ async function proxy(request: Request, path: string[]) {
         cookie: session,
         "Content-Type": request.headers.get("Content-Type") ?? "application/json",
       },
-      body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
+      body:
+        request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
       cache: "no-store",
     });
     const payload = await apiResponse.text();

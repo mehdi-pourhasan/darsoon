@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { ADMIN_SESSION_COOKIE, apiBaseUrl, encodeSession, readApiAuthCookieHeader } from "@/lib/session";
+import {
+  ADMIN_SESSION_COOKIE,
+  apiBaseUrl,
+  encodeSession,
+  readApiAuthCookieHeader,
+} from "@/lib/session";
 
 type CurrentUser = { roles?: string[] };
 

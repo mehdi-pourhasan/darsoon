@@ -14,4 +14,4 @@ Use a root pnpm workspace for the two Next apps. Keep `apps/api` outside that wo
 
 ## Consequences
 
-Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before an Nx build or test. CI installs with `pnpm install --frozen-lockfile` and runs Nx lint, build, and typecheck. Vercel import must keep files outside the Root Directory visible so the root lockfile is available.
+Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before an Nx build or test. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. CI installs with `pnpm install --frozen-lockfile`, checks formatting, and runs Nx lint, build, and typecheck. Vercel import must keep files outside the Root Directory visible so the root lockfile is available.
