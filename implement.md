@@ -70,6 +70,7 @@ darsoon/
   .env.example
   docs/
   .github/workflows/ci.yml
+  .vscode/settings.json
   apps/web
   apps/admin
   apps/api
@@ -136,6 +137,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Vendored `nextjs-app-architecture` and locked SOLID, DRY, and single-source-of-truth rules for later Next work.
 - `AGENTS.md`, `GLOSSARY.md`, README, env examples.
 - Complete documentation set under `docs/`.
+- Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 

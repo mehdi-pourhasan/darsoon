@@ -6,6 +6,10 @@
 - Node.js 22 and npm
 - .NET 10 SDK if you run the API outside Docker
 
+## Editor
+
+`.vscode/settings.json` hides every `bin` and `obj` folder from the Cursor/VS Code file explorer, search, and file watcher. The folders still exist on disk after `dotnet build` or `dotnet test`. Reload the window if they stay visible.
+
 ## First-time setup
 
 From the repo root:

@@ -46,6 +46,7 @@ darsoon/
   .env.example
   docs/
   .github/workflows/ci.yml
+  .vscode/settings.json
   apps/web
   apps/admin
   apps/api

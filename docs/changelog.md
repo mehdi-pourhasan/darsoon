@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — hide .NET bin and obj in the workspace
+
+- Added `.vscode/settings.json` with `files.exclude`, `search.exclude`, and `files.watcherExclude` for `**/bin` and `**/obj`.
+- Documented the setting in `implement.md` and `docs/operations/local-development.md`.
+
 ## 2026-12-25 — Next architecture and frontend rules
 
 - Vendored `nextjs-app-architecture` under `.agents/skills/next/`.
