@@ -106,6 +106,9 @@ Nx `build` runs `dotnet build --no-restore --no-dependencies`, so restore stays 
 - Web home should show درسخون
 - Admin login should open the empty dashboard with the seed admin
 - Register/login mail appears in MailHog
+- The web account page should show the signed-in user while the API is up
+
+These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`.
 
 ## Common mistakes
 

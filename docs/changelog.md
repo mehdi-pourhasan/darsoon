@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — local Compose and Nx verification
+
+- Kept `docker-compose.yml` without web or admin services. Next apps still run on the host.
+- Left `API_INTERNAL_URL` at `http://localhost:5001`.
+- Verified the daily stack: `docker compose up --build`, `/health`, `pnpm nx dev web` on 3000, and `pnpm nx dev admin` on 3001.
+- Verified admin login, web registration mail in MailHog, and the web account page against the running API.
+- Re-ran Nx lint, build, and typecheck for web and admin, and confirmed second-run cache hits for web, admin, and `Darsikhoon.Api`.
+
 ## 2026-12-25 — .NET projects on Nx
 
 - Restored `apps/api/Darsikhoon.slnx` and connected the six API projects to Nx through `@nx/dotnet`.

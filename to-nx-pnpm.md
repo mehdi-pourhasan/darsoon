@@ -1,6 +1,6 @@
 # برنامه کامل مهاجرت به pnpm و Nx
 
-این فایل برنامه اجرایی است. فاز ۰ تا فاز ۴ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
+این فایل برنامه اجرایی است. فاز ۰ تا فاز ۶ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
 
 بعد از انجام همه تودوها باید این سه کار با هم تمام شده باشند:
 
@@ -566,46 +566,50 @@ dotnet run --project src/Darsikhoon.Api
 
 ### فاز ۵. Docker و اجرای محلی
 
-- [ ] `docker-compose.yml` برای web و admin تغییر نکند
-- [ ] `API_INTERNAL_URL=http://localhost:5001` عوض نشود
-- [ ] جریان روزانه جدید اجرا شود: Compose + `pnpm nx dev web` + `pnpm nx dev admin`
-- [ ] اگر API بیرون Docker لازم شد، Postgres Compose روشن بماند
+- [x] `docker-compose.yml` برای web و admin تغییر نکند
+- [x] `API_INTERNAL_URL=http://localhost:5001` عوض نشود
+- [x] جریان روزانه جدید اجرا شود: Compose + `pnpm nx dev web` + `pnpm nx dev admin`
+- [x] اگر API بیرون Docker لازم شد، Postgres Compose روشن بماند
+
+یادداشت فاز ۵: `docker-compose.yml` همان Postgres، MailHog و API ماند. Next داخل Docker نرفت. مقدار `API_INTERNAL_URL` در `.env.example` ریشه و هر دو اپ `http://localhost:5001` ماند. جریان روزانه با Compose و `pnpm nx dev web` روی `3000` و `pnpm nx dev admin` روی `3001` اجرا شد. API بیرون Docker در این فاز لازم نشد؛ Postgres در Compose سالم ماند.
 
 ### فاز ۶. تأیید محلی
 
 کشف پروژه:
 
-- [ ] `pnpm nx show projects`
-- [ ] `pnpm nx show project web`
-- [ ] `pnpm nx show project admin`
+- [x] `pnpm nx show projects`
+- [x] `pnpm nx show project web`
+- [x] `pnpm nx show project admin`
 
 کیفیت فرانت، با همان ترتیب CI فعلی یعنی اول build بعد typecheck:
 
-- [ ] lint وب با `pnpm nx lint web`
-- [ ] build وب
-- [ ] typecheck وب
-- [ ] lint ادمین با `pnpm nx lint admin`
-- [ ] build ادمین
-- [ ] typecheck ادمین
+- [x] lint وب با `pnpm nx lint web`
+- [x] build وب
+- [x] typecheck وب
+- [x] lint ادمین با `pnpm nx lint admin`
+- [x] build ادمین
+- [x] typecheck ادمین
 - [ ] بعد از فاز ۱۰ و ۱۱، `pnpm nx format:check --all` و lint رسمی هر دو اپ هم سبز باشند
 
 اگر پلاگین Next نام تسک را عوض کرد، یا تنظیم پلاگین روی نام‌های فعلی برود یا دستورها با نام واقعی یکی شوند. دو نام موازی برای یک کار ساخته نشود.
 
 کش:
 
-- [ ] build وب بار دوم cache hit بدهد
-- [ ] build ادمین بار دوم cache hit بدهد
-- [ ] build مربوط به `Darsikhoon.Api` بار دوم cache hit بدهد
+- [x] build وب بار دوم cache hit بدهد
+- [x] build ادمین بار دوم cache hit بدهد
+- [x] build مربوط به `Darsikhoon.Api` بار دوم cache hit بدهد
 
 اجرای واقعی:
 
-- [ ] `docker compose up --build`
-- [ ] `http://localhost:5001/health` سالم باشد
-- [ ] `pnpm nx dev web` صفحه درسخون را روی `3000` نشان دهد
-- [ ] `pnpm nx dev admin` لاگین ادمین را روی `3001` نشان دهد
-- [ ] ورود ادمین با `admin@darsikhoon.local` / `ChangeMe_Admin_123!` کار کند
-- [ ] ثبت‌نام وب در MailHog نامه بسازد
-- [ ] صفحه حساب وب با API بالا کار کند
+- [x] `docker compose up --build`
+- [x] `http://localhost:5001/health` سالم باشد
+- [x] `pnpm nx dev web` صفحه درسخون را روی `3000` نشان دهد
+- [x] `pnpm nx dev admin` لاگین ادمین را روی `3001` نشان دهد
+- [x] ورود ادمین با `admin@darsikhoon.local` / `ChangeMe_Admin_123!` کار کند
+- [x] ثبت‌نام وب در MailHog نامه بسازد
+- [x] صفحه حساب وب با API بالا کار کند
+
+یادداشت فاز ۶: نام تسک‌های رسمی `web` و `admin` همان `dev`، `build`، `lint` و `typecheck` ماند. تسک‌های پلاگین با پیشوند `next:` موازی‌اند و دستور روزانه را عوض نکردند. `format:check` مال فاز ۱۰ است. بعد از یک build سرد، بار دوم وب و ادمین cache hit کامل دادند. برای API بعد از `--skip-nx-cache` یک اجرای میانی هنوز بعضی وابستگی‌ها را دوباره ساخت؛ اجرای بعدی `5/5` cache hit شد. ثبت‌نام `nx.phase6.20261225@darsikhoon.local` نامه `Darsikhoon account created` را در MailHog ساخت و صفحه حساب همان کاربر را نشان داد.
 
 ### فاز ۷. CI
 
