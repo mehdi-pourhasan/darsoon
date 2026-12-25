@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — lock pnpm and Nx decisions
+
+- Updated locked decision `Q4` from npm to pnpm.
+- Added `Q44` for the root pnpm workspace and `pnpm-lock.yaml`.
+- Added `Q45` for Nx as the monorepo task runner.
+- Added `Q46` to keep Next apps on the host while Compose runs Postgres, MailHog, and the API.
+- Aligned `implement.md` with those decisions. Workspace files are not created until the next implementation phase.
+
 ## 2026-12-25 — hide .NET bin and obj in the workspace
 
 - Added `.vscode/settings.json` with `files.exclude`, `search.exclude`, and `files.watcherExclude` for `**/bin` and `**/obj`.
