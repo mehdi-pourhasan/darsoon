@@ -28,4 +28,4 @@ Marketplace catalog, intro, dashboards, blog, workshops data, payments, Vercel i
 
 This documentation set was added after Phase 0 so later agents have the full product and operations record.
 
-After Phase 0, the repo moved from per-app npm installs to a root pnpm workspace and Nx. Current run instructions live in `docs/operations/local-development.md`.
+After Phase 0, the repo moved from per-app npm installs to a root pnpm workspace and Nx. The six API projects are also Nx projects. Current run instructions live in `docs/operations/local-development.md`.

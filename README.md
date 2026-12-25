@@ -43,6 +43,14 @@ cd apps/api
 dotnet run --project src/Darsikhoon.Api
 ```
 
+To restore, build, or test the API through Nx, from the repo root:
+
+```bash
+dotnet restore apps/api/Darsikhoon.slnx
+pnpm nx build Darsikhoon.Api
+pnpm nx test Darsikhoon.Api.Tests
+```
+
 Postgres is published on `localhost:5433` so it does not collide with other local databases. Inside Docker the API still uses `postgres:5432`. MailHog UI is http://localhost:8025.
 
 Seeded admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`

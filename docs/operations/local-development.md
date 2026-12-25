@@ -5,7 +5,7 @@
 - Docker Desktop with Compose
 - Node.js 22 and pnpm 12
 - Nx is installed by `pnpm install`. A global Nx install is not required
-- .NET 10 SDK if you run the API outside Docker
+- .NET 10 SDK if you run the API outside Docker, or if you restore, build, or test the API through Nx
 
 ## Editor
 
@@ -76,6 +76,23 @@ dotnet run --project src/Darsikhoon.Api
 ```
 
 Local API connection uses host port `5433`.
+
+## API restore, build, and test through Nx
+
+From the repo root, restore the solution first:
+
+```bash
+dotnet restore apps/api/Darsikhoon.slnx
+```
+
+Then:
+
+```bash
+pnpm nx build Darsikhoon.Api
+pnpm nx test Darsikhoon.Api.Tests
+```
+
+Nx `build` runs `dotnet build --no-restore --no-dependencies`, so restore stays a separate step. Nx builds the dependent projects first from the project graph. Daily app start is still Compose plus `pnpm nx dev web` and `pnpm nx dev admin`.
 
 ## Stop
 

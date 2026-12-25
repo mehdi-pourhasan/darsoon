@@ -25,6 +25,8 @@ These jobs still describe the workflow file. The pnpm workspace and Nx are alrea
 2. `dotnet build Darsikhoon.slnx --no-restore -c Release`
 3. `dotnet test Darsikhoon.slnx --no-build -c Release`
 
+Locally the same solution can also be restored, then built and tested with `pnpm nx build Darsikhoon.Api` and `pnpm nx test Darsikhoon.Api.Tests`. CI still uses the `dotnet` commands above until the CI migration phase. If that later job switches to Nx, restore must stay.
+
 ### compose
 
 `docker compose config`

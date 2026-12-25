@@ -15,12 +15,22 @@
     ]
   },
   "targetDefaults": {
-    "build": {
-      "cache": true,
-      "outputs": [
-        "{projectRoot}/.next"
-      ]
-    },
+    "build": [
+      {
+        "cache": true
+      },
+      {
+        "filter": {
+          "projects": [
+            "web",
+            "admin"
+          ]
+        },
+        "outputs": [
+          "{projectRoot}/.next"
+        ]
+      }
+    ],
     "lint": {
       "cache": true
     },

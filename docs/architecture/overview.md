@@ -34,6 +34,8 @@ Full local development uses three processes:
 
 Install frontend dependencies once from the repo root with `pnpm install`. Nx runs the existing app scripts. Next apps stay outside Docker.
 
+The API projects are also Nx projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx`, then build or test with `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`. Daily runtime still uses Compose for the API.
+
 ## Repository layout
 
 ```text

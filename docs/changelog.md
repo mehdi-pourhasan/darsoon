@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — .NET projects on Nx
+
+- Restored `apps/api/Darsikhoon.slnx` and connected the six API projects to Nx through `@nx/dotnet`.
+- Verified `pnpm nx build Darsikhoon.Api` and `pnpm nx test Darsikhoon.Api.Tests`. Plugin builds still need a prior `dotnet restore` because they run with `--no-restore`.
+- Scoped Nx `build` cache output `{projectRoot}/.next` to `web` and `admin` so .NET `build` caches `bin` and `obj`.
+- Left `apps/api/global.json` and `apps/api/Directory.Build.props` in `apps/api`. Daily Compose start is still the next migration phase.
+
 ## 2026-12-25 — pin Nx Next plugin ports
 
 - Overrode inferred `@nx/next` targets `next:dev`, `next:start`, and `serve-static` in `apps/web/package.json` and `apps/admin/package.json`.

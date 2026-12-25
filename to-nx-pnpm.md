@@ -1,6 +1,6 @@
 # برنامه کامل مهاجرت به pnpm و Nx
 
-این فایل برنامه اجرایی است. فاز ۰ تا فاز ۳ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
+این فایل برنامه اجرایی است. فاز ۰ تا فاز ۴ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
 
 بعد از انجام همه تودوها باید این سه کار با هم تمام شده باشند:
 
@@ -298,21 +298,21 @@ apps/api/
 
 باید تغییر کند:
 
-- [ ] کد C# لازم نیست عوض شود
-- [ ] Nx با `@nx/dotnet` پروژه‌های `.csproj` را وارد گراف می‌کند
-- [ ] قبل از `nx build` باید `dotnet restore apps/api/Darsikhoon.slnx` اجرا شود، چون build پلاگین با `--no-restore` است
-- [ ] نام پروژه‌های Nx از روی نام csproj می‌آید
-- [ ] `dotnet run --project src/Darsikhoon.Api` برای اجرای API بیرون Docker حفظ می‌شود
+- [x] کد C# لازم نیست عوض شود
+- [x] Nx با `@nx/dotnet` پروژه‌های `.csproj` را وارد گراف می‌کند
+- [x] قبل از `nx build` باید `dotnet restore apps/api/Darsikhoon.slnx` اجرا شود، چون build پلاگین با `--no-restore` است
+- [x] نام پروژه‌های Nx از روی نام csproj می‌آید
+- [x] `dotnet run --project src/Darsikhoon.Api` برای اجرای API بیرون Docker حفظ می‌شود
 
 نباید تغییر کند:
 
-- [ ] جابه‌جایی `global.json` به ریشه
-- [ ] جابه‌جایی `Directory.Build.props`
-- [ ] لایه‌بندی پروژه‌ها
-- [ ] `Dockerfile` و context مربوط به Compose یعنی `./apps/api`
-- [ ] پورت `5001`
-- [ ] connection string و MailHog
-- [ ] ساخت `package.json` برای API
+- [x] جابه‌جایی `global.json` به ریشه
+- [x] جابه‌جایی `Directory.Build.props`
+- [x] لایه‌بندی پروژه‌ها
+- [x] `Dockerfile` و context مربوط به Compose یعنی `./apps/api`
+- [x] پورت `5001`
+- [x] connection string و MailHog
+- [x] ساخت `package.json` برای API
 
 `apps/api` داخل `pnpm-workspace.yaml` نمی‌آید، چون `package.json` ندارد.
 
@@ -554,13 +554,15 @@ dotnet run --project src/Darsikhoon.Api
 
 ### فاز ۴. اتصال دات‌نت به Nx
 
-- [ ] `dotnet restore apps/api/Darsikhoon.slnx` اجرا شود
-- [ ] `pnpm nx show projects` این نام‌ها یا معادل واقعی‌شان را نشان دهد: `Darsikhoon.Api`، `Darsikhoon.Application`، `Darsikhoon.Domain`، `Darsikhoon.Infrastructure`، `Darsikhoon.Persistence`، `Darsikhoon.Api.Tests`
-- [ ] `pnpm nx show project Darsikhoon.Api` گراف وابستگی را نشان دهد
-- [ ] `pnpm nx build Darsikhoon.Api` موفق باشد
-- [ ] `pnpm nx test Darsikhoon.Api.Tests` موفق باشد
-- [ ] `apps/api/global.json` جابه‌جا نشود
-- [ ] `apps/api/Directory.Build.props` جابه‌جا نشود
+- [x] `dotnet restore apps/api/Darsikhoon.slnx` اجرا شود
+- [x] `pnpm nx show projects` این نام‌ها یا معادل واقعی‌شان را نشان دهد: `Darsikhoon.Api`، `Darsikhoon.Application`، `Darsikhoon.Domain`، `Darsikhoon.Infrastructure`، `Darsikhoon.Persistence`، `Darsikhoon.Api.Tests`
+- [x] `pnpm nx show project Darsikhoon.Api` گراف وابستگی را نشان دهد
+- [x] `pnpm nx build Darsikhoon.Api` موفق باشد
+- [x] `pnpm nx test Darsikhoon.Api.Tests` موفق باشد
+- [x] `apps/api/global.json` جابه‌جا نشود
+- [x] `apps/api/Directory.Build.props` جابه‌جا نشود
+
+یادداشت فاز ۴: `dotnet restore apps/api/Darsikhoon.slnx` موفق بود. نام پروژه‌ها همان نام csproj است. گراف وابستگی با لایه‌بندی فعلی یکی است: `Darsikhoon.Api` به `Application` و `Infrastructure`، `Application` به `Domain`، `Infrastructure` به `Application` و `Persistence`، `Persistence` به `Domain`، و `Darsikhoon.Api.Tests` به `Darsikhoon.Api`. `pnpm nx show project Darsikhoon.Api` تسک‌ها را نشان می‌دهد؛ گراف کامل در `pnpm nx graph` است. `targetDefaults.build` در `nx.json` خروجی `{projectRoot}/.next` را فقط برای `web` و `admin` گذاشت تا کش build دات‌نت `bin` و `obj` بماند. تسک restore پلاگین روشن نشد؛ restore رسمی همان `dotnet restore` است. کد C#، `global.json`، `Directory.Build.props` و Dockerfile عوض نشدند.
 
 ### فاز ۵. Docker و اجرای محلی
 
