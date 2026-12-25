@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25 — CI Actions on Node 24
+
+- Bumped GitHub Actions in `.github/workflows/ci.yml` to Node 24 runtimes: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, and `actions/setup-dotnet@v6`.
+- Left the project Node version at `22` and pnpm at `12.15.0`. The Node 20 deprecation applied to the GitHub Action runtime.
+
+## 2026-12-25 — CI on every branch and pull request
+
+- Made CI run on every branch push, not only `main`.
+- Listed pull request triggers explicitly: `opened`, `synchronize`, `reopened`, and `ready_for_review`.
+- Kept `workflow_dispatch` and left path filters off so a later pull request cannot skip CI by changing only ignored files.
+
 ## 2026-12-25 — manual CI run
 
 - Added `workflow_dispatch` to `.github/workflows/ci.yml` so the CI workflow can be started from **Run workflow**.
