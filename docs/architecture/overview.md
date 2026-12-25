@@ -29,10 +29,12 @@ The browser talks only to Next. Next stores the API Identity cookie in an httpOn
 Full local development uses three processes:
 
 1. `docker compose up` — Postgres, MailHog, API
-2. `apps/web` — `npm run dev`
-3. `apps/admin` — `npm run dev`
+2. `pnpm nx dev web` — public site on port 3000
+3. `pnpm nx dev admin` — admin app on port 3001
 
-Next apps stay outside Docker in Phase 0.
+Install frontend dependencies once from the repo root with `pnpm install`. Nx runs the existing app scripts. Next apps stay outside Docker.
+
+The API projects are also Nx projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx`, then build or test with `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`. Daily runtime still uses Compose for the API.
 
 ## Repository layout
 
@@ -42,6 +44,12 @@ darsoon/
   implement.md
   GLOSSARY.md
   README.md
+  package.json
+  pnpm-workspace.yaml
+  pnpm-lock.yaml
+  nx.json
+  .prettierrc
+  .prettierignore
   docker-compose.yml
   .env.example
   docs/

@@ -4,6 +4,8 @@ Path: `apps/api`
 
 Solution: `Darsikhoon.slnx`
 
+Nx discovers the `.csproj` projects through `@nx/dotnet`. Project names match the csproj names. Official restore stays `dotnet restore apps/api/Darsikhoon.slnx` from the repo root. After restore, `pnpm nx build Darsikhoon.Api` and `pnpm nx test Darsikhoon.Api.Tests` succeed. Plugin builds pass `--no-restore` and `--no-dependencies`; Nx builds dependent projects first from the project graph. `apps/api/global.json` and `apps/api/Directory.Build.props` stay in `apps/api`. Local runtime stays Compose, or `dotnet run` outside Docker.
+
 ## Projects
 
 | Project | Role |

@@ -9,6 +9,25 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
+  "nx": {
+    "targets": {
+      "next:dev": {
+        "options": {
+          "command": "next dev --port 3000"
+        }
+      },
+      "next:start": {
+        "options": {
+          "command": "next start --port 3000"
+        }
+      },
+      "serve-static": {
+        "options": {
+          "command": "next start --port 3000"
+        }
+      }
+    }
+  },
   "dependencies": {
     "next": "16.5.3",
     "next-intl": "^4.17.5",

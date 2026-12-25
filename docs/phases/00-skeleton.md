@@ -27,3 +27,5 @@ Marketplace catalog, intro, dashboards, blog, workshops data, payments, Vercel i
 ## Follow-up docs
 
 This documentation set was added after Phase 0 so later agents have the full product and operations record.
+
+After Phase 0, the repo moved from per-app npm installs to a root pnpm workspace and Nx. The six API projects are also Nx projects. Daily local start is Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. CI installs with pnpm, checks Prettier, and runs Nx lint, build, and typecheck. Current run instructions live in `docs/operations/local-development.md`. The workspace decision is [`docs/adr/0003-pnpm-nx-workspace.md`](../adr/0003-pnpm-nx-workspace.md).

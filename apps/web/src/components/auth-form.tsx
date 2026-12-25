@@ -48,20 +48,38 @@ export function AuthForm({ mode }: { mode: Mode }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm">
+    <form
+      onSubmit={onSubmit}
+      className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
+    >
       {mode === "register" ? (
         <label className="flex flex-col gap-1 text-sm">
           {t("displayName")}
-          <input name="displayName" required className="rounded-lg border border-stone-300 px-3 py-2" />
+          <input
+            name="displayName"
+            required
+            className="rounded-lg border border-stone-300 px-3 py-2"
+          />
         </label>
       ) : null}
       <label className="flex flex-col gap-1 text-sm">
         {t("email")}
-        <input name="email" type="email" required className="rounded-lg border border-stone-300 px-3 py-2" />
+        <input
+          name="email"
+          type="email"
+          required
+          className="rounded-lg border border-stone-300 px-3 py-2"
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         {t("password")}
-        <input name="password" type="password" required minLength={8} className="rounded-lg border border-stone-300 px-3 py-2" />
+        <input
+          name="password"
+          type="password"
+          required
+          minLength={8}
+          className="rounded-lg border border-stone-300 px-3 py-2"
+        />
       </label>
       {mode === "register" ? (
         <label className="flex flex-col gap-1 text-sm">

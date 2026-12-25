@@ -46,6 +46,7 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 - `apps/web/src/lib/session.ts` and `apps/admin/src/lib/session.ts` stay separate because the Next cookies are separate. That duplication is intentional.
 - Do not copy price, tax, intro limits, or package rules into the frontend as a second implementation.
 - Search the app for an existing helper, query, or component before adding another.
+- Frontend install happens from the root pnpm workspace. Nx runs the existing app scripts. App architecture rules do not change.
 
 ## Single source of truth
 

@@ -7,7 +7,7 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q1 | Product brand is Darsikhoon. Domain starts on Vercel, custom domain later. |
 | Q2 | Phase 0 is a runnable skeleton. Marketplace features come after. |
 | Q3 | One monorepo. Frontends on Vercel. API deployed separately. |
-| Q4 | Next App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, npm. Latest stable Next. .NET 10. Skills from day one. |
+| Q4 | Next App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, pnpm. Latest stable Next. .NET 10. Skills from day one. |
 | Q5 | Docker for local and CI. Production API host later. |
 | Q6 | PostgreSQL. |
 | Q7 | Next BFF. Auth cookie stays httpOnly. |
@@ -44,6 +44,9 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q40/Q41 | Plan accepted. Phase 0 skeleton built, committed, and pushed to `main`. |
 | Q42 | All vendored skills live under `.agents/skills/`, grouped as `next`, `vercel`, and `dotnet`. Cursor discovers them there recursively. |
 | Q43 | New or changed Next.js features follow vendored `nextjs-app-architecture`, adapted to the BFF and .NET API. SOLID, DRY, and single source of truth are required development rules. |
+| Q44 | Frontend package manager is pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed. |
+| Q45 | Nx is the monorepo task runner for `web`, `admin`, and the .NET projects. |
+| Q46 | Local Next apps stay on the host. Docker Compose runs Postgres, MailHog, and the API. |
 
 ## Content correction after Q1/Q11
 

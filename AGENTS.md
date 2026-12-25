@@ -14,6 +14,8 @@ This repository is a Next.js + .NET monorepo:
 - `apps/admin` separate admin app
 - `apps/api` ASP.NET Core API
 
+Frontend install is a root pnpm workspace. Run `pnpm install` from the repo root. Do not install `apps/web` or `apps/admin` with npm. Nx runs the existing app scripts. Start local Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`.
+
 ## Required development rules
 
 These rules apply to every later development stage.

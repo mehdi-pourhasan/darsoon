@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { apiBaseUrl, encodeSession, readApiAuthCookieHeader, WEB_SESSION_COOKIE } from "@/lib/session";
+import {
+  apiBaseUrl,
+  encodeSession,
+  readApiAuthCookieHeader,
+  WEB_SESSION_COOKIE,
+} from "@/lib/session";
 
 export async function POST(request: Request) {
   const body = await request.text();

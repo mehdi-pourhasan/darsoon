@@ -1,5 +1,74 @@
 # Changelog
 
+## 2026-12-25 — drop editor formatter IDs from workspace settings
+
+- Removed `editor.formatOnSave` and `editor.defaultFormatter` from `.vscode/settings.json`. Those formatter extension IDs are not installed in this Cursor environment, so the settings schema rejected them.
+- Kept the `bin`/`obj` explorer hides. Official formatting remains `pnpm nx format:write` and `pnpm nx format:check --all`.
+
+## 2026-12-25 — Prettier and official Nx lint
+
+- Installed Prettier at the workspace root and added `.prettierrc` and `.prettierignore`.
+- Formatted TypeScript, TSX, and `nx.json` with the current double-quote and semicolon style.
+- Kept Markdown, vendored skills, C#, lockfiles, and generated Next files out of Prettier through `.prettierignore`.
+- Made `pnpm nx lint web` and `pnpm nx lint admin` the official lint path. `eslint:lint` remains a plugin target scoped to the two Next apps.
+- Added a CI format job that runs `pnpm nx format:check --all`.
+- Documented format and lint commands in local development and CI docs.
+
+## 2026-12-25 — CI, Vercel notes, and pnpm/Nx docs
+
+- Moved GitHub Actions frontend jobs to root `pnpm install --frozen-lockfile` and Nx lint, build, then typecheck.
+- Kept the API CI job on `dotnet restore/build/test` and kept `docker compose config`.
+- Recorded Vercel import settings: Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. The projects are still imported by hand.
+- Added ADR 0003 for the pnpm workspace and Nx decision.
+- Updated living docs so CI and Vercel no longer describe per-app npm installs.
+
+## 2026-12-25 — local Compose and Nx verification
+
+- Kept `docker-compose.yml` without web or admin services. Next apps still run on the host.
+- Left `API_INTERNAL_URL` at `http://localhost:5001`.
+- Verified the daily stack: `docker compose up --build`, `/health`, `pnpm nx dev web` on 3000, and `pnpm nx dev admin` on 3001.
+- Verified admin login, web registration mail in MailHog, and the web account page against the running API.
+- Re-ran Nx lint, build, and typecheck for web and admin, and confirmed second-run cache hits for web, admin, and `Darsikhoon.Api`.
+
+## 2026-12-25 — .NET projects on Nx
+
+- Restored `apps/api/Darsikhoon.slnx` and connected the six API projects to Nx through `@nx/dotnet`.
+- Verified `pnpm nx build Darsikhoon.Api` and `pnpm nx test Darsikhoon.Api.Tests`. Plugin builds still need a prior `dotnet restore` because they run with `--no-restore`.
+- Scoped Nx `build` cache output `{projectRoot}/.next` to `web` and `admin` so .NET `build` caches `bin` and `obj`.
+- Left `apps/api/global.json` and `apps/api/Directory.Build.props` in `apps/api`. Daily Compose start is still the next migration phase.
+
+## 2026-12-25 — pin Nx Next plugin ports
+
+- Overrode inferred `@nx/next` targets `next:dev`, `next:start`, and `serve-static` in `apps/web/package.json` and `apps/admin/package.json`.
+- Those plugin commands now keep web on port 3000 and admin on port 3001, matching the existing app scripts.
+
+## 2026-12-25 — require Prettier and Nx lint in the migration plan
+
+- Updated `to-nx-pnpm.md` so closeout now depends on two required phases: root Prettier with `pnpm nx format:check --all`, and working `pnpm nx lint web` / `pnpm nx lint admin`.
+- Prettier is still not installed. ESLint already exists in both Next apps; the new phase makes the official Nx lint path mandatory.
+
+## 2026-12-25 — Nx task runner
+
+- Added Nx `24.2.1` with `@nx/next`, `@nx/dotnet`, and `@nx/eslint`, all on the same version.
+- Declined Nx Cloud. App `package.json` scripts were not rewritten to `nx ...`.
+- Nx project names are `web` and `admin`. `@nx/dotnet` already lists the six API projects; restore, build, and test through Nx stay in the next phase.
+- Local start docs now use `pnpm nx dev web` and `pnpm nx dev admin`. CI still uses the previous npm jobs.
+
+## 2026-12-25 — root pnpm workspace
+
+- Added root `package.json`, `pnpm-workspace.yaml`, and `pnpm-lock.yaml`.
+- Removed per-app `package-lock.json` files and replaced the separate npm installs.
+- Allowed native builds for `@parcel/watcher` and `@swc/core` in `allowBuilds`.
+- Updated local install and start docs to the root pnpm workspace. Nx and CI migration are still later phases.
+
+## 2026-12-25 — lock pnpm and Nx decisions
+
+- Updated locked decision `Q4` from npm to pnpm.
+- Added `Q44` for the root pnpm workspace and `pnpm-lock.yaml`.
+- Added `Q45` for Nx as the monorepo task runner.
+- Added `Q46` to keep Next apps on the host while Compose runs Postgres, MailHog, and the API.
+- Aligned `implement.md` with those decisions. Workspace files are not created until the next implementation phase.
+
 ## 2026-12-25 — hide .NET bin and obj in the workspace
 
 - Added `.vscode/settings.json` with `files.exclude`, `search.exclude`, and `files.watcherExclude` for `**/bin` and `**/obj`.

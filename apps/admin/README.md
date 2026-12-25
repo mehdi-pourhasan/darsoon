@@ -7,9 +7,11 @@ Separate admin app. Login requires role `Admin`.
 
 ## Run
 
+From the repo root:
+
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm nx dev admin
 ```
 
 Seeded local admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`

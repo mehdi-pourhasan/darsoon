@@ -73,12 +73,13 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 
 | Doc | Purpose |
 | --- | --- |
-| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q43 |
+| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q46 |
 | [changelog.md](changelog.md) | Written change log |
 | [known-issues.md](known-issues.md) | Current limitations and false alarms |
 | [skills.md](skills.md) | Vendored Next, Vercel, and .NET skills |
 | [adr/0001-phase-0-skeleton.md](adr/0001-phase-0-skeleton.md) | Phase 0 ADR |
 | [adr/0002-documentation-map.md](adr/0002-documentation-map.md) | Why this docs tree exists |
+| [adr/0003-pnpm-nx-workspace.md](adr/0003-pnpm-nx-workspace.md) | Why the repo uses a pnpm workspace and Nx |
 
 ## Writing rules
 

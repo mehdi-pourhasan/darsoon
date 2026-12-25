@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+coverage
+pnpm-lock.yaml
+.nx
+apps/api/**/bin
+apps/api/**/obj
+apps/web/next-env.d.ts
+apps/admin/next-env.d.ts
+.agents/skills
+skills-lock.json
+apps/api/**/*.cs
+*.md

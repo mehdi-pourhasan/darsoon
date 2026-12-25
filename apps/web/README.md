@@ -7,9 +7,11 @@ Public site and later payer/tutor dashboards.
 
 ## Run
 
+From the repo root:
+
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm nx dev web
 ```
 
 The API should already be available at `API_INTERNAL_URL` (default `http://localhost:5001`).

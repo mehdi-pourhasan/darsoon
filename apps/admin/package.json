@@ -9,6 +9,25 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
+  "nx": {
+    "targets": {
+      "next:dev": {
+        "options": {
+          "command": "next dev --port 3001"
+        }
+      },
+      "next:start": {
+        "options": {
+          "command": "next start --port 3001"
+        }
+      },
+      "serve-static": {
+        "options": {
+          "command": "next start --port 3001"
+        }
+      }
+    }
+  },
   "dependencies": {
     "@refinedev/core": "^5.0.12",
     "@refinedev/nextjs-router": "^7.0.5",
