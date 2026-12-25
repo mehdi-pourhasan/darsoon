@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — manual CI run
+
+- Added `workflow_dispatch` to `.github/workflows/ci.yml` so the CI workflow can be started from **Run workflow**.
+- Documented the manual trigger in `docs/operations/ci-cd.md`.
+
 ## 2026-12-25 — drop editor formatter IDs from workspace settings
 
 - Removed `editor.formatOnSave` and `editor.defaultFormatter` from `.vscode/settings.json`. Those formatter extension IDs are not installed in this Cursor environment, so the settings schema rejected them.

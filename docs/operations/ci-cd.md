@@ -2,7 +2,7 @@
 
 File: `.github/workflows/ci.yml`
 
-Runs on pull requests and pushes to `main`.
+Runs on pull requests, pushes to `main`, and manual `workflow_dispatch`. The Actions page for this workflow then shows **Run workflow**.
 
 ## Jobs
 
