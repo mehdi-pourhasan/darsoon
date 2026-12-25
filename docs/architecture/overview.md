@@ -29,10 +29,10 @@ The browser talks only to Next. Next stores the API Identity cookie in an httpOn
 Full local development uses three processes:
 
 1. `docker compose up` — Postgres, MailHog, API
-2. `pnpm --filter web run dev` — public site on port 3000
-3. `pnpm --filter admin run dev` — admin app on port 3001
+2. `pnpm nx dev web` — public site on port 3000
+3. `pnpm nx dev admin` — admin app on port 3001
 
-Install frontend dependencies once from the repo root with `pnpm install`. Next apps stay outside Docker.
+Install frontend dependencies once from the repo root with `pnpm install`. Nx runs the existing app scripts. Next apps stay outside Docker.
 
 ## Repository layout
 
@@ -45,6 +45,7 @@ darsoon/
   package.json
   pnpm-workspace.yaml
   pnpm-lock.yaml
+  nx.json
   docker-compose.yml
   .env.example
   docs/

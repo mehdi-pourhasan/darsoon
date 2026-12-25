@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-25 — pin Nx Next plugin ports
+
+- Overrode inferred `@nx/next` targets `next:dev`, `next:start`, and `serve-static` in `apps/web/package.json` and `apps/admin/package.json`.
+- Those plugin commands now keep web on port 3000 and admin on port 3001, matching the existing app scripts.
+
+## 2026-12-25 — require Prettier and Nx lint in the migration plan
+
+- Updated `to-nx-pnpm.md` so closeout now depends on two required phases: root Prettier with `pnpm nx format:check --all`, and working `pnpm nx lint web` / `pnpm nx lint admin`.
+- Prettier is still not installed. ESLint already exists in both Next apps; the new phase makes the official Nx lint path mandatory.
+
+## 2026-12-25 — Nx task runner
+
+- Added Nx `24.2.1` with `@nx/next`, `@nx/dotnet`, and `@nx/eslint`, all on the same version.
+- Declined Nx Cloud. App `package.json` scripts were not rewritten to `nx ...`.
+- Nx project names are `web` and `admin`. `@nx/dotnet` already lists the six API projects; restore, build, and test through Nx stay in the next phase.
+- Local start docs now use `pnpm nx dev web` and `pnpm nx dev admin`. CI still uses the previous npm jobs.
+
 ## 2026-12-25 — root pnpm workspace
 
 - Added root `package.json`, `pnpm-workspace.yaml`, and `pnpm-lock.yaml`.

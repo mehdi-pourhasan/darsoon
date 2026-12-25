@@ -18,7 +18,7 @@ The two Vercel projects still need a dashboard import with Root Directory `apps/
 
 ## GitHub Actions still use npm
 
-`.github/workflows/ci.yml` still runs `npm ci` inside each app. That job will fail on this branch until the later CI migration phase, because the per-app `package-lock.json` files are gone.
+`.github/workflows/ci.yml` still runs `npm ci` inside each app. That job will fail on this branch until the later CI migration phase, because the per-app `package-lock.json` files are gone. Nx is already installed locally; CI does not use it yet.
 
 ## pnpm peer warnings for ESLint 10
 

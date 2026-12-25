@@ -4,5 +4,22 @@
   "packageManager": "pnpm@12.15.0",
   "engines": {
     "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "nx dev web",
+    "dev:admin": "nx dev admin",
+    "lint": "nx run-many -t lint",
+    "typecheck": "nx run-many -t typecheck",
+    "build": "nx run-many -t build"
+  },
+  "nx": {
+    "includedScripts": []
+  },
+  "devDependencies": {
+    "@nx/dotnet": "24.2.1",
+    "@nx/eslint": "24.2.1",
+    "@nx/next": "24.2.1",
+    "eslint": "^10.0.0",
+    "nx": "24.2.1"
   }
 }

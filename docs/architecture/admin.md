@@ -48,9 +48,11 @@ App scripts stay in `apps/admin/package.json`:
 - `lint` — `eslint`
 - `typecheck` — `tsc --noEmit`
 
-Official local commands run from the repo root:
+Official local commands run from the repo root and execute those same scripts:
 
-- `pnpm --filter admin run dev`
-- `pnpm --filter admin run build`
-- `pnpm --filter admin run lint`
-- `pnpm --filter admin run typecheck`
+- `pnpm nx dev admin`
+- `pnpm nx build admin`
+- `pnpm nx lint admin`
+- `pnpm nx typecheck admin`
+
+The `@nx/next` plugin also infers `next:dev`, `next:start`, and `serve-static`. `apps/admin/package.json` overrides those commands so they keep `--port 3001`.

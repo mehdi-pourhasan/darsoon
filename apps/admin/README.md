@@ -11,7 +11,7 @@ From the repo root:
 
 ```bash
 pnpm install
-pnpm --filter admin run dev
+pnpm nx dev admin
 ```
 
 Seeded local admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`

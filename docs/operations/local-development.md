@@ -4,6 +4,7 @@
 
 - Docker Desktop with Compose
 - Node.js 22 and pnpm 12
+- Nx is installed by `pnpm install`. A global Nx install is not required
 - .NET 10 SDK if you run the API outside Docker
 
 ## Editor
@@ -22,11 +23,11 @@ docker compose up --build
 In two other terminals, still from the repo root:
 
 ```bash
-pnpm --filter web run dev
-pnpm --filter admin run dev
+pnpm nx dev web
+pnpm nx dev admin
 ```
 
-`pnpm install` is required the first time, and again after `package.json` or `pnpm-lock.yaml` changes. Do not run `npm install` inside `apps/web` or `apps/admin`.
+`pnpm install` is required the first time, and again after `package.json` or `pnpm-lock.yaml` changes. Do not run `npm install` inside `apps/web` or `apps/admin`. `pnpm nx dev web` runs the existing `dev` script, so the site stays on port 3000. `pnpm nx dev admin` stays on port 3001. The plugin targets `next:dev` and `next:start` use the same ports.
 
 ## Daily start
 
@@ -43,8 +44,8 @@ docker compose up
 Then:
 
 ```bash
-pnpm --filter web run dev
-pnpm --filter admin run dev
+pnpm nx dev web
+pnpm nx dev admin
 ```
 
 Use `docker compose up --build` only after API or Dockerfile changes.

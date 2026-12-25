@@ -11,7 +11,7 @@ From the repo root:
 
 ```bash
 pnpm install
-pnpm --filter web run dev
+pnpm nx dev web
 ```
 
 The API should already be available at `API_INTERNAL_URL` (default `http://localhost:5001`).

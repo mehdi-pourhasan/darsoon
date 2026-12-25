@@ -72,6 +72,7 @@ darsoon/
   package.json
   pnpm-workspace.yaml
   pnpm-lock.yaml
+  nx.json
   docker-compose.yml
   .env.example
   docs/
@@ -145,7 +146,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Complete documentation set under `docs/`.
 - Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search.
 
-The root pnpm workspace is in place. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm --filter web run dev` and `pnpm --filter admin run dev` until Nx lands. Nx is locked in `Q45` and is not installed yet. GitHub Actions still run the previous npm jobs and are updated in a later migration phase.
+The root pnpm workspace and Nx `24.2.1` are in place. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Those targets run the existing app scripts, so web stays on port 3000 and admin stays on port 3001. The inferred plugin targets `next:dev`, `next:start`, and `serve-static` are overridden in each app `package.json` so they keep the same ports. Nx Cloud is not connected. GitHub Actions still run the previous npm jobs and are updated in a later migration phase. .NET restore, build, and test through Nx are the next migration phase. Prettier is not installed yet. The remaining migration plan in `to-nx-pnpm.md` now requires Prettier format checks and working Nx lint for web and admin before closeout.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 

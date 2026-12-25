@@ -46,4 +46,4 @@ docker compose logs api
 
 API logs may mention missing `libgssapi_krb5.so.2`. Npgsql still migrates and serves `/health`. See `docs/known-issues.md`.
 
-Next apps are not Compose services. Start them on the host from the repo root with `pnpm --filter web run dev` and `pnpm --filter admin run dev`.
+Next apps are not Compose services. Start them on the host from the repo root with `pnpm nx dev web` and `pnpm nx dev admin`.

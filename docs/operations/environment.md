@@ -8,7 +8,7 @@ Do not commit real secrets. `.env` files are gitignored. `.env.example` is the t
 | --- | --- | --- |
 | `API_INTERNAL_URL` | `http://localhost:5001` | web and admin BFF |
 
-`apps/web/.env.example` and `apps/admin/.env.example` document this. Running Next from the repo root with pnpm does not move those files.
+`apps/web/.env.example` and `apps/admin/.env.example` document this. Running Next from the repo root with pnpm or Nx does not move those files.
 
 ## API
 

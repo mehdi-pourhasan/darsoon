@@ -4,6 +4,8 @@ Path: `apps/api`
 
 Solution: `Darsikhoon.slnx`
 
+Nx discovers the `.csproj` projects through `@nx/dotnet`. Official restore stays `dotnet restore Darsikhoon.slnx`. Nx build and test of these projects are verified in the next migration phase. Local runtime stays Compose, or `dotnet run` outside Docker.
+
 ## Projects
 
 | Project | Role |

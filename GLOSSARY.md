@@ -18,4 +18,5 @@
 - **IFileStorage**: Upload abstraction. Local disk now, cloud later.
 - **Single source of truth**: Product data lives in PostgreSQL through the .NET API. Next, URL, and client UI state do not become a second copy of that data.
 - **pnpm**: Root workspace package manager. It owns `pnpm-lock.yaml` and installs `apps/web` and `apps/admin`.
+- **Nx**: Monorepo task runner. It runs app scripts, caches eligible tasks, and can build or test the .NET projects.
 - **Workspace**: The root pnpm install that treats `apps/web` and `apps/admin` as packages.

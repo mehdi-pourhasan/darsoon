@@ -22,8 +22,8 @@ docker compose up --build
 In separate terminals, still from the repo root:
 
 ```bash
-pnpm --filter web run dev
-pnpm --filter admin run dev
+pnpm nx dev web
+pnpm nx dev admin
 ```
 
 ## Daily start
@@ -32,8 +32,8 @@ pnpm --filter admin run dev
 
 ```bash
 docker compose up
-pnpm --filter web run dev
-pnpm --filter admin run dev
+pnpm nx dev web
+pnpm nx dev admin
 ```
 
 If the API runs outside Docker:
