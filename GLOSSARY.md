@@ -17,3 +17,5 @@
 - **BFF**: Next.js route handlers that keep API cookies off the browser.
 - **IFileStorage**: Upload abstraction. Local disk now, cloud later.
 - **Single source of truth**: Product data lives in PostgreSQL through the .NET API. Next, URL, and client UI state do not become a second copy of that data.
+- **pnpm**: Root workspace package manager. It owns `pnpm-lock.yaml` and installs `apps/web` and `apps/admin`.
+- **Workspace**: The root pnpm install that treats `apps/web` and `apps/admin` as packages.

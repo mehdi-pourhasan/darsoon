@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — root pnpm workspace
+
+- Added root `package.json`, `pnpm-workspace.yaml`, and `pnpm-lock.yaml`.
+- Removed per-app `package-lock.json` files and replaced the separate npm installs.
+- Allowed native builds for `@parcel/watcher` and `@swc/core` in `allowBuilds`.
+- Updated local install and start docs to the root pnpm workspace. Nx and CI migration are still later phases.
+
 ## 2026-12-25 — lock pnpm and Nx decisions
 
 - Updated locked decision `Q4` from npm to pnpm.

@@ -12,25 +12,28 @@ Read `implement.md` before changing architecture. The full written map is `docs/
 
 ## First start
 
+From the repo root:
+
 ```bash
+pnpm install
 docker compose up --build
 ```
 
-In separate terminals:
+In separate terminals, still from the repo root:
 
 ```bash
-cd apps/web && npm install && npm run dev
-cd apps/admin && npm install && npm run dev
+pnpm --filter web run dev
+pnpm --filter admin run dev
 ```
 
 ## Daily start
 
-`npm install` is only needed after dependency changes. `--build` is only needed after API or Dockerfile changes.
+`pnpm install` is only needed after dependency changes. `--build` is only needed after API or Dockerfile changes.
 
 ```bash
 docker compose up
-cd apps/web && npm run dev
-cd apps/admin && npm run dev
+pnpm --filter web run dev
+pnpm --filter admin run dev
 ```
 
 If the API runs outside Docker:

@@ -26,7 +26,7 @@ Product specs:
 | Phase 0 | Runnable skeleton only |
 | Repo | Separate monorepo at `Desktop/darsoon`, not another local workspace |
 | Frontend | Next.js 16.5.3, App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, pnpm |
-| Package manager | pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed when the workspace lands |
+| Package manager | pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed |
 | Task runner | Nx for `web`, `admin`, and the .NET projects |
 | Local Next host | Next apps stay on the host. Docker Compose runs Postgres, MailHog, and the API |
 | Locale | Default `fa` unprefixed, English at `/en`, URLs stay English |
@@ -69,6 +69,9 @@ darsoon/
   implement.md
   GLOSSARY.md
   README.md
+  package.json
+  pnpm-workspace.yaml
+  pnpm-lock.yaml
   docker-compose.yml
   .env.example
   docs/
@@ -142,7 +145,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Complete documentation set under `docs/`.
 - Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search.
 
-pnpm and Nx are locked in `Q4` and `Q44`–`Q46`. The root workspace files are not created yet. Until that lands, local Next start commands in the operations docs still describe the current npm installs.
+The root pnpm workspace is in place. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm --filter web run dev` and `pnpm --filter admin run dev` until Nx lands. Nx is locked in `Q45` and is not installed yet. GitHub Actions still run the previous npm jobs and are updated in a later migration phase.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 

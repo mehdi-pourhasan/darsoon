@@ -18,6 +18,10 @@ Thumbs.db
 **/.next/
 **/out/
 
+# pnpm
+.pnpm-store
+pnpm-debug.log*
+
 # Env
 .env
 .env.*

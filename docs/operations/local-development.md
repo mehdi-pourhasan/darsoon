@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker Desktop with Compose
-- Node.js 22 and npm
+- Node.js 22 and pnpm 12
 - .NET 10 SDK if you run the API outside Docker
 
 ## Editor
@@ -15,21 +15,22 @@
 From the repo root:
 
 ```bash
+pnpm install
 docker compose up --build
 ```
 
-In two other terminals:
+In two other terminals, still from the repo root:
 
 ```bash
-cd apps/web && npm install && npm run dev
-cd apps/admin && npm install && npm run dev
+pnpm --filter web run dev
+pnpm --filter admin run dev
 ```
 
-`npm install` is required the first time, and again after `package.json` or lockfile changes.
+`pnpm install` is required the first time, and again after `package.json` or `pnpm-lock.yaml` changes. Do not run `npm install` inside `apps/web` or `apps/admin`.
 
 ## Daily start
 
-You do not need `--build` or `npm install` every day.
+You do not need `--build` or `pnpm install` every day.
 
 If Compose services are already running, leave them.
 
@@ -42,8 +43,8 @@ docker compose up
 Then:
 
 ```bash
-cd apps/web && npm run dev
-cd apps/admin && npm run dev
+pnpm --filter web run dev
+pnpm --filter admin run dev
 ```
 
 Use `docker compose up --build` only after API or Dockerfile changes.
@@ -92,4 +93,5 @@ Local API connection uses host port `5433`.
 
 - Starting Compose while another process owns 5432 is fine: Darsikhoon publishes 5433
 - Opening the site before the API is healthy makes account pages show the API-down message
-- Running `npm install` on every start is unnecessary
+- Running `pnpm install` on every start is unnecessary
+- Installing with npm inside an app recreates a second lockfile and is not the workspace path

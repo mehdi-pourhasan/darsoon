@@ -17,6 +17,8 @@ GitHub and Vercel accounts are available. Importing the two projects is still a 
 - Production branch: `main`
 - Preview: pull requests
 - Do not set Root Directory to the repo root
+- The official frontend lockfile is the root `pnpm-lock.yaml`
+- Keep **Include source files outside of the Root Directory** enabled so Vercel can see the root workspace files
 
 ## Until a public API exists
 

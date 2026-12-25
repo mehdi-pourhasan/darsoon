@@ -14,6 +14,8 @@ This repository is a Next.js + .NET monorepo:
 - `apps/admin` separate admin app
 - `apps/api` ASP.NET Core API
 
+Frontend install is a root pnpm workspace. Run `pnpm install` from the repo root. Do not install `apps/web` or `apps/admin` with npm.
+
 ## Required development rules
 
 These rules apply to every later development stage.

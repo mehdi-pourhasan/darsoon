@@ -1,6 +1,6 @@
 # برنامه کامل مهاجرت به pnpm و Nx
 
-این فایل برنامه اجرایی است. فاز ۰ و فاز ۱ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
+این فایل برنامه اجرایی است. فاز ۰ تا فاز ۲ انجام شده‌اند و کار روی شاخه `feature/pnpm-nx-workspace` است.
 
 بعد از انجام همه تودوها باید این سه کار با هم تمام شده باشند:
 
@@ -508,20 +508,22 @@ dotnet run --project src/Darsikhoon.Api
 
 ### فاز ۲. ساخت workspace مربوط به pnpm
 
-- [ ] `pnpm-workspace.yaml` در ریشه ساخته شود
-- [ ] `package.json` ریشه ساخته شود
-- [ ] `apps/web/node_modules` حذف شود
-- [ ] `apps/admin/node_modules` حذف شود
-- [ ] `apps/web/package-lock.json` حذف شود
-- [ ] `apps/admin/package-lock.json` حذف شود
-- [ ] `package.json` هر اپ و وابستگی‌های فعلی حفظ شود
-- [ ] اسکریپت‌های فعلی اپ‌ها حفظ شود
-- [ ] از ریشه `pnpm install` اجرا شود
-- [ ] `pnpm-lock.yaml` در ریشه ساخته شده باشد
-- [ ] هیچ `package-lock.json` در اپ‌ها نمانده باشد
-- [ ] `pnpm --filter web run lint` موفق باشد
-- [ ] `pnpm --filter admin run lint` موفق باشد
-- [ ] `pnpm --filter web exec tsc --noEmit` فقط بعد از یک build موفق معنی دارد. این را برای فاز ۶ بگذار
+- [x] `pnpm-workspace.yaml` در ریشه ساخته شود
+- [x] `package.json` ریشه ساخته شود
+- [x] `apps/web/node_modules` حذف شود
+- [x] `apps/admin/node_modules` حذف شود
+- [x] `apps/web/package-lock.json` حذف شود
+- [x] `apps/admin/package-lock.json` حذف شود
+- [x] `package.json` هر اپ و وابستگی‌های فعلی حفظ شود
+- [x] اسکریپت‌های فعلی اپ‌ها حفظ شود
+- [x] از ریشه `pnpm install` اجرا شود
+- [x] `pnpm-lock.yaml` در ریشه ساخته شده باشد
+- [x] هیچ `package-lock.json` در اپ‌ها نمانده باشد
+- [x] `pnpm --filter web run lint` موفق باشد
+- [x] `pnpm --filter admin run lint` موفق باشد
+- [x] `pnpm --filter web exec tsc --noEmit` فقط بعد از یک build موفق معنی دارد. این را برای فاز ۶ بگذار
+
+یادداشت فاز ۲: اولین `pnpm install` با `ERR_PNPM_IGNORED_BUILDS` برای `@parcel/watcher` و `@swc/core` شکست خورد. در pnpm 12 باید هر دو در `allowBuilds` داخل `pnpm-workspace.yaml` با `true` تأیید شوند. اسکریپت‌های ریشه با `nx` هنوز اضافه نشدند، چون Nx مال فاز ۳ است.
 
 اگر این فاز شکست خورد، سراغ Nx نرو.
 
@@ -1141,4 +1143,4 @@ rg "npm install|npm ci|npm run|package-lock.json" README.md AGENTS.md implement.
 - [ ] `implement.md` و `docs/changelog.md` وضعیت جدید را می‌گویند
 - [ ] هیچ داک زنده‌ای هنوز `npm` را مسیر رسمی نداند
 
-فاز ۰ و فاز ۱ انجام شده‌اند. فایل اجرایی workspace هنوز ساخته نشده است.
+فاز ۰ تا فاز ۲ انجام شده‌اند. Nx هنوز اضافه نشده است.

@@ -37,3 +37,20 @@ Local separate port now. Separate Vercel project. Later `admin.<domain>`.
 Tutor applications, users, courses, packages, payouts, content, workshops. See `docs/phases/05-admin.md`.
 
 New or changed admin features follow [`frontend-rules.md`](frontend-rules.md) and `nextjs-app-architecture`. Refine remains the admin data layer against the admin BFF.
+
+## Scripts
+
+App scripts stay in `apps/admin/package.json`:
+
+- `dev` — `next dev --port 3001`
+- `build` — `next build`
+- `start` — `next start --port 3001`
+- `lint` — `eslint`
+- `typecheck` — `tsc --noEmit`
+
+Official local commands run from the repo root:
+
+- `pnpm --filter admin run dev`
+- `pnpm --filter admin run build`
+- `pnpm --filter admin run lint`
+- `pnpm --filter admin run typecheck`
