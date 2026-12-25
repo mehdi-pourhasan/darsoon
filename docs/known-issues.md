@@ -12,6 +12,10 @@ This machine already uses 5432. Darsikhoon publishes Postgres on 5433. Inside Do
 
 Npgsql may log that `libgssapi_krb5.so.2` is missing. Migrations and `/health` still succeed. A later Dockerfile can install the library if GSS auth is needed.
 
+## First pull request had no GitHub Actions runs
+
+Pull request #1 and the merge to `main` created no workflow runs. Pull request #2 did start CI, and that run succeeded. CI now also runs on every branch push, so a later pull request still gets a run if GitHub misses the pull request event.
+
 ## Vercel projects not imported yet
 
 The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml` is available. This machine has no Vercel CLI link.
