@@ -1,0 +1,1 @@
+export const HTTP_STATUS_FORBIDDEN = 403;

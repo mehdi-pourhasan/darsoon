@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 
-export default async function WorkshopsPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+async function WorkshopsContent() {
   const t = await getTranslations();
 
   return (
@@ -12,5 +11,13 @@ export default async function WorkshopsPage({ params }: { params: Promise<{ loca
         {t("emptyWorkshops")}
       </p>
     </main>
+  );
+}
+
+export default function WorkshopsPage() {
+  return (
+    <Suspense fallback={null}>
+      <WorkshopsContent />
+    </Suspense>
   );
 }

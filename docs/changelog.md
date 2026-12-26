@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-12-26 — constants folders, no optionals, utils
+
+- Split each constant into `src/constants/<concern>/` with one constant per file in both apps.
+- Moved `parseJsonText` and `readRequestJson` to `src/utils/` because they are generic helpers used in more than one place.
+- Replaced optional model fields with `Type | null`. Recorded the no-optional rule in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Replaced current-user load string statuses with `CurrentUserLoadStatus`.
+- Removed the empty `BffPostSuccess` and `BffPostFailure` files. `BffPostResult` now holds the union.
+- Admin catch-all route exports each HTTP method and calls `proxyAdminRoute`. Logout route files stay because Next maps those URLs.
+
+## 2026-12-26 — frontend structure: constants, no `as`, BFF helpers
+
+- Added `src/constants/` in `apps/web` and `apps/admin` for cookies, API paths, HTTP status and error strings, fonts, routes, and roles. Recorded the rule in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Forbade TypeScript `as` assertions and `as const` in app code. ESLint uses `@typescript-eslint/consistent-type-assertions` with `assertionStyle: "never"`. Import aliases such as `locale as rootLocale` stay allowed.
+- Split `models/api.ts` into one concern per file. Auth form state, current-user load, and BFF post results live in their own model files. Unknown JSON is parsed with Zod, not type assertions.
+- Replaced per-route `fetch` try/catch with `requestApi` and `requestApiJson`. Native `fetch` stays. Axios and ky were not added.
+- Moved session helpers into `src/lib/session/`, BFF forwarding into `src/lib/bff/`, and replaced `post-json` with `postBffJson`. Replaced `useAuthAction` with `useAuthForm`.
+- Layouts compose `LocaleDocument`. Account and admin dashboard pages stay synchronous and stream reads behind Suspense. Removed `instant = false`.
+- Admin login, logout, and `/api/admin/[...path]` are thin routes. The catch-all proxy handles GET, POST, PUT, PATCH, and DELETE.
+- The BFF cookie mechanism is unchanged, so `docs/decisions/locked.md` is unchanged.
+
+## 2026-12-25 — locale from root params and auth refactor in both apps
+
+- Replaced `setRequestLocale` with `next/root-params` in `apps/web/src/i18n/request.ts` and `apps/admin/src/i18n/request.ts`. Removed the calls from layouts and pages. The deprecated API no longer appears in the code.
+- Moved every type and schema into `src/models/` in both apps: `auth.ts`, `user.ts`, `api.ts`. Inline types were removed from pages, routes, and `lib`. Rule recorded in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Applied the web auth refactor to `apps/admin`: Zod login schema, `AdminLoginForm` on `useActionState`, `lib/session.ts` with `readAdminSession`, `setAdminSession`, and `clearAdminSession`, and the admin login route rewritten on the shared helpers. Added `invalidInput` to admin messages.
+- Added `zod` to `apps/admin`. Added a `redirectTo` argument to `useAuthAction` in both apps.
+- Verified with `format:check`, `lint` for both apps, `tsc`, and `next build` for both apps. Removed the regenerated `next-env.d.ts` and `tsconfig.tsbuildinfo`.
+- `docs/decisions/locked.md` is unchanged because the BFF cookie mechanism is the same.
+
+## 2026-12-25 — web auth refactor
+
+- Removed generated `apps/web/tsconfig.tsbuildinfo` and `apps/web/next-env.d.ts`. Both are gitignored, and Next recreates them on `dev` or `build`.
+- Added `zod` to `apps/web` and moved login and register rules into `src/models/auth.ts`. The forms and BFF route handlers validate with the same schemas.
+- Replaced `components/auth-form.tsx` with `LoginForm` and `RegisterForm`. Each uses `useActionState` through `src/lib/use-auth-action.ts`, and `src/lib/post-json.ts` handles the POST.
+- Split BFF session helpers in `src/lib/session.ts` (read, set, and clear the Next cookie) and moved the API forwarding into `src/lib/api.ts`. Login and register route handlers share the forwarder. The account, `me`, and logout handlers use the session helpers.
+- Added the `invalidInput` message to `messages/fa.json` and `messages/en.json`.
+- The BFF cookie mechanism is unchanged, so `docs/decisions/locked.md` is unchanged. `apps/admin` still uses its own auth form and session file and has not been refactored.
+
 ## 2026-12-25 — CI Actions on Node 24
 
 - Bumped GitHub Actions in `.github/workflows/ci.yml` to Node 24 runtimes: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, and `actions/setup-dotnet@v6`.

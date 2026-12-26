@@ -14,7 +14,7 @@ That skill is the required layout for App Router work:
 - `'use client'` stays on interactive leaves.
 - The page owns the Suspense boundary. The feature owns the skeleton in the same file.
 - Feature folders live under `src/features/` because both Next apps use `src/`.
-- Shared UI primitives live in `src/components/`. Session, i18n, and other non-domain helpers live in `src/lib/` or `src/i18n/`.
+- Shared UI primitives live in `src/components/`. Session, i18n, and other non-domain helpers live in `src/lib/` or `src/i18n/`. Generic helpers live in `src/utils/`.
 
 Phase 0 skeleton pages may stay as shipped until that route is changed. The first later change to a route brings that route onto this architecture.
 
@@ -30,6 +30,44 @@ The vendored skill examples sometimes read a local database or write through Ser
 - Price, tax, eligibility, and other business rules stay in .NET. Next may preview a quote. The API remains the source of truth.
 - Map API DTOs at the query boundary. Components receive Darsikhoon view models, not API entity shapes.
 
+## Types and models
+
+- Every TypeScript `type` or `interface` that describes data, a request or response body, form state, or a view model lives in `src/models/` of its app. Put one concern per file, such as `models/auth.ts` or `models/user.ts`.
+- Import types from `@/models/...`. Do not declare them inline in components, routes, pages, or `lib/` files.
+- Zod schemas live in `src/models/` too. Derive types with `z.infer` next to the schema.
+- Keep the local type only when it is a private helper that never leaves its file. Move it to `models/` as soon as a second file needs it.
+- `apps/web` and `apps/admin` each keep their own `models/`. Do not share them across apps without a new decision.
+- Parse unknown JSON with the Zod schema at the boundary. Do not trust `response.json()` with a type assertion.
+
+## Constants
+
+- Every shared constant lives in `src/constants/` of its app.
+- Group constants by concern in a subdirectory, such as `constants/api/`, `constants/http/`, `constants/routes/`, `constants/cookies/`, `constants/roles/`, and `constants/fonts/`.
+- Put one constant in each file, such as `constants/http/json-content-type.ts` or `constants/routes/login-path.ts`.
+- Import constants from the file that owns them. Do not use barrel `index.ts` files.
+- Do not declare cookie names, route paths, font loaders, HTTP status codes, or role names inline in components, routes, pages, or `lib/` files.
+- Keep a local constant only when it never leaves its file. Move it to `constants/` as soon as a second file needs it.
+- `apps/web` and `apps/admin` each keep their own `constants/`. Do not share them across apps without a new decision.
+
+## Optional values
+
+- Optional properties and optional parameters are forbidden. Do not write `field?: Type` or `param?: Type`.
+- A value is either present or `null`. Use `Type | null`.
+- Zod fields use `.nullable()` when the payload may send `null`. Do not use `.optional()`.
+- Optional chaining (`?.`) is allowed only when a platform API returns `undefined`, and the result must be normalized to `null` or a concrete value before it leaves that function.
+
+## Utils
+
+- Generic helpers that are not domain logic live in `src/utils/` of each app, such as `utils/parse-json-text.ts` and `utils/read-request-json.ts`.
+- Keep a helper in `utils/` only when more than one place needs it.
+
+## Type assertions
+
+- TypeScript `as` assertions and angle-bracket assertions are forbidden in app code.
+- `as const` is also forbidden. Type the value with an explicit annotation or `satisfies`.
+- Import aliases such as `import { locale as rootLocale }` are module renames, not type assertions, and stay allowed.
+- ESLint enforces this with `@typescript-eslint/consistent-type-assertions` set to `never`.
+
 ## SOLID
 
 Apply SOLID as module boundaries, not as a second domain layer inside Next.
@@ -43,7 +81,9 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 ## DRY
 
 - Write shared session helpers, i18n setup, and UI primitives once per app.
-- `apps/web/src/lib/session.ts` and `apps/admin/src/lib/session.ts` stay separate because the Next cookies are separate. That duplication is intentional.
+- `apps/web/src/lib/session/web-session.ts` and `apps/admin/src/lib/session/admin-session.ts` stay separate because the Next cookies are separate. That duplication is intentional.
+- HTTP to the API goes through each app's `src/lib/http/request-api.ts`. Route handlers do not wrap `fetch` in their own try/catch.
+- JSON is parsed with Zod at the boundary. Native `fetch` stays in place. Axios and ky are not used.
 - Do not copy price, tax, intro limits, or package rules into the frontend as a second implementation.
 - Search the app for an existing helper, query, or component before adding another.
 - Frontend install happens from the root pnpm workspace. Nx runs the existing app scripts. App architecture rules do not change.

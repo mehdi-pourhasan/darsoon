@@ -10,6 +10,7 @@
   "logout": "Log out",
   "notAdmin": "This account does not have the Admin role.",
   "apiDown": "The local API is unavailable.",
+  "invalidInput": "Check the highlighted fields and try again.",
   "localeFa": "فارسی",
   "localeEn": "English"
 }

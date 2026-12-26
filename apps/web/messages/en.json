@@ -25,6 +25,7 @@
   "accountTitle": "Your account",
   "accountEmpty": "Log in to see your account.",
   "apiDown": "The local API is unavailable. On Vercel the skeleton shows empty states.",
+  "invalidInput": "Check the highlighted fields and try again.",
   "localeFa": "فارسی",
   "localeEn": "English"
 }

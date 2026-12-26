@@ -57,3 +57,5 @@ Admin dashboard repeats the role check.
 ## Browser rule
 
 The browser must not call `http://localhost:5001` for product auth. It calls Next BFF routes.
+
+Route handlers stay thin. Web login and register call `forwardAuth`. Admin login calls `loginAdmin`. Session cookies are read and written in `src/lib/session/`. API `fetch` goes through `requestApi`.

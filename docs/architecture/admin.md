@@ -18,9 +18,22 @@ No Clerk. Refine is headless. UI is custom.
 - `/login` posts to admin BFF
 - BFF logs in against the shared API, then calls `/api/auth/me`
 - If the user lacks `Admin`, BFF logs out and returns 403
-- Dashboard requires `Admin` and sets `export const instant = false`
+- Dashboard requires `Admin`. The page stays synchronous. `DashboardPanel` loads the user behind Suspense. `export const instant = false` is not used.
 - Refine `useList` reads resource `tutors` from `/api/admin`
 - API currently returns an empty tutor array
+
+## Structure
+
+- Shared constants: `src/constants/<concern>/`, one constant per file
+- Types and Zod schemas: `src/models/`, one concern per file
+- Generic JSON helpers: `src/utils/`
+- API HTTP Result helper: `src/lib/http/request-api.ts` and `request-api-json.ts`
+- Session: `src/lib/session/admin-session.ts`
+- Login, logout, and admin proxy: `src/lib/bff/`
+- User reads and forms: `src/features/user/`
+- Dashboard UI: `src/features/dashboard/`
+
+The catch-all admin BFF route exports `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`. Each method calls `proxyAdminRoute`. The logout route stays because Next maps `/api/auth/logout` to that file; the handler calls `logoutAdminSession`.
 
 ## Cookies
 

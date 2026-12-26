@@ -26,6 +26,9 @@ These rules apply to every later development stage.
 - Apply SOLID as module boundaries: pages compose, features own reads, API owns business rules, Next depends on API contracts.
 - Keep one source of truth. Product data lives in PostgreSQL through the .NET API. Do not mirror it into a client store.
 - Keep DRY. Shared session, i18n, and UI code is written once per app. Price and tax math stay in .NET.
+- Types and schemas live in `src/models/` of each app, never inline in components, routes, or pages. See `docs/architecture/frontend-rules.md`.
+- Shared constants live in `src/constants/` of each app, grouped by folder, one constant per file. TypeScript `as` assertions, including `as const`, are forbidden. Optional properties are forbidden; a value is present or `null`.
+- Use `next/root-params` for the locale in `i18n/request.ts`. Do not call `setRequestLocale`, which is deprecated.
 
 Skills:
 
