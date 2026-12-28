@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { ACCOUNT_PATH } from "@/constants/routes/account-path";
-import { BFF_LOGIN_PATH } from "@/constants/routes/bff-login-path";
-import { useAuthForm } from "@/features/user/hooks/use-auth-form";
-import { loginSchema } from "@/models/auth";
+import { BFF_LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/bff-login-path";
+import { useAuthForm } from "@darsikhoon/frontend-shared/features/user/hooks/use-auth-form";
+import { loginSchema } from "@darsikhoon/frontend-shared/models/login";
 
 export function LoginForm() {
   const t = useTranslations();

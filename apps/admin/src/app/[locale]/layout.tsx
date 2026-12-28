@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { LocaleDocument } from "@/components/locale-document";
-import { routing } from "@/i18n/routing";
+import { routing } from "@darsikhoon/frontend-shared/i18n/routing";
 import "../globals.css";
 
 export function generateStaticParams() {

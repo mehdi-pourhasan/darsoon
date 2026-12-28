@@ -1,12 +1,12 @@
 import "server-only";
 
 import { API_ADMIN_PREFIX } from "@/constants/api/admin-prefix";
-import { HTTP_STATUS_UNAUTHORIZED } from "@/constants/http/status-unauthorized";
+import { HTTP_STATUS_UNAUTHORIZED } from "@darsikhoon/frontend-shared/constants/http/status-unauthorized";
 import { METHODS_WITHOUT_BODY } from "@/constants/http/methods-without-body";
-import { UNAUTHORIZED_ERROR } from "@/constants/http/unauthorized-error";
-import { jsonError } from "@/lib/bff/json-error";
-import { textResponse } from "@/lib/bff/text-response";
-import { requestApi } from "@/lib/http/request-api";
+import { UNAUTHORIZED_ERROR } from "@darsikhoon/frontend-shared/constants/http/unauthorized-error";
+import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
+import { textResponse } from "@darsikhoon/frontend-shared/lib/bff/text-response";
+import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";
 import { readAdminSession } from "@/lib/session/admin-session";
 import type { AdminRouteContext } from "@/models/admin-route-context";
 

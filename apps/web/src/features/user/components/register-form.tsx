@@ -5,7 +5,7 @@ import { ACCOUNT_PATH } from "@/constants/routes/account-path";
 import { BFF_REGISTER_PATH } from "@/constants/routes/bff-register-path";
 import { PAYER_ROLE } from "@/constants/roles/payer-role";
 import { TUTOR_ROLE } from "@/constants/roles/tutor-role";
-import { useAuthForm } from "@/features/user/hooks/use-auth-form";
+import { useAuthForm } from "@darsikhoon/frontend-shared/features/user/hooks/use-auth-form";
 import { registerSchema } from "@/models/auth";
 
 export function RegisterForm() {

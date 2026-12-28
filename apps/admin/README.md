@@ -1,6 +1,6 @@
 # Darsikhoon admin
 
-Separate admin app. Login requires role `Admin`.
+Separate admin app. Login requires role `Admin`. Public helpers come from `@darsikhoon/frontend-shared`.
 
 - Local: http://localhost:3001
 - Later host: `admin.<domain>`

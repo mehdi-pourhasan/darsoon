@@ -47,6 +47,7 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q44 | Frontend package manager is pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed. |
 | Q45 | Nx is the monorepo task runner for `web`, `admin`, and the .NET projects. |
 | Q46 | Local Next apps stay on the host. Docker Compose runs Postgres, MailHog, and the API. |
+| Q47 | Public frontend helpers used by both Next apps live in `@darsikhoon/frontend-shared`. App cookies, BFF forwarding, UI, messages, and Next route files stay in each app. Vercel Root Directory stays per app. |
 
 ## Content correction after Q1/Q11
 

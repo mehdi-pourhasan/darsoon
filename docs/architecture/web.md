@@ -16,7 +16,7 @@ Path: `apps/web`
 - Locales: `fa`, `en`
 - Default: `fa`
 - Prefix: `as-needed`
-- Files: `src/i18n/routing.ts`, `request.ts`, `navigation.ts`
+- Files: `src/i18n/request.ts` in this app; `routing.ts` and `navigation.ts` come from `@darsikhoon/frontend-shared`
 - Messages: `messages/fa.json`, `messages/en.json`
 - Persian layout: `lang="fa"` and `dir="rtl"`
 - Font: Vazirmatn
@@ -33,13 +33,13 @@ Pages stay synchronous. Layout composes `LocaleDocument`. Feature folders own th
 
 ## Structure
 
-- Shared constants: `src/constants/<concern>/`, one constant per file
-- Types and Zod schemas: `src/models/`, one concern per file
-- Generic JSON helpers: `src/utils/`
-- API HTTP Result helper: `src/lib/http/request-api.ts` and `request-api-json.ts`
-- Session: `src/lib/session/web-session.ts`
+- Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
+- Web-only constants: `src/constants/<concern>/`, one constant per file
+- Web-only types and Zod schemas: `src/models/`, one concern per file
+- Session cookie: `src/lib/session/web-session.ts`
 - BFF forwarding: `src/lib/bff/`
 - User reads, forms, and account UI: `src/features/user/`
+- Locale request loading: `src/i18n/request.ts`
 
 ## BFF
 

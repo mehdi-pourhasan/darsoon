@@ -1,12 +1,12 @@
 import "server-only";
 
-import { API_AUTH_ME_PATH } from "@/constants/api/auth-me-path";
-import { HTTP_STATUS_UNAUTHORIZED } from "@/constants/http/status-unauthorized";
-import { requestApiJson } from "@/lib/http/request-api-json";
+import { API_AUTH_ME_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-me-path";
+import { HTTP_STATUS_UNAUTHORIZED } from "@darsikhoon/frontend-shared/constants/http/status-unauthorized";
+import { requestApiJson } from "@darsikhoon/frontend-shared/lib/http/request-api-json";
 import { readAdminSession } from "@/lib/session/admin-session";
-import type { CurrentUserLoad } from "@/models/current-user-load";
-import { CurrentUserLoadStatus } from "@/models/current-user-load-status";
-import { currentUserSchema } from "@/models/user";
+import type { CurrentUserLoad } from "@darsikhoon/frontend-shared/models/current-user-load";
+import { CurrentUserLoadStatus } from "@darsikhoon/frontend-shared/models/current-user-load-status";
+import { currentUserSchema } from "@darsikhoon/frontend-shared/models/user";
 
 export async function loadCurrentUser(): Promise<CurrentUserLoad> {
   const session = await readAdminSession();

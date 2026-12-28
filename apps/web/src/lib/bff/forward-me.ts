@@ -1,11 +1,11 @@
 import "server-only";
 
-import { API_AUTH_ME_PATH } from "@/constants/api/auth-me-path";
-import { HTTP_STATUS_UNAUTHORIZED } from "@/constants/http/status-unauthorized";
-import { UNAUTHORIZED_ERROR } from "@/constants/http/unauthorized-error";
-import { jsonError } from "@/lib/bff/json-error";
-import { textResponse } from "@/lib/bff/text-response";
-import { requestApi } from "@/lib/http/request-api";
+import { API_AUTH_ME_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-me-path";
+import { HTTP_STATUS_UNAUTHORIZED } from "@darsikhoon/frontend-shared/constants/http/status-unauthorized";
+import { UNAUTHORIZED_ERROR } from "@darsikhoon/frontend-shared/constants/http/unauthorized-error";
+import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
+import { textResponse } from "@darsikhoon/frontend-shared/lib/bff/text-response";
+import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";
 import { readWebSession } from "@/lib/session/web-session";
 
 export async function forwardMe() {

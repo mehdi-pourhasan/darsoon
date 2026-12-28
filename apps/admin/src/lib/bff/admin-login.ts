@@ -1,22 +1,22 @@
 import "server-only";
 
 import { NextResponse } from "next/server";
-import { API_AUTH_LOGIN_PATH } from "@/constants/api/auth-login-path";
-import { API_AUTH_LOGOUT_PATH } from "@/constants/api/auth-logout-path";
-import { API_AUTH_ME_PATH } from "@/constants/api/auth-me-path";
+import { API_AUTH_LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-login-path";
+import { API_AUTH_LOGOUT_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-logout-path";
+import { API_AUTH_ME_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-me-path";
 import { ADMIN_ROLE_REQUIRED_ERROR } from "@/constants/http/admin-role-required-error";
-import { HTTP_STATUS_BAD_GATEWAY } from "@/constants/http/status-bad-gateway";
+import { HTTP_STATUS_BAD_GATEWAY } from "@darsikhoon/frontend-shared/constants/http/status-bad-gateway";
 import { HTTP_STATUS_FORBIDDEN } from "@/constants/http/status-forbidden";
-import { JSON_CONTENT_TYPE } from "@/constants/http/json-content-type";
+import { JSON_CONTENT_TYPE } from "@darsikhoon/frontend-shared/constants/http/json-content-type";
 import { MISSING_AUTH_COOKIE_ERROR } from "@/constants/http/missing-auth-cookie-error";
 import { ADMIN_ROLE } from "@/constants/roles/admin-role";
-import { jsonError } from "@/lib/bff/json-error";
-import { requestApi } from "@/lib/http/request-api";
-import { requestApiJson } from "@/lib/http/request-api-json";
-import { apiAuthCookieHeader } from "@/lib/session/api-auth-cookie";
+import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
+import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";
+import { requestApiJson } from "@darsikhoon/frontend-shared/lib/http/request-api-json";
+import { apiAuthCookieHeader } from "@darsikhoon/frontend-shared/lib/session/api-auth-cookie";
 import { setAdminSession } from "@/lib/session/admin-session";
-import type { LoginInput } from "@/models/auth";
-import { currentUserSchema } from "@/models/user";
+import type { LoginInput } from "@darsikhoon/frontend-shared/models/login";
+import { currentUserSchema } from "@darsikhoon/frontend-shared/models/user";
 
 export async function loginAdmin(body: LoginInput) {
   const login = await requestApi({

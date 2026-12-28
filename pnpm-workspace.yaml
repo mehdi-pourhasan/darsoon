@@ -1,6 +1,23 @@
 packages:
   - "apps/web"
   - "apps/admin"
+  - "packages/*"
+
+# One version for every dependency that more than one workspace project uses.
+catalog:
+  "@tailwindcss/turbopack": 4.3.3
+  "@types/node": ^20
+  "@types/react": ^19
+  "@types/react-dom": ^19
+  eslint-config-next: 16.5.3
+  next: 16.5.3
+  next-intl: ^4.17.5
+  react: 19.3.1
+  react-dom: 19.3.1
+  server-only: ^0.0.1
+  tailwindcss: 4.3.3
+  typescript: ^5
+  zod: ^4.6.7
 
 allowBuilds:
   "@parcel/watcher": true

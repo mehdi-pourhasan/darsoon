@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { vazirmatn } from "@/constants/fonts/vazirmatn";
+import { vazirmatn } from "@darsikhoon/frontend-shared/constants/fonts/vazirmatn";
 import { AdminProviders } from "@/components/admin-providers";
-import { routing } from "@/i18n/routing";
+import { routing } from "@darsikhoon/frontend-shared/i18n/routing";
 
 export async function LocaleDocument({
   locale,

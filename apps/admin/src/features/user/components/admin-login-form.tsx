@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BFF_LOGIN_PATH } from "@/constants/routes/bff-login-path";
+import { BFF_LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/bff-login-path";
 import { DASHBOARD_PATH } from "@/constants/routes/dashboard-path";
-import { useAuthForm } from "@/features/user/hooks/use-auth-form";
-import { loginSchema } from "@/models/auth";
+import { useAuthForm } from "@darsikhoon/frontend-shared/features/user/hooks/use-auth-form";
+import { loginSchema } from "@darsikhoon/frontend-shared/models/login";
 
 export function AdminLoginForm() {
   const t = useTranslations();

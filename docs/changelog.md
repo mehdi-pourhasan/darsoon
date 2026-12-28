@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-28 — root workspace config and pnpm catalog
+
+- Replaced the ESLint config files in web, admin, and `frontend-shared` with one root `eslint.config.mjs`.
+- Moved the TypeScript base to root `tsconfig.base.json`. `frontend-shared` now extends it too.
+- Set `incremental: false`, so TypeScript no longer writes `*.tsbuildinfo` files. The ignore rule stays as a safety net.
+- Moved versions used by more than one project to the `catalog` in `pnpm-workspace.yaml`.
+- In `frontend-shared`, made `next`, `next-intl`, and `react` peer dependencies and removed `react-dom`, `@types/react-dom`, `eslint`, and `eslint-config-next`.
+- Apps import the Next config by package name. Removed the `tsconfig` path alias for the package, because `exports` already resolves it.
+- Added the root config files to the Nx cache inputs for lint, typecheck, and build.
+- Removed `to-nx-pnpm.md`, because the pnpm and Nx migration it planned is complete.
+
+## 2026-12-26 — shared frontend package
+
+- Added workspace package `@darsikhoon/frontend-shared` at `packages/frontend-shared`.
+- Moved identical public helpers, models, constants, i18n routing/navigation, `useAuthForm`, login schema, Next config object, TypeScript base, and Next ESLint config into that package. Each app keeps a thin `next.config.ts` that loads the shared config and `next-intl`.
+- Web and admin now import those modules from `@darsikhoon/frontend-shared/...`. App session cookies, BFF forwarding, UI, messages, `i18n/request.ts`, and Next route files stay in each app.
+- Recorded the new share decision in `docs/decisions/locked.md` as Q47, in ADR 0004, and in `docs/architecture/frontend-rules.md`.
+- CI lints and typechecks `frontend-shared`. Vercel Root Directory stays per app; files outside that directory must stay visible so the package is available.
+
 ## 2026-12-26 — constants folders, no optionals, utils
 
 - Split each constant into `src/constants/<concern>/` with one constant per file in both apps.

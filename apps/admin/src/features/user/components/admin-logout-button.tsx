@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BFF_LOGOUT_PATH } from "@/constants/routes/bff-logout-path";
-import { LOGIN_PATH } from "@/constants/routes/login-path";
-import { useRouter } from "@/i18n/navigation";
-import { postBffJson } from "@/lib/http/post-bff-json";
+import { BFF_LOGOUT_PATH } from "@darsikhoon/frontend-shared/constants/routes/bff-logout-path";
+import { LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/login-path";
+import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
+import { postBffJson } from "@darsikhoon/frontend-shared/lib/http/post-bff-json";
 
 export function AdminLogoutButton() {
   const t = useTranslations();

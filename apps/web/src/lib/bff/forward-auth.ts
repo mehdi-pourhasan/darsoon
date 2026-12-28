@@ -1,11 +1,11 @@
 import "server-only";
 
-import { API_AUTH_LOGIN_PATH } from "@/constants/api/auth-login-path";
+import { API_AUTH_LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-login-path";
 import { API_AUTH_REGISTER_PATH } from "@/constants/api/auth-register-path";
-import { jsonError } from "@/lib/bff/json-error";
-import { textResponse } from "@/lib/bff/text-response";
-import { requestApi } from "@/lib/http/request-api";
-import { apiAuthCookieHeader } from "@/lib/session/api-auth-cookie";
+import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
+import { textResponse } from "@darsikhoon/frontend-shared/lib/bff/text-response";
+import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";
+import { apiAuthCookieHeader } from "@darsikhoon/frontend-shared/lib/session/api-auth-cookie";
 import { setWebSession } from "@/lib/session/web-session";
 import type { AuthForwardInput } from "@/models/auth-forward-input";
 

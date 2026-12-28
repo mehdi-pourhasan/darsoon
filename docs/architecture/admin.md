@@ -24,14 +24,14 @@ No Clerk. Refine is headless. UI is custom.
 
 ## Structure
 
-- Shared constants: `src/constants/<concern>/`, one constant per file
-- Types and Zod schemas: `src/models/`, one concern per file
-- Generic JSON helpers: `src/utils/`
-- API HTTP Result helper: `src/lib/http/request-api.ts` and `request-api-json.ts`
-- Session: `src/lib/session/admin-session.ts`
+- Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
+- Admin-only constants: `src/constants/<concern>/`, one constant per file
+- Admin-only types: `src/models/`, one concern per file
+- Session cookie: `src/lib/session/admin-session.ts`
 - Login, logout, and admin proxy: `src/lib/bff/`
 - User reads and forms: `src/features/user/`
 - Dashboard UI: `src/features/dashboard/`
+- Locale request loading: `src/i18n/request.ts`
 
 The catch-all admin BFF route exports `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`. Each method calls `proxyAdminRoute`. The logout route stays because Next maps `/api/auth/logout` to that file; the handler calls `logoutAdminSession`.
 

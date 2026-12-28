@@ -1,8 +1,11 @@
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
-import { SESSION_COOKIE_OPTIONS } from "@/constants/cookies/session-cookie-options";
+import { SESSION_COOKIE_OPTIONS } from "@darsikhoon/frontend-shared/constants/cookies/session-cookie-options";
 import { WEB_SESSION_COOKIE } from "@/constants/cookies/web-session-cookie";
-import { decodeSession, encodeSession } from "@/lib/session/encode-session";
+import {
+  decodeSession,
+  encodeSession,
+} from "@darsikhoon/frontend-shared/lib/session/encode-session";
 
 export async function readWebSession() {
   const stored = (await cookies()).get(WEB_SESSION_COOKIE);

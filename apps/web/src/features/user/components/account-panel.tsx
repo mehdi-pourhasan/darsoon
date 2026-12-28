@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { LogoutButton } from "@/features/user/components/logout-button";
 import { loadCurrentUser } from "@/features/user/user-queries";
-import { CurrentUserLoadStatus } from "@/models/current-user-load-status";
+import { CurrentUserLoadStatus } from "@darsikhoon/frontend-shared/models/current-user-load-status";
 
 export async function AccountPanel() {
   const t = await getTranslations();

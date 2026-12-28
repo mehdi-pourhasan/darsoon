@@ -10,8 +10,8 @@ Phase 0 installed `apps/web` and `apps/admin` with separate npm lockfiles and ra
 
 ## Decision
 
-Use a root pnpm workspace for the two Next apps. Keep `apps/api` outside that workspace because it has no `package.json`. Use Nx `24.2.1` as the task runner for `web`, `admin`, and the .NET projects. Keep Next apps on the host. Keep Docker Compose for Postgres, MailHog, and the API. Keep Vercel Root Directory at `apps/web` and `apps/admin`.
+Use a root pnpm workspace for the two Next apps. Keep `apps/api` outside that workspace because it has no `package.json`. Use Nx `24.2.1` as the task runner for `web`, `admin`, and the .NET projects. Keep Next apps on the host. Keep Docker Compose for Postgres, MailHog, and the API. Keep Vercel Root Directory at `apps/web` and `apps/admin`. Later ADR 0004 added `packages/frontend-shared` to the same workspace.
 
 ## Consequences
 
-Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before an Nx build or test. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. CI installs with `pnpm install --frozen-lockfile`, checks formatting, and runs Nx lint, build, and typecheck. Vercel import must keep files outside the Root Directory visible so the root lockfile is available.
+Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before an Nx build or test. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. ADR 0004 later added `pnpm nx lint frontend-shared`. CI installs with `pnpm install --frozen-lockfile`, checks formatting, and runs Nx lint, build, and typecheck. Vercel import must keep files outside the Root Directory visible so the root lockfile is available.

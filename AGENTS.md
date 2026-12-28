@@ -12,9 +12,10 @@ This repository is a Next.js + .NET monorepo:
 
 - `apps/web` public site and payer/tutor dashboards
 - `apps/admin` separate admin app
+- `packages/frontend-shared` shared public frontend helpers
 - `apps/api` ASP.NET Core API
 
-Frontend install is a root pnpm workspace. Run `pnpm install` from the repo root. Do not install `apps/web` or `apps/admin` with npm. Nx runs the existing app scripts. Start local Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`.
+Frontend install is a root pnpm workspace. Run `pnpm install` from the repo root. Do not install `apps/web` or `apps/admin` with npm. Nx runs the existing app scripts. Start local Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`. Typecheck the package with `pnpm nx typecheck frontend-shared`. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Restore the API with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`.
 
 ## Required development rules
 
@@ -25,9 +26,9 @@ These rules apply to every later development stage.
 - Product docs, locked decisions, and Darsikhoon architecture win when a generic skill conflicts with the BFF, API, or business-rule boundary.
 - Apply SOLID as module boundaries: pages compose, features own reads, API owns business rules, Next depends on API contracts.
 - Keep one source of truth. Product data lives in PostgreSQL through the .NET API. Do not mirror it into a client store.
-- Keep DRY. Shared session, i18n, and UI code is written once per app. Price and tax math stay in .NET.
-- Types and schemas live in `src/models/` of each app, never inline in components, routes, or pages. See `docs/architecture/frontend-rules.md`.
-- Shared constants live in `src/constants/` of each app, grouped by folder, one constant per file. TypeScript `as` assertions, including `as const`, are forbidden. Optional properties are forbidden; a value is present or `null`.
+- Keep DRY. Public helpers used by both Next apps live in `@darsikhoon/frontend-shared`. App UI, messages, session cookies, and Next route files stay in that app. Price and tax math stay in .NET.
+- Types and schemas live in `models/`, never inline in components, routes, or pages. Shared models live in the frontend package. App-only models stay in that app's `src/models/`. See `docs/architecture/frontend-rules.md`.
+- Shared constants live in `constants/` concern folders, one constant per file. Constants used by both apps live in the frontend package. App-only constants stay in that app. TypeScript `as` assertions, including `as const`, are forbidden. Optional properties are forbidden; a value is present or `null`.
 - Use `next/root-params` for the locale in `i18n/request.ts`. Do not call `setRequestLocale`, which is deprecated.
 
 Skills:

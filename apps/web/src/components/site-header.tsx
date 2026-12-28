@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { ACCOUNT_PATH } from "@/constants/routes/account-path";
 import { HOME_PATH } from "@/constants/routes/home-path";
-import { LOGIN_PATH } from "@/constants/routes/login-path";
+import { LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/login-path";
 import { REGISTER_PATH } from "@/constants/routes/register-path";
 import { TUTORS_PATH } from "@/constants/routes/tutors-path";
 import { WORKSHOPS_PATH } from "@/constants/routes/workshops-path";
-import { Link } from "@/i18n/navigation";
+import { Link } from "@darsikhoon/frontend-shared/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 
 export async function SiteHeader() {

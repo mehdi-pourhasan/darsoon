@@ -58,4 +58,4 @@ Admin dashboard repeats the role check.
 
 The browser must not call `http://localhost:5001` for product auth. It calls Next BFF routes.
 
-Route handlers stay thin. Web login and register call `forwardAuth`. Admin login calls `loginAdmin`. Session cookies are read and written in `src/lib/session/`. API `fetch` goes through `requestApi`.
+Route handlers stay thin. Web login and register call `forwardAuth`. Admin login calls `loginAdmin`. Session cookies are read and written in each app's `src/lib/session/`. Encode/decode and API auth cookie capture live in `@darsikhoon/frontend-shared`. API `fetch` goes through `requestApi` from that package. Login schema lives in `@darsikhoon/frontend-shared/models/login`. Web register schema stays in `apps/web/src/models/auth.ts`.

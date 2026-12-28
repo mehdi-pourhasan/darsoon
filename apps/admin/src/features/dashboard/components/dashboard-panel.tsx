@@ -1,14 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { locale as rootLocale } from "next/root-params";
-import { LOGIN_PATH } from "@/constants/routes/login-path";
+import { LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/login-path";
 import { ADMIN_ROLE } from "@/constants/roles/admin-role";
-import { CurrentUserLoadStatus } from "@/models/current-user-load-status";
+import { CurrentUserLoadStatus } from "@darsikhoon/frontend-shared/models/current-user-load-status";
 import { TutorReviewList } from "@/features/dashboard/components/tutor-review-list";
 import { AdminLogoutButton } from "@/features/user/components/admin-logout-button";
 import { loadCurrentUser } from "@/features/user/user-queries";
-import { redirect } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { redirect } from "@darsikhoon/frontend-shared/i18n/navigation";
+import { routing } from "@darsikhoon/frontend-shared/i18n/routing";
 
 export async function DashboardPanel() {
   const t = await getTranslations();

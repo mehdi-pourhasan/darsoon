@@ -111,10 +111,12 @@ pnpm nx format:write
 pnpm nx format:check --all
 pnpm nx lint web
 pnpm nx lint admin
+pnpm nx lint frontend-shared
+pnpm nx typecheck frontend-shared
 pnpm lint
 ```
 
-`pnpm nx format:write` formats files changed since the last commit. `pnpm nx format:check --all` checks the whole repo. Official lint is `pnpm nx lint web` and `pnpm nx lint admin`. Those targets run the existing app `eslint` scripts. `pnpm lint` runs both. The plugin target `eslint:lint` is inferred by `@nx/eslint` for `web` and `admin` only. It is not the official lint command.
+`pnpm nx format:write` formats files changed since the last commit. `pnpm nx format:check --all` checks the whole repo. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`. Those targets run the existing `eslint` scripts. `pnpm lint` runs every lint target. The plugin target `eslint:lint` is inferred by `@nx/eslint` for `web`, `admin`, and `frontend-shared`. It is not the official lint command.
 
 C# is not formatted with Prettier. Use `dotnet format apps/api/Darsikhoon.slnx` only when a C# change needs formatting.
 
