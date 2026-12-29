@@ -135,7 +135,7 @@ pnpm --filter admin exec eslint --fix
 - Register/login mail appears in MailHog
 - The web account page should show the signed-in user while the API is up
 
-These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, and `pnpm nx lint admin`.
+These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`.
 
 ## Common mistakes
 

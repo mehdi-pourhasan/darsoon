@@ -18,10 +18,11 @@ Target:
 1. Visitor starts signup.
 2. Email uniqueness is checked.
 3. Password is at least 8 characters.
-4. Wizard collects name, WhatsApp, country/province, how they heard about Darsikhoon, optional referral.
-5. Email confirmation is required.
-6. Password reset uses an email link.
-7. Google login is a later addition.
+4. Wizard collects first name, last name, phone, birth date, address, how they heard about Darsikhoon, and optional referral.
+5. Public registration creates a regular user account. Tutor onboarding is a later phase.
+6. Email confirmation is required. Until then, public pages and web login/register stay available.
+7. Password reset uses an email link.
+8. Google login is a later addition.
 
 Phase 0:
 

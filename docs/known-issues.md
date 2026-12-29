@@ -18,7 +18,7 @@ Pull request #1 and the merge to `main` created no workflow runs. Pull request #
 
 ## Vercel projects not imported yet
 
-The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml` and `packages/frontend-shared` are available. This machine has no Vercel CLI link.
+The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml`, `eslint.config.mjs`, `tsconfig.base.json`, and `packages/frontend-shared` are available. This machine has no Vercel CLI link.
 
 ## pnpm peer warnings for ESLint 10
 

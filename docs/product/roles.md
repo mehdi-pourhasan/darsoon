@@ -27,7 +27,7 @@ A learner attends class. The payer account owns the learner records.
 
 A payer may also be the learner.
 
-Learners do not need a separate login in the current model.
+Learners do not need a separate login in the current model. A learner record stores first name, last name, birth date, and phone.
 
 ## Tutor
 
@@ -47,7 +47,7 @@ Cannot:
 - Buy packages as a tutor unless the same person also has a payer account
 - Receive direct off-platform payment from a payer as the official purchase path
 
-Phase 0 lets a user register as `Tutor`. That creates the Identity role only. Public profile, application review, and tutor dashboard come later.
+Phase 0 lets a user register as `Tutor`. That creates the Identity role only. Phase 1 removes that public Tutor choice. Tutor application, documents, identity review, public profile, and tutor dashboard come later.
 
 ## Admin
 

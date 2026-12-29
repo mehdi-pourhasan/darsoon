@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — align workspace docs and Phase 1 decisions
+
+- Brought architecture, ADR 0003, Q45, Vercel notes, and local lint notes in line with the root ESLint config, TypeScript base, and Nx project `frontend-shared`.
+- Recorded Phase 1 decisions: public signup creates a `Payer`, unconfirmed users keep public pages, and addresses use cascading location selects owned by the API.
+- Locked account fields and learner fields. Subject interests wait until the Phase 2 catalog exists.
+
+
 ## 2026-12-28 — root workspace config and pnpm catalog
 
 - Replaced the ESLint config files in web, admin, and `frontend-shared` with one root `eslint.config.mjs`.

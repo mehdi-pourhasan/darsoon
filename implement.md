@@ -55,6 +55,11 @@ Product specs:
 | Next architecture | New or changed Next features follow `nextjs-app-architecture` and `docs/architecture/frontend-rules.md` |
 | Frontend principles | SOLID module boundaries, DRY shared code, and a single source of truth in the .NET API |
 | Shared frontend package | Public helpers used by both Next apps live in `@darsikhoon/frontend-shared` |
+| Phase 1 public signup | Public registration creates a `Payer` account. Tutor onboarding is a later phase |
+| Unconfirmed account | Public pages and web login/register stay open. Protected account flows stay closed. Admin still requires `Admin` |
+| Address entry | Cascading searchable country, province, and city, then free-text address. Location lists come from the API |
+| Account fields | First name, last name, email, password, phone, birth date, address, how heard, optional referral, membership date |
+| Learner fields | First name, last name, birth date, phone. No password. Interests wait for the Phase 2 catalog |
 
 Full grill record: [`docs/decisions/locked.md`](docs/decisions/locked.md).
 
@@ -170,7 +175,7 @@ Change log: [`docs/changelog.md`](docs/changelog.md).
 
 Each later item should land on a feature branch, then merge to `main`. Specs: [`docs/phases/README.md`](docs/phases/README.md).
 
-1. Full auth and profile
+1. Full auth and profile. Decisions Q48–Q52 are locked.
 2. Catalog and tutor profile
 3. Intro meeting and course
 4. Payer and tutor dashboards
@@ -194,7 +199,7 @@ Future entities: User, Payer, Learner, Tutor, TutorProfile, Category, Topic, Cou
 
 ## Manual follow-up
 
-- Import two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, pnpm from the root `packageManager` field, and files outside the Root Directory visible so the root `pnpm-lock.yaml` and `packages/frontend-shared` are available. Keep the Vercel build as the app `next build` for now.
+- Import two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, pnpm from the root `packageManager` field, and files outside the Root Directory visible so the root `pnpm-lock.yaml`, `eslint.config.mjs`, `tsconfig.base.json`, and `packages/frontend-shared` are available. Keep the Vercel build as the app `next build` for now.
 
 ## Agent rules
 

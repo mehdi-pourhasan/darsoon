@@ -14,6 +14,7 @@ All writes go through the API. Next BFF proxies authenticated browser calls.
 - Upload profile photo
 - Google login later
 - Payer learner CRUD
+- Country, province, and city lists for address selects
 
 ## Catalog
 

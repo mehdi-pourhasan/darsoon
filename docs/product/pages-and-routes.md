@@ -126,4 +126,4 @@ Admin:
 
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
-- `GET /api/admin/[...path]` proxy, currently used for `tutors`
+- `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` on `/api/admin/[...path]`, currently used for `tutors`

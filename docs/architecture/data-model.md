@@ -51,6 +51,10 @@ Database: PostgreSQL `darsikhoon`.
 
 Use `Learner` in Darsikhoon docs. Older notes may say Student; treat that as the same domain idea.
 
+Phase 1 account fields: first name, last name, email, password, phone, birth date, country, province, city, address line, how heard, optional referral, membership date, optional profile photo.
+
+Phase 1 learner fields: first name, last name, birth date, phone. A learner has no password and no separate login. Subject interests wait until the Phase 2 catalog exists.
+
 ## Seed
 
 - Roles always seeded
