@@ -16,7 +16,7 @@ Path: `apps/web`
 - Locales: `fa`, `en`
 - Default: `fa`
 - Prefix: `as-needed`
-- Files: `src/i18n/routing.ts`, `request.ts`, `navigation.ts`
+- Files: `src/i18n/request.ts` in this app; `routing.ts` and `navigation.ts` come from `@darsikhoon/frontend-shared`
 - Messages: `messages/fa.json`, `messages/en.json`
 - Persian layout: `lang="fa"` and `dir="rtl"`
 - Font: Vazirmatn
@@ -27,13 +27,23 @@ Path: `apps/web`
 - `/tutors` empty state
 - `/workshops` empty state
 - `/login`, `/register`
-- `/account` with `export const instant = false`
+- `/account` streams the current user behind Suspense. Cookie and API reads live in `src/features/user/`. `export const instant = false` is not used.
 
-Layout wraps children in `Suspense` because Cache Components require a boundary around dynamic reads.
+Pages stay synchronous. Layout composes `LocaleDocument`. Feature folders own the reads. Layout wraps children in `Suspense` because Cache Components require a boundary around dynamic reads.
+
+## Structure
+
+- Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
+- Web-only constants: `src/constants/<concern>/`, one constant per file
+- Web-only types and Zod schemas: `src/models/`, one concern per file
+- Session cookie: `src/lib/session/web-session.ts`
+- BFF forwarding: `src/lib/bff/`
+- User reads, forms, and account UI: `src/features/user/`
+- Locale request loading: `src/i18n/request.ts`
 
 ## BFF
 
-`src/lib/session.ts`:
+Session cookie helpers:
 
 - `API_AUTH_COOKIE = darsikhoon.auth`
 - `WEB_SESSION_COOKIE = darsikhoon.session`
@@ -41,7 +51,7 @@ Layout wraps children in `Suspense` because Cache Components require a boundary 
 - Stores the raw Cookie header as base64url in the Next httpOnly cookie
 - `API_INTERNAL_URL` defaults to `http://localhost:5001`
 
-Browser forms post to `/api/auth/*`, never directly to the API.
+Browser forms post to `/api/auth/*`, never directly to the API. Route handlers stay thin and call `src/lib/bff/`.
 
 ## UI notes
 

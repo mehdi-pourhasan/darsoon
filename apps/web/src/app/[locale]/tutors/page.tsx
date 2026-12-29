@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 
-export default async function TutorsPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+async function TutorsContent() {
   const t = await getTranslations();
 
   return (
@@ -12,5 +11,13 @@ export default async function TutorsPage({ params }: { params: Promise<{ locale:
         {t("emptyTutors")}
       </p>
     </main>
+  );
+}
+
+export default function TutorsPage() {
+  return (
+    <Suspense fallback={null}>
+      <TutorsContent />
+    </Suspense>
   );
 }

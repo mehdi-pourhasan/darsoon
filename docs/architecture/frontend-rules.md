@@ -1,6 +1,6 @@
 # Frontend development rules
 
-These rules apply to every later change in `apps/web` and `apps/admin`. Product docs, locked decisions, and this file win when a generic skill conflicts with Darsikhoon architecture.
+These rules apply to every later change in `apps/web`, `apps/admin`, and `packages/frontend-shared`. Product docs, locked decisions, and this file win when a generic skill conflicts with Darsikhoon architecture.
 
 ## Required Next.js architecture
 
@@ -14,7 +14,7 @@ That skill is the required layout for App Router work:
 - `'use client'` stays on interactive leaves.
 - The page owns the Suspense boundary. The feature owns the skeleton in the same file.
 - Feature folders live under `src/features/` because both Next apps use `src/`.
-- Shared UI primitives live in `src/components/`. Session, i18n, and other non-domain helpers live in `src/lib/` or `src/i18n/`.
+- Shared UI primitives live in each app's `src/components/`. App-owned session, i18n request loading, and other non-domain helpers live in that app's `src/lib/` or `src/i18n/`. Generic helpers that both apps need live in `@darsikhoon/frontend-shared`.
 
 Phase 0 skeleton pages may stay as shipped until that route is changed. The first later change to a route brings that route onto this architecture.
 
@@ -30,6 +30,77 @@ The vendored skill examples sometimes read a local database or write through Ser
 - Price, tax, eligibility, and other business rules stay in .NET. Next may preview a quote. The API remains the source of truth.
 - Map API DTOs at the query boundary. Components receive Darsikhoon view models, not API entity shapes.
 
+## Shared frontend package
+
+`packages/frontend-shared` is the workspace package `@darsikhoon/frontend-shared`. Both Next apps depend on it with `workspace:*`. Next compiles it through `transpilePackages`.
+
+Put code in the package only when web and admin would otherwise keep the same public helper. Import a package module by its path, such as `@darsikhoon/frontend-shared/utils/parse-json-text`. Do not add a barrel `index.ts`.
+
+The package owns:
+
+- generic JSON helpers in `utils/`
+- API HTTP helpers in `lib/http/`
+- generic BFF response helpers in `lib/bff/`
+- session encode/decode and API auth cookie capture in `lib/session/`
+- API Result models, current-user models, login schema, and shared cookie option types in `models/`
+- HTTP, API path, font, and shared route constants that both apps use
+- `i18n/routing.ts` and `i18n/navigation.ts`
+- `useAuthForm`
+- the shared Next config object in `next-config.mjs`, imported as `@darsikhoon/frontend-shared/next-config`
+
+The package does not own Next route files, messages, UI, app session cookies, app BFF forwarding, or app-only constants and models. `i18n/request.ts` stays in each app because it loads that app's `messages/${locale}.json`.
+
+Internal package imports stay relative. App code keeps `@/` for files that belong to that app.
+
+Tool config for the whole workspace lives at the repo root, not in the package:
+
+- `eslint.config.mjs` is the only ESLint config. ESLint finds it by walking up from each project. Do not add a config per app.
+- `tsconfig.base.json` holds the shared compiler options. Each project extends it. `incremental` is `false`, so TypeScript writes no `*.tsbuildinfo` files. Keep it explicit, because Next adds `incremental: true` when the option is missing.
+- `pnpm-workspace.yaml` holds the `catalog`. A dependency used by more than one project gets its version there, and each `package.json` says `catalog:`.
+
+Vercel Root Directory stays `apps/web` and `apps/admin`. The shared package lives outside those directories, so Vercel must keep source files outside the Root Directory visible.
+
+## Types and models
+
+- Every TypeScript `type` or `interface` that describes data, a request or response body, form state, or a view model lives in `models/`. Put one concern per file, such as `models/auth.ts` or `models/user.ts`.
+- Shared models live in `packages/frontend-shared/src/models/`. Import them from `@darsikhoon/frontend-shared/models/...`.
+- App-only models stay in that app's `src/models/`. Import them from `@/models/...`.
+- Do not declare types inline in components, routes, pages, or `lib/` files.
+- Zod schemas live next to those models. Derive types with `z.infer` next to the schema.
+- Keep the local type only when it is a private helper that never leaves its file. Move it to `models/` as soon as a second file needs it.
+- Parse unknown JSON with the Zod schema at the boundary. Do not trust `response.json()` with a type assertion.
+
+## Constants
+
+- Every shared constant lives in a `constants/` concern folder, one constant per file.
+- Constants used by both apps live in `packages/frontend-shared/src/constants/`. Import them from `@darsikhoon/frontend-shared/constants/...`.
+- App-only constants stay in that app's `src/constants/`. Import them from `@/constants/...`.
+- Group constants by concern in a subdirectory, such as `constants/api/`, `constants/http/`, `constants/routes/`, `constants/cookies/`, `constants/roles/`, and `constants/fonts/`.
+- Put one constant in each file, such as `constants/http/json-content-type.ts` or `constants/routes/login-path.ts`.
+- Import constants from the file that owns them. Do not use barrel `index.ts` files.
+- Do not declare cookie names, route paths, font loaders, HTTP status codes, or role names inline in components, routes, pages, or `lib/` files.
+- Keep a local constant only when it never leaves its file. Move it to `constants/` as soon as a second file needs it.
+
+## Optional values
+
+- Optional properties and optional parameters are forbidden. Do not write `field?: Type` or `param?: Type`.
+- A value is either present or `null`. Use `Type | null`.
+- Zod fields use `.nullable()` when the payload may send `null`. Do not use `.optional()`.
+- Optional chaining (`?.`) is allowed only when a platform API returns `undefined`, and the result must be normalized to `null` or a concrete value before it leaves that function.
+
+## Utils
+
+- Generic helpers that are not domain logic live in `packages/frontend-shared/src/utils/` when both apps need them, such as `utils/parse-json-text.ts` and `utils/read-request-json.ts`.
+- An app-only generic helper may live in that app's `src/utils/`.
+- Keep a helper in `utils/` only when more than one place needs it.
+
+## Type assertions
+
+- TypeScript `as` assertions and angle-bracket assertions are forbidden in app and package code.
+- `as const` is also forbidden. Type the value with an explicit annotation or `satisfies`.
+- Import aliases such as `import { locale as rootLocale }` are module renames, not type assertions, and stay allowed.
+- ESLint enforces this with `@typescript-eslint/consistent-type-assertions` set to `never`.
+
 ## SOLID
 
 Apply SOLID as module boundaries, not as a second domain layer inside Next.
@@ -42,11 +113,14 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 
 ## DRY
 
-- Write shared session helpers, i18n setup, and UI primitives once per app.
-- `apps/web/src/lib/session.ts` and `apps/admin/src/lib/session.ts` stay separate because the Next cookies are separate. That duplication is intentional.
+- Write generic HTTP, JSON, BFF response, i18n routing, login schema, and auth-form code once in `@darsikhoon/frontend-shared`.
+- Write app UI, messages, Next route files, and app session cookies once in that app.
+- `apps/web/src/lib/session/web-session.ts` and `apps/admin/src/lib/session/admin-session.ts` stay separate because the Next cookies are separate. Both call the shared encode/decode helpers.
+- HTTP to the API goes through `@darsikhoon/frontend-shared/lib/http/request-api`. Route handlers do not wrap `fetch` in their own try/catch.
+- JSON is parsed with Zod at the boundary. Native `fetch` stays in place. Axios and ky are not used.
 - Do not copy price, tax, intro limits, or package rules into the frontend as a second implementation.
-- Search the app for an existing helper, query, or component before adding another.
-- Frontend install happens from the root pnpm workspace. Nx runs the existing app scripts. App architecture rules do not change.
+- Search the shared package and the app for an existing helper, query, or component before adding another.
+- Frontend install happens from the root pnpm workspace. Nx runs the existing app and package scripts. App architecture rules do not change.
 
 ## Single source of truth
 
@@ -56,7 +130,8 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 | Sign-in session | API Identity cookie. The Next cookie only carries that session as httpOnly |
 | Locale, shareable filters, paging | URL |
 | Modal, tab, and draft UI | Local React state |
-| Translations | `messages/fa.json` and `messages/en.json` |
+| Translations | each app's `messages/fa.json` and `messages/en.json` |
+| Shared frontend helpers | `@darsikhoon/frontend-shared` |
 
 Do not copy server records into a client store as a second source of truth. Zustand, Redux, or a similar store is allowed only for client UI state that cannot live in the URL or local component state.
 
@@ -73,6 +148,7 @@ Default reads happen on the server. A client cache library is added only when a 
 
 ## Related docs
 
+- [`frontend-shared.md`](frontend-shared.md)
 - [`web.md`](web.md)
 - [`admin.md`](admin.md)
 - [`auth.md`](auth.md)

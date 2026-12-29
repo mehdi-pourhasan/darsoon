@@ -17,6 +17,7 @@ Thumbs.db
 **/node_modules/
 **/.next/
 **/out/
+*.tsbuildinfo
 
 # pnpm
 .pnpm-store

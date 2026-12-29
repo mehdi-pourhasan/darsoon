@@ -17,7 +17,7 @@ GitHub and Vercel accounts are available. Importing the two projects is still a 
 - Production branch: `main`
 - Preview: pull requests
 - Root Directory stays `apps/web` or `apps/admin`. Do not set Root Directory to the repo root
-- Enable **Include source files outside of the Root Directory** so Vercel can see the root `package.json`, `pnpm-workspace.yaml`, and `pnpm-lock.yaml`
+- Enable **Include source files outside of the Root Directory** so Vercel can see the root `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `packages/frontend-shared`
 - The official frontend lockfile is the root `pnpm-lock.yaml`
 - The root `package.json` declares `"packageManager": "pnpm@12.15.0"`. Vercel should detect pnpm from that field or from the lockfile
 - If the default install does not use the workspace, set Install Command to a root pnpm install, for example `cd ../.. && pnpm install`

@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+async function HomeContent() {
   const t = await getTranslations();
 
   return (
@@ -11,5 +10,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <h1 className="text-4xl font-semibold">{t("heroTitle")}</h1>
       <p className="max-w-2xl text-lg leading-8 text-stone-700">{t("heroBody")}</p>
     </main>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContent />
+    </Suspense>
   );
 }

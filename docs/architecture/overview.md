@@ -8,6 +8,7 @@ Darsikhoon is a monorepo at `C:\Users\m.pourhasan\Desktop\darsoon`. It is separa
 | --- | --- | --- | --- |
 | Public site + payer/tutor dashboards | `apps/web` | http://localhost:3000 | Vercel, later custom domain |
 | Admin | `apps/admin` | http://localhost:3001 | Vercel, later `admin.<domain>` |
+| Shared frontend package | `packages/frontend-shared` | imported by both Next apps | not deployed alone |
 | API | `apps/api` | http://localhost:5001 | Docker now; production host later |
 
 ## Runtime topology
@@ -58,6 +59,7 @@ darsoon/
   apps/web
   apps/admin
   apps/api
+  packages/frontend-shared
   .agents/skills/next
   .agents/skills/vercel
   .agents/skills/dotnet

@@ -1,34 +1,12 @@
-import { NextResponse } from "next/server";
-import {
-  apiBaseUrl,
-  encodeSession,
-  readApiAuthCookieHeader,
-  WEB_SESSION_COOKIE,
-} from "@/lib/session";
+import { HTTP_STATUS_BAD_REQUEST } from "@darsikhoon/frontend-shared/constants/http/status-bad-request";
+import { INVALID_INPUT_ERROR } from "@darsikhoon/frontend-shared/constants/http/invalid-input-error";
+import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
+import { forwardAuth } from "@/lib/bff/forward-auth";
+import { readRequestJson } from "@darsikhoon/frontend-shared/utils/read-request-json";
+import { loginSchema } from "@darsikhoon/frontend-shared/models/login";
 
 export async function POST(request: Request) {
-  const body = await request.text();
-  try {
-    const apiResponse = await fetch(`${apiBaseUrl()}/api/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-    });
-    const payload = await apiResponse.text();
-    const response = new NextResponse(payload, {
-      status: apiResponse.status,
-      headers: { "Content-Type": "application/json" },
-    });
-    const cookie = readApiAuthCookieHeader(apiResponse.headers.getSetCookie());
-    if (cookie) {
-      response.cookies.set(WEB_SESSION_COOKIE, encodeSession(cookie), {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-      });
-    }
-    return response;
-  } catch {
-    return NextResponse.json({ error: "API unavailable" }, { status: 503 });
-  }
+  const parsed = loginSchema.safeParse(await readRequestJson(request));
+  if (!parsed.success) return jsonError(INVALID_INPUT_ERROR, HTTP_STATUS_BAD_REQUEST);
+  return forwardAuth({ action: "login", body: parsed.data });
 }

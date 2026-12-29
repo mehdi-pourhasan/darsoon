@@ -1,6 +1,6 @@
 # Darsikhoon web
 
-Public site and later payer/tutor dashboards.
+Public site and later payer/tutor dashboards. Public helpers come from `@darsikhoon/frontend-shared`.
 
 - Local: http://localhost:3000
 - English: http://localhost:3000/en

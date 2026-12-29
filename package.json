@@ -20,7 +20,9 @@
     "@nx/eslint": "24.2.1",
     "@nx/next": "24.2.1",
     "eslint": "^10.0.0",
+    "eslint-config-next": "catalog:",
     "nx": "24.2.1",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "typescript": "catalog:"
   }
 }

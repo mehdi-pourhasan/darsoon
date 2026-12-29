@@ -10,6 +10,7 @@
   "logout": "خروج",
   "notAdmin": "این حساب نقش Admin ندارد.",
   "apiDown": "API محلی در دسترس نیست.",
+  "invalidInput": "اطلاعات واردشده معتبر نیست. دوباره بررسی کنید.",
   "localeFa": "فارسی",
   "localeEn": "English"
 }

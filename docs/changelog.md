@@ -1,5 +1,62 @@
 # Changelog
 
+## 2026-12-28 — root workspace config and pnpm catalog
+
+- Replaced the ESLint config files in web, admin, and `frontend-shared` with one root `eslint.config.mjs`.
+- Moved the TypeScript base to root `tsconfig.base.json`. `frontend-shared` now extends it too.
+- Set `incremental: false`, so TypeScript no longer writes `*.tsbuildinfo` files. The ignore rule stays as a safety net.
+- Moved versions used by more than one project to the `catalog` in `pnpm-workspace.yaml`.
+- In `frontend-shared`, made `next`, `next-intl`, and `react` peer dependencies and removed `react-dom`, `@types/react-dom`, `eslint`, and `eslint-config-next`.
+- Apps import the Next config by package name. Removed the `tsconfig` path alias for the package, because `exports` already resolves it.
+- Added the root config files to the Nx cache inputs for lint, typecheck, and build.
+- Removed `to-nx-pnpm.md`, because the pnpm and Nx migration it planned is complete.
+
+## 2026-12-26 — shared frontend package
+
+- Added workspace package `@darsikhoon/frontend-shared` at `packages/frontend-shared`.
+- Moved identical public helpers, models, constants, i18n routing/navigation, `useAuthForm`, login schema, Next config object, TypeScript base, and Next ESLint config into that package. Each app keeps a thin `next.config.ts` that loads the shared config and `next-intl`.
+- Web and admin now import those modules from `@darsikhoon/frontend-shared/...`. App session cookies, BFF forwarding, UI, messages, `i18n/request.ts`, and Next route files stay in each app.
+- Recorded the new share decision in `docs/decisions/locked.md` as Q47, in ADR 0004, and in `docs/architecture/frontend-rules.md`.
+- CI lints and typechecks `frontend-shared`. Vercel Root Directory stays per app; files outside that directory must stay visible so the package is available.
+
+## 2026-12-26 — constants folders, no optionals, utils
+
+- Split each constant into `src/constants/<concern>/` with one constant per file in both apps.
+- Moved `parseJsonText` and `readRequestJson` to `src/utils/` because they are generic helpers used in more than one place.
+- Replaced optional model fields with `Type | null`. Recorded the no-optional rule in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Replaced current-user load string statuses with `CurrentUserLoadStatus`.
+- Removed the empty `BffPostSuccess` and `BffPostFailure` files. `BffPostResult` now holds the union.
+- Admin catch-all route exports each HTTP method and calls `proxyAdminRoute`. Logout route files stay because Next maps those URLs.
+
+## 2026-12-26 — frontend structure: constants, no `as`, BFF helpers
+
+- Added `src/constants/` in `apps/web` and `apps/admin` for cookies, API paths, HTTP status and error strings, fonts, routes, and roles. Recorded the rule in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Forbade TypeScript `as` assertions and `as const` in app code. ESLint uses `@typescript-eslint/consistent-type-assertions` with `assertionStyle: "never"`. Import aliases such as `locale as rootLocale` stay allowed.
+- Split `models/api.ts` into one concern per file. Auth form state, current-user load, and BFF post results live in their own model files. Unknown JSON is parsed with Zod, not type assertions.
+- Replaced per-route `fetch` try/catch with `requestApi` and `requestApiJson`. Native `fetch` stays. Axios and ky were not added.
+- Moved session helpers into `src/lib/session/`, BFF forwarding into `src/lib/bff/`, and replaced `post-json` with `postBffJson`. Replaced `useAuthAction` with `useAuthForm`.
+- Layouts compose `LocaleDocument`. Account and admin dashboard pages stay synchronous and stream reads behind Suspense. Removed `instant = false`.
+- Admin login, logout, and `/api/admin/[...path]` are thin routes. The catch-all proxy handles GET, POST, PUT, PATCH, and DELETE.
+- The BFF cookie mechanism is unchanged, so `docs/decisions/locked.md` is unchanged.
+
+## 2026-12-25 — locale from root params and auth refactor in both apps
+
+- Replaced `setRequestLocale` with `next/root-params` in `apps/web/src/i18n/request.ts` and `apps/admin/src/i18n/request.ts`. Removed the calls from layouts and pages. The deprecated API no longer appears in the code.
+- Moved every type and schema into `src/models/` in both apps: `auth.ts`, `user.ts`, `api.ts`. Inline types were removed from pages, routes, and `lib`. Rule recorded in `AGENTS.md` and `docs/architecture/frontend-rules.md`.
+- Applied the web auth refactor to `apps/admin`: Zod login schema, `AdminLoginForm` on `useActionState`, `lib/session.ts` with `readAdminSession`, `setAdminSession`, and `clearAdminSession`, and the admin login route rewritten on the shared helpers. Added `invalidInput` to admin messages.
+- Added `zod` to `apps/admin`. Added a `redirectTo` argument to `useAuthAction` in both apps.
+- Verified with `format:check`, `lint` for both apps, `tsc`, and `next build` for both apps. Removed the regenerated `next-env.d.ts` and `tsconfig.tsbuildinfo`.
+- `docs/decisions/locked.md` is unchanged because the BFF cookie mechanism is the same.
+
+## 2026-12-25 — web auth refactor
+
+- Removed generated `apps/web/tsconfig.tsbuildinfo` and `apps/web/next-env.d.ts`. Both are gitignored, and Next recreates them on `dev` or `build`.
+- Added `zod` to `apps/web` and moved login and register rules into `src/models/auth.ts`. The forms and BFF route handlers validate with the same schemas.
+- Replaced `components/auth-form.tsx` with `LoginForm` and `RegisterForm`. Each uses `useActionState` through `src/lib/use-auth-action.ts`, and `src/lib/post-json.ts` handles the POST.
+- Split BFF session helpers in `src/lib/session.ts` (read, set, and clear the Next cookie) and moved the API forwarding into `src/lib/api.ts`. Login and register route handlers share the forwarder. The account, `me`, and logout handlers use the session helpers.
+- Added the `invalidInput` message to `messages/fa.json` and `messages/en.json`.
+- The BFF cookie mechanism is unchanged, so `docs/decisions/locked.md` is unchanged. `apps/admin` still uses its own auth form and session file and has not been refactored.
+
 ## 2026-12-25 — CI Actions on Node 24
 
 - Bumped GitHub Actions in `.github/workflows/ci.yml` to Node 24 runtimes: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, and `actions/setup-dotnet@v6`.

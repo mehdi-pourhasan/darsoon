@@ -1,15 +1,19 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AuthForm } from "@/components/auth-form";
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
+import { RegisterForm } from "@/features/user/components/register-form";
 
-export default async function RegisterPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+async function RegisterHeading() {
   const t = await getTranslations();
+  return <h1 className="mb-6 text-3xl font-semibold">{t("registerTitle")}</h1>;
+}
 
+export default function RegisterPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-16">
-      <h1 className="mb-6 text-3xl font-semibold">{t("registerTitle")}</h1>
-      <AuthForm mode="register" />
+      <Suspense fallback={null}>
+        <RegisterHeading />
+      </Suspense>
+      <RegisterForm />
     </main>
   );
 }

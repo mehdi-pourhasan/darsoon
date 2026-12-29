@@ -21,14 +21,17 @@
         "filter": {
           "projects": ["web", "admin"]
         },
+        "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.base.json"],
         "outputs": ["{projectRoot}/.next"]
       }
     ],
     "lint": {
-      "cache": true
+      "cache": true,
+      "inputs": ["default", "^default", "{workspaceRoot}/eslint.config.mjs"]
     },
     "typecheck": {
-      "cache": true
+      "cache": true,
+      "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.base.json"]
     },
     "test": {
       "cache": true
@@ -69,7 +72,7 @@
     "@nx/dotnet",
     {
       "plugin": "@nx/eslint/plugin",
-      "include": ["apps/web/**/*", "apps/admin/**/*"],
+      "include": ["apps/web/**/*", "apps/admin/**/*", "packages/frontend-shared/**/*"],
       "options": {
         "targetName": "eslint:lint"
       }

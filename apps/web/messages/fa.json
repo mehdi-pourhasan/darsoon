@@ -25,6 +25,7 @@
   "accountTitle": "حساب شما",
   "accountEmpty": "برای دیدن حساب وارد شوید.",
   "apiDown": "API محلی در دسترس نیست. در Vercel اسکلت با حالت خالی نمایش داده می‌شود.",
+  "invalidInput": "اطلاعات واردشده معتبر نیست. دوباره بررسی کنید.",
   "localeFa": "فارسی",
   "localeEn": "English"
 }
