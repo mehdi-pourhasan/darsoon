@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import { BFF_REQUEST_RESET_PATH } from "@/constants/routes";
 import { postBffJson } from "@darsikhoon/frontend-shared/lib/http/post-bff-json";
 import { readFormBody } from "@darsikhoon/frontend-shared/utils/read-form-body";
+import { Button } from "@darsikhoon/ui/button/button";
+import { Field } from "@darsikhoon/ui/field/field";
+import { Input } from "@darsikhoon/ui/input/input";
 import type { AuthFormState } from "@darsikhoon/frontend-shared/models/auth-form-state";
 
 export function RequestResetForm() {
@@ -24,18 +27,13 @@ export function RequestResetForm() {
       noValidate
       className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
     >
-      <label className="flex flex-col gap-1 text-sm">
-        {t("email")}
-        <input name="email" type="email" className="rounded-lg border border-stone-300 px-3 py-2" />
-      </label>
+      <Field label={t("email")}>
+        <Input name="email" type="email" defaultValue="" disabled={false} />
+      </Field>
       {state.error ? <p className="text-sm">{state.error}</p> : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-full bg-teal-800 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" disabled={pending} onClick={null}>
         {t("submitResetRequest")}
-      </button>
+      </Button>
     </form>
   );
 }

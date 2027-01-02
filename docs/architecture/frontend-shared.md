@@ -8,7 +8,7 @@ Both Next apps import TypeScript source from this package. Next compiles it with
 
 ## Why it exists
 
-Web and admin used to keep byte-identical copies of public helpers. The current decision moves that public code into one workspace package. App cookies, BFF forwarding, UI, and Next route files stay in each app.
+Web and admin used to keep byte-identical copies of public helpers. The current decision moves that public code into one workspace package. App cookies, BFF forwarding, app-specific UI, and Next route files stay in each app. Shared form and button wrappers live in `@darsikhoon/ui`.
 
 ## Boundary
 
@@ -29,7 +29,7 @@ Stays in each app:
 - Next files: `page.tsx`, `layout.tsx`, `route.ts`, `proxy.ts`, `not-found.tsx`, `next.config.ts` wrapper, `src/i18n/request.ts`
 - session cookie names and session modules
 - app BFF forwarding, admin role gate, admin proxy
-- UI, messages, and app-only constants and models
+- app-specific UI, messages, and app-only constants and models
 
 ## Imports
 

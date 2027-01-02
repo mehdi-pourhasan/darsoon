@@ -1,6 +1,6 @@
 # Darsikhoon web
 
-Public site and later payer/tutor dashboards. Public helpers come from `@darsikhoon/frontend-shared`.
+Public site and later payer/tutor dashboards. Public helpers come from `@darsikhoon/frontend-shared`. Shared form and button wrappers come from `@darsikhoon/ui`.
 
 - Local: http://localhost:3000
 - English: http://localhost:3000/en

@@ -1,6 +1,6 @@
 # Frontend development rules
 
-These rules apply to every later change in `apps/web`, `apps/admin`, and `packages/frontend-shared`. Product docs, locked decisions, and this file win when a generic skill conflicts with Darsikhoon architecture.
+These rules apply to every later change in `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui`. Product docs, locked decisions, and this file win when a generic skill conflicts with Darsikhoon architecture.
 
 ## Required Next.js architecture
 
@@ -14,7 +14,7 @@ That skill is the required layout for App Router work:
 - `'use client'` stays on interactive leaves.
 - The page owns the Suspense boundary. The feature owns the skeleton in the same file.
 - Feature folders live under `src/features/` because both Next apps use `src/`.
-- Shared UI primitives live in each app's `src/components/`. App-owned session, i18n request loading, and other non-domain helpers live in that app's `src/lib/` or `src/i18n/`. Generic helpers that both apps need live in `@darsikhoon/frontend-shared`.
+- Shared UI primitives live in `@darsikhoon/ui`. App-specific UI stays in that app's `src/components/` or feature folders. App-owned session, i18n request loading, and other non-domain helpers live in that app's `src/lib/` or `src/i18n/`. Generic helpers that both apps need live in `@darsikhoon/frontend-shared`.
 
 Phase 0 skeleton pages may stay as shipped until that route is changed. The first later change to a route brings that route onto this architecture.
 
@@ -50,6 +50,12 @@ The package owns:
 
 The package does not own Next route files, messages, UI, app session cookies, app BFF forwarding, or app-only constants and models. `i18n/request.ts` stays in each app because it loads that app's `messages/${locale}.json`.
 
+## Shared UI package
+
+`packages/ui` is the workspace package `@darsikhoon/ui`. Both Next apps depend on it with `workspace:*`. Next compiles it through `transpilePackages`.
+
+Put a shared wrapper in the package when a current screen needs that control. Import a package module by its path, such as `@darsikhoon/ui/button/button`. Do not add a barrel `index.ts`. App forms use those wrappers instead of raw HTML controls. App-specific chrome stays in the app. See [`ui.md`](ui.md).
+
 Internal package imports stay relative. App code keeps `@/` for files that belong to that app.
 
 Tool config for the whole workspace lives at the repo root, not in the package:
@@ -62,7 +68,7 @@ Vercel Root Directory stays `apps/web` and `apps/admin`. The shared package live
 
 ## Validation
 
-- No frontend project validates user input. That includes `apps/web`, `apps/admin`, and `packages/frontend-shared`.
+- No frontend project validates user input. That includes `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui`.
 - Forms, browser helpers, and BFF routes forward the submitted payload to the .NET API without schema checks, length checks, or required-field checks.
 - HTML attributes such as `required` and `minLength` are frontend validation and stay off forms.
 - All validation lives in the API, through FluentValidation, Identity, and service rules.
@@ -72,7 +78,8 @@ Vercel Root Directory stays `apps/web` and `apps/admin`. The shared package live
 ## Types and models
 
 - Every TypeScript `type` or `interface` that describes data, a request or response body, form state, or a view model lives in `models/`. Put one concern per file, such as `models/profile.ts` or `models/user.ts`.
-- Shared models live in `packages/frontend-shared/src/models/`. Import them from `@darsikhoon/frontend-shared/models/...`.
+- Shared public models live in `packages/frontend-shared/src/models/`. Import them from `@darsikhoon/frontend-shared/models/...`.
+- UI wrapper models live in `packages/ui/src/models/`. Import them from `@darsikhoon/ui/models/...`.
 - App-only models stay in that app's `src/models/`. Import them from `@/models/...`.
 - Do not declare types inline in components, routes, pages, or `lib/` files.
 - Models are TypeScript types. They do not contain validation schemas.
@@ -83,6 +90,7 @@ Vercel Root Directory stays `apps/web` and `apps/admin`. The shared package live
 
 - Shared constants live in `constants/`, one file per concern.
 - Constants used by both apps live in `packages/frontend-shared/src/constants/`. Import them from `@darsikhoon/frontend-shared/constants/api`, `@darsikhoon/frontend-shared/constants/http`, `@darsikhoon/frontend-shared/constants/routes`, or `@darsikhoon/frontend-shared/constants/cookies`.
+- Shared UI class strings live in `packages/ui/src/constants/classes.ts`.
 - App-only constants stay in that app's `src/constants/`. Import them from `@/constants/api`, `@/constants/routes`, and the other concern files.
 - Put related constants in the same concern file, such as `constants/routes.ts` or `constants/api.ts`.
 - A font loader such as Vazirmatn may stay in `constants/fonts/` because it is a Next font setup, not a string constant.
@@ -123,7 +131,8 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 ## DRY
 
 - Write generic HTTP, JSON, BFF response, i18n routing, and auth-form code once in `@darsikhoon/frontend-shared`.
-- Write app UI, messages, Next route files, and app session cookies once in that app.
+- Write shared form and button wrappers once in `@darsikhoon/ui`.
+- Write app-specific UI, messages, Next route files, and app session cookies once in that app.
 - `apps/web/src/lib/session/web-session.ts` and `apps/admin/src/lib/session/admin-session.ts` stay separate because the Next cookies are separate. Both call the shared encode/decode helpers.
 - HTTP to the API goes through `@darsikhoon/frontend-shared/lib/http/request-api`. Route handlers do not wrap `fetch` in their own try/catch.
 - JSON is mapped into TypeScript models at the boundary. Native `fetch` stays in place. Axios and ky are not used. Frontend input validation is not used.
@@ -141,6 +150,7 @@ Apply SOLID as module boundaries, not as a second domain layer inside Next.
 | Modal, tab, and draft UI | Local React state |
 | Translations | each app's `messages/fa.json` and `messages/en.json` |
 | Shared frontend helpers | `@darsikhoon/frontend-shared` |
+| Shared UI wrappers | `@darsikhoon/ui` |
 
 Do not copy server records into a client store as a second source of truth. Zustand, Redux, or a similar store is allowed only for client UI state that cannot live in the URL or local component state.
 
@@ -158,6 +168,7 @@ Default reads happen on the server. A client cache library is added only when a 
 ## Related docs
 
 - [`frontend-shared.md`](frontend-shared.md)
+- [`ui.md`](ui.md)
 - [`web.md`](web.md)
 - [`admin.md`](admin.md)
 - [`auth.md`](auth.md)

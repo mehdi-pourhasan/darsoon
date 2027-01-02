@@ -1,0 +1,38 @@
+{
+  "name": "@darsikhoon/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./button/button": "./src/button/button.tsx",
+    "./field/field": "./src/field/field.tsx",
+    "./file-input/file-input": "./src/file-input/file-input.tsx",
+    "./input/input": "./src/input/input.tsx",
+    "./searchable-select/searchable-select": "./src/searchable-select/searchable-select.tsx",
+    "./select/select": "./src/select/select.tsx",
+    "./textarea/textarea": "./src/textarea/textarea.tsx",
+    "./models/button": "./src/models/button.ts",
+    "./models/field": "./src/models/field.ts",
+    "./models/file-input": "./src/models/file-input.ts",
+    "./models/input": "./src/models/input.ts",
+    "./models/searchable-select": "./src/models/searchable-select.ts",
+    "./models/select": "./src/models/select.ts",
+    "./models/select-option": "./src/models/select-option.ts",
+    "./models/textarea": "./src/models/textarea.ts",
+    "./constants/classes": "./src/constants/classes.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "name": "ui"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

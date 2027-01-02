@@ -27,7 +27,7 @@ Product specs:
 | Repo | Separate monorepo at `Desktop/darsoon`, not another local workspace |
 | Frontend | Next.js 16.5.3, App Router, `src/`, TypeScript, Tailwind 4, `next-intl`, pnpm |
 | Package manager | pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed |
-| Task runner | Nx for `web`, `admin`, `frontend-shared`, and the .NET projects |
+| Task runner | Nx for `web`, `admin`, `frontend-shared`, `ui`, and the .NET projects |
 | Local Next host | Next apps stay on the host. Docker Compose runs Postgres, MailHog, and the API |
 | Locale | Default `fa` unprefixed, English at `/en`, URLs stay English |
 | Backend | .NET 10, layered API with production boundaries |
@@ -55,6 +55,7 @@ Product specs:
 | Next architecture | New or changed Next features follow `nextjs-app-architecture` and `docs/architecture/frontend-rules.md` |
 | Frontend principles | SOLID module boundaries, DRY shared code, and a single source of truth in the .NET API |
 | Shared frontend package | Public helpers used by both Next apps live in `@darsikhoon/frontend-shared` |
+| Shared UI package | Shared form and button wrappers live in `@darsikhoon/ui` |
 | Phase 1 public signup | Public registration creates a `Payer` account. Tutor onboarding is a later phase |
 | Unconfirmed account | Public pages and web login/register stay open. Protected account flows stay closed. Admin still requires `Admin` |
 | Address entry | Cascading searchable country, province, and city, then free-text address. Location lists come from the API |
@@ -93,6 +94,7 @@ darsoon/
   apps/admin
   apps/api
   packages/frontend-shared
+  packages/ui
   .agents/skills/next
   .agents/skills/vercel
   .agents/skills/dotnet
@@ -107,7 +109,7 @@ Frontend rules: [`docs/architecture/frontend-rules.md`](docs/architecture/fronte
 Frontend:
 
 - `apps/web` and `apps/admin` use Next.js App Router and `src/proxy.ts` for `next-intl`.
-- Public helpers used by both Next apps live in `packages/frontend-shared` and are imported as `@darsikhoon/frontend-shared/...`. App cookies, BFF forwarding, UI, messages, and Next route files stay in each app.
+- Public helpers used by both Next apps live in `packages/frontend-shared` and are imported as `@darsikhoon/frontend-shared/...`. Shared form and button wrappers live in `packages/ui` and are imported as `@darsikhoon/ui/...`. App cookies, BFF forwarding, app-specific UI, messages, and Next route files stay in each app.
 - New or changed Next features follow `.agents/skills/next/nextjs-app-architecture/SKILL.md`.
 - Default locale `fa` with `localePrefix: as-needed`.
 - BFF route handlers store the API Identity cookie in a Next httpOnly cookie and forward it to the API.
@@ -166,7 +168,7 @@ Planned API: [`docs/api/planned.md`](docs/api/planned.md).
 - Web and admin auth use `useAuthForm` on `useActionState` and `postBffJson`. API calls go through `requestApi`, which returns a Result and keeps try/catch in one place. JSON success payloads are mapped into TypeScript models. Forms and BFF routes do not validate input. The BFF cookie mechanism is unchanged.
 - Workspace `.vscode/settings.json` hides .NET `bin` and `obj` folders in the file explorer and search. It also points DotRush at `apps/api/Darsikhoon.slnx`. Official formatting stays on `pnpm nx format:write` and `pnpm nx format:check --all`.
 
-The root pnpm workspace and Nx `24.2.1` are in place. The workspace includes `apps/web`, `apps/admin`, and `packages/frontend-shared`. Versions used by more than one project live in the `catalog` in `pnpm-workspace.yaml`. The only ESLint config is root `eslint.config.mjs`, and the TypeScript base is root `tsconfig.base.json` with `incremental: false`. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Those targets run the existing app scripts, so web stays on port 3000 and admin stays on port 3001. The inferred plugin targets `next:dev`, `next:start`, and `serve-static` are overridden in each app `package.json` so they keep the same ports. `@nx/dotnet` lists the six API projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`, because plugin builds use `--no-restore`. `apps/api/global.json` and `apps/api/Directory.Build.props` stay in `apps/api`. Nx Cloud is not connected. Prettier is installed at the root. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`. Typecheck the package with `pnpm nx typecheck frontend-shared`. The `@nx/eslint` plugin includes `apps/web`, `apps/admin`, and `packages/frontend-shared` and infers `eslint:lint` as a plugin target only. GitHub Actions install from the repo root with `pnpm install --frozen-lockfile`, run `pnpm nx format:check --all`, lint and typecheck `frontend-shared`, then `pnpm nx lint`, `pnpm nx build`, and `pnpm nx typecheck` for `web` and `admin`. The API job stays on `dotnet restore/build/test`. CI runs on every branch push, on pull request open/update/reopen/ready-for-review, and on `workflow_dispatch`, so the Actions page can start the same workflow with **Run workflow**. GitHub Actions use Node 24 runtimes: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, and `actions/setup-dotnet@v6`. Daily local start is Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Local quality, cache, health, admin login, register mail, and the account page were verified on that stack. Vercel projects are still imported by hand with Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. The pnpm and Nx migration is complete, and its plan file was removed. ADR 0003 holds the decision.
+The root pnpm workspace and Nx `24.2.1` are in place. The workspace includes `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui`. Versions used by more than one project live in the `catalog` in `pnpm-workspace.yaml`. The only ESLint config is root `eslint.config.mjs`, and the TypeScript base is root `tsconfig.base.json` with `incremental: false`. Install from the repo root with `pnpm install`. Start the Next apps with `pnpm nx dev web` and `pnpm nx dev admin`. Those targets run the existing app scripts, so web stays on port 3000 and admin stays on port 3001. The inferred plugin targets `next:dev`, `next:start`, and `serve-static` are overridden in each app `package.json` so they keep the same ports. `@nx/dotnet` lists the six API projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx` before `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`, because plugin builds use `--no-restore`. `apps/api/global.json` and `apps/api/Directory.Build.props` stay in `apps/api`. Nx Cloud is not connected. Prettier is installed at the root. Format with `pnpm nx format:write` and check with `pnpm nx format:check --all`. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, `pnpm nx lint frontend-shared`, and `pnpm nx lint ui`. Typecheck the packages with `pnpm nx typecheck frontend-shared` and `pnpm nx typecheck ui`. The `@nx/eslint` plugin includes `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui` and infers `eslint:lint` as a plugin target only. GitHub Actions install from the repo root with `pnpm install --frozen-lockfile`, run `pnpm nx format:check --all`, lint and typecheck `frontend-shared` and `ui`, then `pnpm nx lint`, `pnpm nx build`, and `pnpm nx typecheck` for `web` and `admin`. The API job stays on `dotnet restore/build/test`. CI runs on every branch push, on pull request open/update/reopen/ready-for-review, and on `workflow_dispatch`, so the Actions page can start the same workflow with **Run workflow**. GitHub Actions use Node 24 runtimes: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, and `actions/setup-dotnet@v6`. Daily local start is Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Local quality, cache, health, admin login, register mail, and the account page were verified on that stack. Vercel projects are still imported by hand with Root Directory `apps/web` and `apps/admin`, pnpm, and files outside the Root Directory visible. The pnpm and Nx migration is complete, and its plan file was removed. ADR 0003 holds the decision.
 
 Local seed admin: `admin@darsikhoon.local` / `ChangeMe_Admin_123!`.
 
@@ -178,7 +180,7 @@ Change log: [`docs/changelog.md`](docs/changelog.md).
 
 ## Phase 1 implemented on `feature/auth-profile`
 
-Waiting for review. Not merged to `main`. Review fixes on this branch: one C# type per file, no frontend validation, grouped constants, split user queries, and a searchable combobox for address lists.
+Waiting for review. Not merged to `main`. Review fixes on this branch: one C# type per file, no frontend validation, grouped constants, split user queries, and a searchable combobox for address lists. Shared form and button wrappers now live in `@darsikhoon/ui` and the current web and admin forms use them.
 
 - Public register creates a `Payer` with first name, last name, email, password, phone, birth date, cascading address, how heard, and optional referral.
 - Register signs the user in, leaves email unconfirmed, and sends a MailHog confirmation link built from `Web:PublicBaseUrl`.
@@ -218,7 +220,7 @@ Future entities: User, Payer, Learner, Tutor, TutorProfile, Category, Topic, Cou
 
 ## Manual follow-up
 
-- Import two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, pnpm from the root `packageManager` field, and files outside the Root Directory visible so the root `pnpm-lock.yaml`, `eslint.config.mjs`, `tsconfig.base.json`, and `packages/frontend-shared` are available. Keep the Vercel build as the app `next build` for now.
+- Import two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, pnpm from the root `packageManager` field, and files outside the Root Directory visible so the root `pnpm-lock.yaml`, `eslint.config.mjs`, `tsconfig.base.json`, `packages/frontend-shared`, and `packages/ui` are available. Keep the Vercel build as the app `next build` for now.
 
 ## Agent rules
 

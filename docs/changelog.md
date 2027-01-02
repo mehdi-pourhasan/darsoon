@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — shared UI wrappers for current forms
+
+- Added workspace package `@darsikhoon/ui` with HTML and Tailwind wrappers for the controls current screens already use: field, input, textarea, select, searchable select, file input, and primary or secondary button.
+- Switched the current web and admin forms, locale switcher, and logout or delete buttons to those wrappers. App-specific chrome stays in each app.
+- Updated workspace transpile, Tailwind source scanning, Nx, CI, Q47, and the new Q54 lock. Later screens can add more wrappers when they need them.
+
 ## 2027-01-02 — review fixes for Phase 1 frontend and API models
 
 - Split combined C# records so each request, DTO, and HTTP contract lives in its own file.

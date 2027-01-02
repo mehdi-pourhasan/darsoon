@@ -38,6 +38,7 @@ Pages stay synchronous. Layout composes `LocaleDocument`. Feature folders own th
 ## Structure
 
 - Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
+- Shared form and button wrappers: `@darsikhoon/ui`. See [`ui.md`](ui.md).
 - Web-only constants: `src/constants/`, one file per concern
 - Web-only types: `src/models/`, one concern per file
 - Forms and BFF routes do not validate input. The API owns validation.
@@ -61,7 +62,7 @@ Browser forms post to `/api/auth/*`, `/api/account/*`, and read `/api/locations/
 
 ## UI notes
 
-Phase 0 uses a simple original Darsikhoon skeleton, not a finished visual system. Later pages should stay changeable and aligned with App Router.
+Current forms use `@darsikhoon/ui` wrappers over HTML and Tailwind. Later wrappers are added when a new screen needs them. Pages should stay changeable and aligned with App Router.
 
 New or changed web features follow [`frontend-rules.md`](frontend-rules.md) and `nextjs-app-architecture`. Feature folders go under `src/features/`.
 

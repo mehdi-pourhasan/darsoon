@@ -50,6 +50,25 @@ jobs:
       - run: pnpm nx lint frontend-shared
       - run: pnpm nx typecheck frontend-shared
 
+  ui:
+    runs-on: ubuntu-latest
+    env:
+      NX_DAEMON: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.15.0
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx lint ui
+      - run: pnpm nx typecheck ui
+
   web:
     runs-on: ubuntu-latest
     env:

@@ -1,24 +1,19 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { LocationOption } from "@darsikhoon/frontend-shared/models/location";
-import type { LocationSelectProps } from "@/models/location-select";
-
-function optionLabel(option: LocationOption, locale: string): string {
-  return locale === "fa" ? option.nameFa : option.nameEn;
-}
+import { FIELD_CONTROL_CLASS } from "../constants/classes";
+import type { SearchableSelectProps } from "../models/searchable-select";
 
 export function SearchableSelect({
   name,
   label,
   options,
   value,
-  locale,
   disabled,
   searchPlaceholder,
   emptyLabel,
   onChange,
-}: LocationSelectProps) {
+}: SearchableSelectProps) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,18 +21,19 @@ export function SearchableSelect({
   const [editing, setEditing] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const selected = options.find((option) => option.code === value);
-  const selectedLabel = selected === undefined ? "" : optionLabel(selected, locale);
+  const selected = options.find((option) => option.value === value);
+  const selectedLabel = selected === undefined ? "" : selected.label;
   const inputValue = editing ? query : selectedLabel;
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!editing || needle.length === 0 || query === selectedLabel) return options;
     return options.filter((option) => {
-      const labelText = optionLabel(option, locale);
-      return labelText.toLowerCase().includes(needle) || option.code.toLowerCase().includes(needle);
+      return (
+        option.label.toLowerCase().includes(needle) || option.value.toLowerCase().includes(needle)
+      );
     });
-  }, [editing, locale, options, query, selectedLabel]);
+  }, [editing, options, query, selectedLabel]);
 
   useEffect(() => {
     function closeOnOutside(event: PointerEvent) {
@@ -54,8 +50,8 @@ export function SearchableSelect({
     return () => document.removeEventListener("pointerdown", closeOnOutside);
   }, []);
 
-  function choose(code: string) {
-    onChange(code);
+  function choose(nextValue: string) {
+    onChange(nextValue);
     setQuery("");
     setEditing(false);
     setOpen(false);
@@ -81,7 +77,7 @@ export function SearchableSelect({
         disabled={disabled}
         placeholder={searchPlaceholder}
         value={inputValue}
-        className="rounded-lg border border-stone-300 px-3 py-2 disabled:bg-stone-100"
+        className={FIELD_CONTROL_CLASS}
         onFocus={() => {
           if (disabled) return;
           setOpen(true);
@@ -113,7 +109,7 @@ export function SearchableSelect({
           if (event.key === "Enter" && open) {
             event.preventDefault();
             const option = filtered[activeIndex];
-            if (option !== undefined) choose(option.code);
+            if (option !== undefined) choose(option.value);
             return;
           }
           if (event.key === "Escape") {
@@ -131,15 +127,15 @@ export function SearchableSelect({
             <li className="px-3 py-2 text-stone-500">{emptyLabel}</li>
           ) : (
             filtered.map((option, index) => (
-              <li key={option.code} role="option" aria-selected={option.code === value}>
+              <li key={option.value} role="option" aria-selected={option.value === value}>
                 <button
                   type="button"
                   className={`block w-full px-3 py-2 text-start ${index === activeIndex ? "bg-teal-50" : ""}`}
                   onMouseDown={(event) => event.preventDefault()}
                   onMouseEnter={() => setActiveIndex(index)}
-                  onClick={() => choose(option.code)}
+                  onClick={() => choose(option.value)}
                 >
-                  {optionLabel(option, locale)}
+                  {option.label}
                 </button>
               </li>
             ))

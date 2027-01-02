@@ -7,6 +7,9 @@ import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
 import { postBffJson } from "@darsikhoon/frontend-shared/lib/http/post-bff-json";
 import { sendBffJson } from "@darsikhoon/frontend-shared/lib/http/send-bff-json";
 import { readFormBody } from "@darsikhoon/frontend-shared/utils/read-form-body";
+import { Button } from "@darsikhoon/ui/button/button";
+import { Field } from "@darsikhoon/ui/field/field";
+import { Input } from "@darsikhoon/ui/input/input";
 import type { AuthFormState } from "@darsikhoon/frontend-shared/models/auth-form-state";
 import type { LearnerFormProps } from "@/models/learner-form";
 
@@ -34,47 +37,42 @@ export function LearnerForm({ learner }: LearnerFormProps) {
       noValidate
       className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
     >
-      <label className="flex flex-col gap-1 text-sm">
-        {t("firstName")}
-        <input
+      <Field label={t("firstName")}>
+        <Input
           name="firstName"
+          type="text"
           defaultValue={learner === null ? "" : learner.firstName}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("lastName")}
-        <input
+      </Field>
+      <Field label={t("lastName")}>
+        <Input
           name="lastName"
+          type="text"
           defaultValue={learner === null ? "" : learner.lastName}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("birthDate")}
-        <input
+      </Field>
+      <Field label={t("birthDate")}>
+        <Input
           name="birthDate"
           type="date"
           defaultValue={learner === null ? "" : learner.birthDate}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("phone")}
-        <input
+      </Field>
+      <Field label={t("phone")}>
+        <Input
           name="phone"
+          type="text"
           defaultValue={learner === null ? "" : learner.phone}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
         />
-      </label>
+      </Field>
       {state.error ? <p className="text-sm text-red-700">{state.error}</p> : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-full bg-teal-800 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" disabled={pending} onClick={null}>
         {t("submitLearner")}
-      </button>
+      </Button>
     </form>
   );
 }

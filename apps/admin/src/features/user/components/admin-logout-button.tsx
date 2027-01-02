@@ -4,22 +4,25 @@ import { useTranslations } from "next-intl";
 import { BFF_LOGOUT_PATH, LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes";
 import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
 import { postBffJson } from "@darsikhoon/frontend-shared/lib/http/post-bff-json";
+import { Button } from "@darsikhoon/ui/button/button";
 
 export function AdminLogoutButton() {
   const t = useTranslations();
   const router = useRouter();
 
   return (
-    <button
+    <Button
       type="button"
-      className="rounded-full border border-slate-600 px-4 py-2"
-      onClick={async () => {
-        await postBffJson(BFF_LOGOUT_PATH, {});
-        router.push(LOGIN_PATH);
-        router.refresh();
+      variant="secondary"
+      disabled={false}
+      onClick={() => {
+        void postBffJson(BFF_LOGOUT_PATH, {}).then(() => {
+          router.push(LOGIN_PATH);
+          router.refresh();
+        });
       }}
     >
       {t("logout")}
-    </button>
+    </Button>
   );
 }

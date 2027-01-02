@@ -14,6 +14,10 @@ import { AddressFields } from "@/features/user/components/address-fields";
 import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
 import { sendBffJson } from "@darsikhoon/frontend-shared/lib/http/send-bff-json";
 import { readFormBody } from "@darsikhoon/frontend-shared/utils/read-form-body";
+import { Button } from "@darsikhoon/ui/button/button";
+import { Field } from "@darsikhoon/ui/field/field";
+import { Input } from "@darsikhoon/ui/input/input";
+import { Select } from "@darsikhoon/ui/select/select";
 import type { AuthFormState } from "@darsikhoon/frontend-shared/models/auth-form-state";
 import type { ProfileFormProps } from "@/models/profile-form";
 
@@ -41,39 +45,23 @@ export function ProfileForm({ profile, countries }: ProfileFormProps) {
       noValidate
       className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
     >
-      <label className="flex flex-col gap-1 text-sm">
-        {t("firstName")}
-        <input
-          name="firstName"
-          defaultValue={profile.firstName}
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("lastName")}
-        <input
-          name="lastName"
-          defaultValue={profile.lastName}
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("phone")}
-        <input
-          name="phone"
-          defaultValue={profile.phone}
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("birthDate")}
-        <input
+      <Field label={t("firstName")}>
+        <Input name="firstName" type="text" defaultValue={profile.firstName} disabled={false} />
+      </Field>
+      <Field label={t("lastName")}>
+        <Input name="lastName" type="text" defaultValue={profile.lastName} disabled={false} />
+      </Field>
+      <Field label={t("phone")}>
+        <Input name="phone" type="text" defaultValue={profile.phone} disabled={false} />
+      </Field>
+      <Field label={t("birthDate")}>
+        <Input
           name="birthDate"
           type="date"
           defaultValue={profile.birthDate === null ? "" : profile.birthDate}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
         />
-      </label>
+      </Field>
       <AddressFields
         countries={countries}
         locale={locale}
@@ -85,36 +73,32 @@ export function ProfileForm({ profile, countries }: ProfileFormProps) {
         onProvinceChange={setProvinceCode}
         onCityChange={setCityCode}
       />
-      <label className="flex flex-col gap-1 text-sm">
-        {t("howHeard")}
-        <select
+      <Field label={t("howHeard")}>
+        <Select
           name="howHeard"
           defaultValue={profile.howHeard}
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        >
-          <option value={HOW_HEARD_FRIEND}>{t("howHeardFriend")}</option>
-          <option value={HOW_HEARD_SEARCH}>{t("howHeardSearch")}</option>
-          <option value={HOW_HEARD_SOCIAL}>{t("howHeardSocial")}</option>
-          <option value={HOW_HEARD_ADVERTISEMENT}>{t("howHeardAdvertisement")}</option>
-          <option value={HOW_HEARD_OTHER}>{t("howHeardOther")}</option>
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("referralCode")}
-        <input
-          name="referralCode"
-          defaultValue={profile.referralCode}
-          className="rounded-lg border border-stone-300 px-3 py-2"
+          disabled={false}
+          options={[
+            { value: HOW_HEARD_FRIEND, label: t("howHeardFriend") },
+            { value: HOW_HEARD_SEARCH, label: t("howHeardSearch") },
+            { value: HOW_HEARD_SOCIAL, label: t("howHeardSocial") },
+            { value: HOW_HEARD_ADVERTISEMENT, label: t("howHeardAdvertisement") },
+            { value: HOW_HEARD_OTHER, label: t("howHeardOther") },
+          ]}
         />
-      </label>
+      </Field>
+      <Field label={t("referralCode")}>
+        <Input
+          name="referralCode"
+          type="text"
+          defaultValue={profile.referralCode}
+          disabled={false}
+        />
+      </Field>
       {state.error ? <p className="text-sm text-red-700">{state.error}</p> : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-full bg-teal-800 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" disabled={pending} onClick={null}>
         {t("submitProfile")}
-      </button>
+      </Button>
     </form>
   );
 }

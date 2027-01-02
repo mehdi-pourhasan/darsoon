@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "@darsikhoon/frontend-shared": "workspace:*",
+    "@darsikhoon/ui": "workspace:*",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",

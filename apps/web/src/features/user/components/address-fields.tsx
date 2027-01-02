@@ -2,9 +2,19 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { BFF_LOCATIONS_COUNTRIES_PATH } from "@/constants/routes";
-import { SearchableSelect } from "@/features/user/components/searchable-select";
 import { useLocationOptions } from "@/features/user/hooks/use-location-options";
+import { Field } from "@darsikhoon/ui/field/field";
+import { SearchableSelect } from "@darsikhoon/ui/searchable-select/searchable-select";
+import { Textarea } from "@darsikhoon/ui/textarea/textarea";
+import type { LocationOption } from "@darsikhoon/frontend-shared/models/location";
 import type { AddressFieldsProps } from "@/models/location-select";
+
+function toSelectOptions(options: LocationOption[], locale: string) {
+  return options.map((option) => ({
+    value: option.code,
+    label: locale === "fa" ? option.nameFa : option.nameEn,
+  }));
+}
 
 export function AddressFields({
   countries,
@@ -34,9 +44,8 @@ export function AddressFields({
       <SearchableSelect
         name="countryCode"
         label={t("country")}
-        options={countries}
+        options={toSelectOptions(countries, labelLocale)}
         value={countryCode}
-        locale={labelLocale}
         disabled={false}
         searchPlaceholder={t("searchLocation")}
         emptyLabel={t("noMatches")}
@@ -49,9 +58,8 @@ export function AddressFields({
       <SearchableSelect
         name="provinceCode"
         label={t("province")}
-        options={provinces}
+        options={toSelectOptions(provinces, labelLocale)}
         value={provinceCode}
-        locale={labelLocale}
         disabled={countryCode.length === 0}
         searchPlaceholder={t("searchLocation")}
         emptyLabel={t("noMatches")}
@@ -63,22 +71,16 @@ export function AddressFields({
       <SearchableSelect
         name="cityCode"
         label={t("city")}
-        options={cities}
+        options={toSelectOptions(cities, labelLocale)}
         value={cityCode}
-        locale={labelLocale}
         disabled={provinceCode.length === 0}
         searchPlaceholder={t("searchLocation")}
         emptyLabel={t("noMatches")}
         onChange={onCityChange}
       />
-      <label className="flex flex-col gap-1 text-sm">
-        {t("addressLine")}
-        <textarea
-          name="addressLine"
-          defaultValue={addressLine}
-          className="min-h-24 rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
+      <Field label={t("addressLine")}>
+        <Textarea name="addressLine" defaultValue={addressLine} disabled={false} />
+      </Field>
     </>
   );
 }

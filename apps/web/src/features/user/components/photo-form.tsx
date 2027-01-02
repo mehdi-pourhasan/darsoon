@@ -6,6 +6,9 @@ import { ACCOUNT_PATH, BFF_PHOTO_PATH } from "@/constants/routes";
 import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
 import { parseJsonText } from "@darsikhoon/frontend-shared/utils/parse-json-text";
 import { readApiError } from "@darsikhoon/frontend-shared/utils/read-api-error";
+import { Button } from "@darsikhoon/ui/button/button";
+import { Field } from "@darsikhoon/ui/field/field";
+import { FileInput } from "@darsikhoon/ui/file-input/file-input";
 
 export function PhotoForm() {
   const t = useTranslations();
@@ -31,14 +34,13 @@ export function PhotoForm() {
         router.refresh();
       }}
     >
-      <label className="flex flex-col gap-1 text-sm">
-        {t("profilePhoto")}
-        <input name="file" type="file" accept="image/jpeg,image/png,image/webp" />
-      </label>
+      <Field label={t("profilePhoto")}>
+        <FileInput name="file" accept="image/jpeg,image/png,image/webp" disabled={false} />
+      </Field>
       {error === null ? null : <p className="text-sm text-red-700">{error}</p>}
-      <button type="submit" className="rounded-full bg-teal-800 px-4 py-2 text-white">
+      <Button type="submit" variant="primary" disabled={false} onClick={null}>
         {t("submitPhoto")}
-      </button>
+      </Button>
     </form>
   );
 }

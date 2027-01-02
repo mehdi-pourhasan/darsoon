@@ -115,10 +115,12 @@ pnpm nx lint web
 pnpm nx lint admin
 pnpm nx lint frontend-shared
 pnpm nx typecheck frontend-shared
+pnpm nx lint ui
+pnpm nx typecheck ui
 pnpm lint
 ```
 
-`pnpm nx format:write` formats files changed since the last commit. `pnpm nx format:check --all` checks the whole repo. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`. Those targets run the existing `eslint` scripts. `pnpm lint` runs every lint target. The plugin target `eslint:lint` is inferred by `@nx/eslint` for `web`, `admin`, and `frontend-shared`. It is not the official lint command.
+`pnpm nx format:write` formats files changed since the last commit. `pnpm nx format:check --all` checks the whole repo. Official lint is `pnpm nx lint web`, `pnpm nx lint admin`, `pnpm nx lint frontend-shared`, and `pnpm nx lint ui`. Those targets run the existing `eslint` scripts. `pnpm lint` runs every lint target. The plugin target `eslint:lint` is inferred by `@nx/eslint` for `web`, `admin`, `frontend-shared`, and `ui`. It is not the official lint command.
 
 C# is not formatted with Prettier. Use `dotnet format apps/api/Darsikhoon.slnx` only when a C# change needs formatting.
 
@@ -138,7 +140,7 @@ pnpm --filter admin exec eslint --fix
 - An unconfirmed user can open public pages and `/account`, and cannot open learner or profile-edit flows
 - After confirmation, the web account page should show the signed-in user while the API is up
 
-These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`.
+These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, `pnpm nx lint admin`, `pnpm nx lint frontend-shared`, and `pnpm nx lint ui`.
 
 ## Common mistakes
 

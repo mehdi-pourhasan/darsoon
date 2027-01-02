@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ACCOUNT_STUDENTS_PATH, BFF_LEARNERS_PATH } from "@/constants/routes";
 import { useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
+import { Button } from "@darsikhoon/ui/button/button";
 import type { LearnerFormProps } from "@/models/learner-form";
 
 export function DeleteLearnerButton({ learner }: LearnerFormProps) {
@@ -11,16 +12,18 @@ export function DeleteLearnerButton({ learner }: LearnerFormProps) {
   if (learner === null) return null;
 
   return (
-    <button
+    <Button
       type="button"
-      className="rounded-full border border-stone-300 px-4 py-2"
-      onClick={async () => {
-        await fetch(`${BFF_LEARNERS_PATH}/${learner.id}`, { method: "DELETE" });
-        router.push(ACCOUNT_STUDENTS_PATH);
-        router.refresh();
+      variant="secondary"
+      disabled={false}
+      onClick={() => {
+        void fetch(`${BFF_LEARNERS_PATH}/${learner.id}`, { method: "DELETE" }).then(() => {
+          router.push(ACCOUNT_STUDENTS_PATH);
+          router.refresh();
+        });
       }}
     >
       {t("deleteLearner")}
-    </button>
+    </Button>
   );
 }
