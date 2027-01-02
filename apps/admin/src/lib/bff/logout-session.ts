@@ -1,7 +1,7 @@
 import "server-only";
 
 import { NextResponse } from "next/server";
-import { API_AUTH_LOGOUT_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-logout-path";
+import { API_AUTH_LOGOUT_PATH } from "@darsikhoon/frontend-shared/constants/api";
 import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";
 import { clearAdminSession, readAdminSession } from "@/lib/session/admin-session";
 

@@ -1,11 +1,12 @@
 using Darsikhoon.Application.Abstractions;
+using Darsikhoon.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Darsikhoon.Api.Controllers;
 
 [ApiController]
-[Authorize]
+[Authorize(Policy = AuthorizationPolicies.ConfirmedEmail)]
 [Route("api/files")]
 public sealed class FilesController(IFileStorage storage) : ControllerBase
 {

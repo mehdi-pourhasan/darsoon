@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
-import { JSON_CONTENT_TYPE } from "../../constants/http/json-content-type";
+import { JSON_CONTENT_TYPE, HTTP_STATUS_NO_CONTENT } from "../../constants/http";
 import type { ApiTextSuccess } from "../../models/api-text-success";
 
 export function textResponse(result: ApiTextSuccess) {
+  if (result.status === HTTP_STATUS_NO_CONTENT) {
+    return new NextResponse(null, { status: HTTP_STATUS_NO_CONTENT });
+  }
+
   return new NextResponse(result.body, {
     status: result.status,
     headers: {

@@ -1,6 +1,6 @@
 # Phases
 
-Phase 0 is on `main`. Every later item should land on a feature branch, then merge to `main`.
+Phase 0 is on `main`. Phase 1 is on `feature/auth-profile` and is not merged yet. Every later item should land on a feature branch, then merge to `main`.
 
 | Phase | Doc | Outcome |
 | --- | --- | --- |

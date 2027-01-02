@@ -9,6 +9,7 @@ Darsikhoon is a monorepo at `C:\Users\m.pourhasan\Desktop\darsoon`. It is separa
 | Public site + payer/tutor dashboards | `apps/web` | http://localhost:3000 | Vercel, later custom domain |
 | Admin | `apps/admin` | http://localhost:3001 | Vercel, later `admin.<domain>` |
 | Shared frontend package | `packages/frontend-shared` | imported by both Next apps | not deployed alone |
+| Shared UI package | `packages/ui` | imported by both Next apps | not deployed alone |
 | API | `apps/api` | http://localhost:5001 | Docker now; production host later |
 
 ## Runtime topology
@@ -35,7 +36,7 @@ Full local development uses three processes:
 
 Install frontend dependencies once from the repo root with `pnpm install`. Nx runs the existing app scripts. Next apps stay outside Docker.
 
-The API projects are also Nx projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx`, then build or test with `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`. Daily runtime still uses Compose for the API.
+Nx projects are `web`, `admin`, `frontend-shared`, `ui`, and the six API projects. Restore with `dotnet restore apps/api/Darsikhoon.slnx`, then build or test with `pnpm nx build Darsikhoon.Api` or `pnpm nx test Darsikhoon.Api.Tests`. Daily runtime still uses Compose for the API. Lint uses the root `eslint.config.mjs`. TypeScript uses the root `tsconfig.base.json`.
 
 ## Repository layout
 
@@ -49,6 +50,8 @@ darsoon/
   pnpm-workspace.yaml
   pnpm-lock.yaml
   nx.json
+  eslint.config.mjs
+  tsconfig.base.json
   .prettierrc
   .prettierignore
   docker-compose.yml
@@ -60,6 +63,7 @@ darsoon/
   apps/admin
   apps/api
   packages/frontend-shared
+  packages/ui
   .agents/skills/next
   .agents/skills/vercel
   .agents/skills/dotnet
@@ -69,6 +73,7 @@ darsoon/
 
 - DTOs, not entities, on the API boundary
 - FluentValidation and ProblemDetails
+- All input validation lives in the .NET API. Frontend projects forward payloads and display API errors.
 - `DateTimeOffset` for timestamps
 - Price and tax math only in .NET
 - User uploads never go in `public/` or git

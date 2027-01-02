@@ -1,5 +1,36 @@
 # Changelog
 
+## 2027-01-02 — shared UI wrappers for current forms
+
+- Added workspace package `@darsikhoon/ui` with HTML and Tailwind wrappers for the controls current screens already use: field, input, textarea, select, searchable select, file input, and primary or secondary button.
+- Switched the current web and admin forms, locale switcher, and logout or delete buttons to those wrappers. App-specific chrome stays in each app.
+- Updated workspace transpile, Tailwind source scanning, Nx, CI, Q47, and the new Q54 lock. Later screens can add more wrappers when they need them.
+
+## 2027-01-02 — review fixes for Phase 1 frontend and API models
+
+- Split combined C# records so each request, DTO, and HTTP contract lives in its own file.
+- Removed frontend input validation from web, admin, and the shared package. Forms and BFF routes forward the submitted payload. The API remains the only validation owner.
+- Grouped constants into one file per concern. Cleaned API request helpers, split user queries, and replaced the address controls with a searchable combobox.
+- Locked the no-frontend-validation rule in `AGENTS.md`, `docs/architecture/frontend-rules.md`, and `docs/decisions/locked.md`.
+
+## 2027-01-02 — DotRush loads the API solution
+
+- Pointed workspace DotRush settings at `apps/api/Darsikhoon.slnx` so C# navigation works from the repo root.
+- Documented the editor setting in `implement.md` and `docs/operations/local-development.md`.
+
+## 2026-12-29 — Phase 1 auth and profile
+
+- Implemented Phase 1 on `feature/auth-profile`: payer signup, email confirmation, password reset, change password, account profile, profile photo, learner CRUD, and API-owned location lists.
+- Public registration now always creates a `Payer`. Unconfirmed users can use public pages and web login, and protected account flows stay closed until confirmation.
+- Updated the current API, auth, data model, web routes, and Phase 1 docs for review. The feature branch is not merged to `main`.
+
+## 2026-12-29 — align workspace docs and Phase 1 decisions
+
+- Brought architecture, ADR 0003, Q45, Vercel notes, and local lint notes in line with the root ESLint config, TypeScript base, and Nx project `frontend-shared`.
+- Recorded Phase 1 decisions: public signup creates a `Payer`, unconfirmed users keep public pages, and addresses use cascading location selects owned by the API.
+- Locked account fields and learner fields. Subject interests wait until the Phase 2 catalog exists.
+
+
 ## 2026-12-28 — root workspace config and pnpm catalog
 
 - Replaced the ESLint config files in web, admin, and `frontend-shared` with one root `eslint.config.mjs`.

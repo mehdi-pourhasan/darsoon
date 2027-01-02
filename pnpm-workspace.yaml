@@ -17,7 +17,6 @@ catalog:
   server-only: ^0.0.1
   tailwindcss: 4.3.3
   typescript: ^5
-  zod: ^4.6.7
 
 allowBuilds:
   "@parcel/watcher": true

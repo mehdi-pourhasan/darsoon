@@ -1,6 +1,6 @@
 # Darsikhoon
 
-Runnable Phase 0 skeleton for the Darsikhoon tutoring marketplace.
+Darsikhoon tutoring marketplace. `main` holds the Phase 0 skeleton. Phase 1 auth and profile is on `feature/auth-profile`.
 
 Read `implement.md` before changing architecture. The full written map is `docs/README.md`.
 
@@ -11,6 +11,7 @@ Local frontend work needs Node.js 22 and pnpm 12. Install from the repo root.
 - `apps/web` — public site on http://localhost:3000
 - `apps/admin` — admin app on http://localhost:3001
 - `packages/frontend-shared` — public helpers imported by both Next apps
+- `packages/ui` — shared form and button wrappers imported by both Next apps
 - `apps/api` — ASP.NET Core API on http://localhost:5001
 
 ## First start
@@ -62,6 +63,6 @@ More detail: `docs/operations/local-development.md`.
 
 ## Deploy later
 
-Create two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, and files outside the Root Directory visible so Vercel can use the root pnpm workspace and `packages/frontend-shared`. Until a public API exists, those deployments show the skeleton and empty data states.
+Create two Vercel projects with Root Directory `apps/web` and `apps/admin`. Keep Framework Next.js, production branch `main`, and files outside the Root Directory visible so Vercel can use the root pnpm workspace, `packages/frontend-shared`, and `packages/ui`. Until a public API exists, those deployments show the skeleton and empty data states.
 
 See `docs/operations/vercel.md`.

@@ -6,7 +6,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../
 export const darsikhoonNextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  transpilePackages: ["@darsikhoon/frontend-shared"],
+  transpilePackages: ["@darsikhoon/frontend-shared", "@darsikhoon/ui"],
   outputFileTracingRoot: repoRoot,
   turbopack: {
     rules: {

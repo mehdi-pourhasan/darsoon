@@ -1,9 +1,11 @@
 import "server-only";
 
-import { API_ADMIN_PREFIX } from "@/constants/api/admin-prefix";
-import { HTTP_STATUS_UNAUTHORIZED } from "@darsikhoon/frontend-shared/constants/http/status-unauthorized";
-import { METHODS_WITHOUT_BODY } from "@/constants/http/methods-without-body";
-import { UNAUTHORIZED_ERROR } from "@darsikhoon/frontend-shared/constants/http/unauthorized-error";
+import { API_ADMIN_PREFIX } from "@/constants/api";
+import {
+  HTTP_STATUS_UNAUTHORIZED,
+  UNAUTHORIZED_ERROR,
+} from "@darsikhoon/frontend-shared/constants/http";
+import { METHODS_WITHOUT_BODY } from "@/constants/http";
 import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
 import { textResponse } from "@darsikhoon/frontend-shared/lib/bff/text-response";
 import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";

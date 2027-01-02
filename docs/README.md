@@ -31,6 +31,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 | [architecture/overview.md](architecture/overview.md) | Monorepo shape and runtime topology |
 | [architecture/frontend-rules.md](architecture/frontend-rules.md) | Required Next.js architecture, SOLID, DRY, and source of truth |
 | [architecture/frontend-shared.md](architecture/frontend-shared.md) | Shared public frontend package |
+| [architecture/ui.md](architecture/ui.md) | Shared form and button wrappers |
 | [architecture/web.md](architecture/web.md) | Public Next.js app |
 | [architecture/admin.md](architecture/admin.md) | Separate admin Next.js app |
 | [architecture/api.md](architecture/api.md) | .NET 10 layers, packages, conventions |
@@ -74,7 +75,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 
 | Doc | Purpose |
 | --- | --- |
-| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q47 |
+| [decisions/locked.md](decisions/locked.md) | Grill answers Q1–Q54 |
 | [changelog.md](changelog.md) | Written change log |
 | [known-issues.md](known-issues.md) | Current limitations and false alarms |
 | [skills.md](skills.md) | Vendored Next, Vercel, and .NET skills |
@@ -82,6 +83,7 @@ Agents still start at [`../implement.md`](../implement.md). After that, use this
 | [adr/0002-documentation-map.md](adr/0002-documentation-map.md) | Why this docs tree exists |
 | [adr/0003-pnpm-nx-workspace.md](adr/0003-pnpm-nx-workspace.md) | Why the repo uses a pnpm workspace and Nx |
 | [adr/0004-shared-frontend-package.md](adr/0004-shared-frontend-package.md) | Why public frontend helpers live in one workspace package |
+| [adr/0005-shared-ui-package.md](adr/0005-shared-ui-package.md) | Why shared form and button wrappers live in one workspace package |
 
 ## Writing rules
 

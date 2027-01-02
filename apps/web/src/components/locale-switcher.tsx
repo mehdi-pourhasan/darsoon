@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@darsikhoon/frontend-shared/i18n/navigation";
+import { Button } from "@darsikhoon/ui/button/button";
 
 export function LocaleSwitcher() {
   const locale = useLocale();
@@ -10,12 +11,13 @@ export function LocaleSwitcher() {
   const router = useRouter();
 
   return (
-    <button
+    <Button
       type="button"
-      className="rounded-full border border-stone-300 px-3 py-1"
+      variant="secondary"
+      disabled={false}
       onClick={() => router.replace(pathname, { locale: locale === "fa" ? "en" : "fa" })}
     >
       {locale === "fa" ? t("localeEn") : t("localeFa")}
-    </button>
+    </Button>
   );
 }

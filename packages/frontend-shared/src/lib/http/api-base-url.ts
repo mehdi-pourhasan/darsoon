@@ -1,4 +1,4 @@
-import { DEFAULT_API_INTERNAL_URL } from "../../constants/api/default-api-internal-url";
+import { DEFAULT_API_INTERNAL_URL } from "../../constants/api";
 
 export function apiBaseUrl() {
   const configured = process.env.API_INTERNAL_URL;

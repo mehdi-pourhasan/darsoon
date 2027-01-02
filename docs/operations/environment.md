@@ -20,8 +20,9 @@ Do not commit real secrets. `.env` files are gitignored. `.env.example` is the t
 | `Smtp__Port` | `1025` | `1025` |
 | `Seed__AdminEmail` | `admin@darsikhoon.local` | same |
 | `Seed__AdminPassword` | `ChangeMe_Admin_123!` | same |
+| `Web__PublicBaseUrl` | `http://localhost:3000` | same |
 
-`appsettings.json` already contains the local host defaults.
+`appsettings.json` already contains the local host defaults. Confirmation and reset emails use `Web__PublicBaseUrl`.
 
 ## Vercel
 

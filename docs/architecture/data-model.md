@@ -2,18 +2,40 @@
 
 ## Current schema
 
-Phase 0 stores ASP.NET Identity only.
+Identity plus Phase 1 account, learner, and location tables.
 
 `ApplicationUser`:
 
 - `Id` Guid
 - Identity email/username/password fields
-- `DisplayName`
-- `CreatedAt` `DateTimeOffset`
+- `FirstName`, `LastName`, `DisplayName`
+- `Phone`
+- `BirthDate` `DateOnly?`
+- `CountryCode`, `ProvinceCode`, `CityCode`, `AddressLine`
+- `HowHeard`
+- `ReferralCode` nullable
+- `ProfilePhotoStoredName`, `ProfilePhotoContentType` nullable
+- `CreatedAt` `DateTimeOffset`, used as membership date
+
+`Learner`:
+
+- `Id` Guid
+- `AccountUserId` owning payer
+- `FirstName`, `LastName`, `BirthDate`, `Phone`
+- `CreatedAt`
+
+Location tables:
+
+- `Country`: code, English name, Persian name
+- `Province`: country code, code, English name, Persian name
+- `City`: country code, province code, code, English name, Persian name
 
 Roles: `Payer`, `Tutor`, `Admin`.
 
-Migration: `20261224181759_InitialIdentity`.
+Migrations:
+
+- `20261224181759_InitialIdentity`
+- `20261229122129_AccountProfileAndLearners`
 
 Database: PostgreSQL `darsikhoon`.
 
@@ -49,10 +71,15 @@ Database: PostgreSQL `darsikhoon`.
 | InboxMessage | Dashboard inbox item |
 | AppConfig | Runtime product settings |
 
-Use `Learner` in Darsikhoon docs. Older notes may say Student; treat that as the same domain idea.
+Use `Learner` in Darsikhoon docs. Older notes may say Student; treat that as the same domain idea. The web learner URLs still use `/account/students`.
+
+A learner has no password and no separate login. Subject interests wait until the Phase 2 catalog exists.
 
 ## Seed
 
-- Roles always seeded
-- Local admin seeded from config
+- Roles always seeded, including in Testing
+- Locations seeded when the country table is empty
+- Local admin seeded from config, except in Testing
 - Marketplace seed later must be fake Darsikhoon data
+
+Local location seed includes 40 countries. Iran has all 31 provinces and their capital cities, plus extra Tehran cities. Other countries currently have one province and one city so the cascade can be used before a fuller geography pass.

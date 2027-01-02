@@ -32,10 +32,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
-if (!app.Environment.IsEnvironment("Testing"))
-{
-    await app.Services.SeedIdentityAsync(app.Configuration);
-}
+await app.Services.SeedAsync(app.Configuration, seedIdentity: !app.Environment.IsEnvironment("Testing"));
 
 app.UseCors("frontends");
 app.UseAuthentication();

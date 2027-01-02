@@ -15,8 +15,7 @@
     "name": "frontend-shared"
   },
   "dependencies": {
-    "server-only": "catalog:",
-    "zod": "catalog:"
+    "server-only": "catalog:"
   },
   "peerDependencies": {
     "next": "catalog:",

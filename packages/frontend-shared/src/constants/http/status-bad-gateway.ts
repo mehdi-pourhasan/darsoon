@@ -1,1 +1,0 @@
-export const HTTP_STATUS_BAD_GATEWAY = 502;

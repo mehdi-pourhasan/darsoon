@@ -46,7 +46,7 @@ Do not copy third-party text, photos, bios, articles, logos, or distinctive visu
 
 ## Current delivery
 
-Phase 0 is a runnable skeleton only. Marketplace pages after the skeleton are specified in this folder and in `docs/phases/`.
+Phase 0 is the runnable skeleton on `main`. Phase 1 auth and profile is implemented on `feature/auth-profile` and waits for review. Marketplace pages after that are specified in this folder and in `docs/phases/`.
 
 Until a public API host exists, Vercel shows the skeleton and empty data states. Full product development stays on local Docker.
 

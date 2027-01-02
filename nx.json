@@ -72,7 +72,12 @@
     "@nx/dotnet",
     {
       "plugin": "@nx/eslint/plugin",
-      "include": ["apps/web/**/*", "apps/admin/**/*", "packages/frontend-shared/**/*"],
+      "include": [
+        "apps/web/**/*",
+        "apps/admin/**/*",
+        "packages/frontend-shared/**/*",
+        "packages/ui/**/*"
+      ],
       "options": {
         "targetName": "eslint:lint"
       }

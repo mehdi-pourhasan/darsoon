@@ -10,7 +10,7 @@ Accepted
 
 ## Decision
 
-Add workspace package `@darsikhoon/frontend-shared` at `packages/frontend-shared`. Move identical public frontend code there. Keep Vercel Root Directory at `apps/web` and `apps/admin`. Keep separate BFF cookies, admin login gate, UI, messages, and Next route files in each app. Consume the package as TypeScript source through Next `transpilePackages`. Link it with `workspace:*`. Keep shared versions in the pnpm `catalog`, and keep the ESLint config and TypeScript base at the repo root.
+Add workspace package `@darsikhoon/frontend-shared` at `packages/frontend-shared`. Move identical public frontend code there. Keep Vercel Root Directory at `apps/web` and `apps/admin`. Keep separate BFF cookies, admin login gate, app-specific UI, messages, and Next route files in each app. Shared form and button wrappers later moved to `@darsikhoon/ui`; ADR 0005 records that package. Consume the package as TypeScript source through Next `transpilePackages`. Link it with `workspace:*`. Keep shared versions in the pnpm `catalog`, and keep the ESLint config and TypeScript base at the repo root.
 
 Path aliases without a declared dependency were considered and rejected. That works when one app owns every dependency in one root `package.json`. Here two apps deploy separately and each declares its own dependencies.
 

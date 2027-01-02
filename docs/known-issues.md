@@ -2,7 +2,7 @@
 
 ## Hydration overlay with `data-cursor-ref`
 
-A Next.js hydration warning can appear in the Cursor browser inspector. The diff shows `data-cursor-ref` on links. That attribute is injected by the inspector before React hydrates. Raw HTML from `http://localhost:3000` does not include it. Check the page in a normal browser before changing `SiteHeader`.
+A Next.js hydration warning can appear in the Cursor browser inspector. The diff shows `data-cursor-ref` on links and labels. That attribute is injected by the inspector before React hydrates. Raw HTML from `http://localhost:3000` does not include it. Check the page in a normal browser before changing `SiteHeader` or form labels.
 
 ## Postgres host port 5433
 
@@ -18,21 +18,22 @@ Pull request #1 and the merge to `main` created no workflow runs. Pull request #
 
 ## Vercel projects not imported yet
 
-The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml` and `packages/frontend-shared` are available. This machine has no Vercel CLI link.
+The two Vercel projects still need a dashboard import with Root Directory `apps/web` and `apps/admin`. Import must keep Framework Next.js, production branch `main`, pnpm, and files outside the Root Directory visible so the root `pnpm-lock.yaml`, `eslint.config.mjs`, `tsconfig.base.json`, `packages/frontend-shared`, and `packages/ui` are available. This machine has no Vercel CLI link.
 
 ## pnpm peer warnings for ESLint 10
 
 `pnpm peers check` reports that some ESLint plugins pulled by `eslint-config-next` still declare support through ESLint 9, while the repo root installs ESLint 10. Lint currently succeeds. Do not add `shamefully-hoist` to silence this.
 
-## Skeleton auth shortcuts
+## Auth mail and confirmation
 
-- Email is marked confirmed at register.
-- Welcome email failure does not block signup.
-- Register-as-tutor creates a role only. It does not create a public tutor profile.
+- Confirmation, password-reset, and other SMTP failure is logged and does not block auth.
+- Confirmation and reset links use `Web:PublicBaseUrl` and do not add a locale prefix. They open the default Persian site.
+- Header still shows Log in and Sign up after a session starts. That header behavior is from Phase 0.
+- Home copy still describes the Phase 0 skeleton.
 
-## Tests
+## Location seed outside Iran
 
-API tests currently cover `/health` only.
+Iran has a full province list. Other seeded countries currently have one province and one city.
 
 ## Default Next metadata leftovers
 

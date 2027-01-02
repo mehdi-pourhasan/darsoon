@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
-import { SESSION_COOKIE_OPTIONS } from "@darsikhoon/frontend-shared/constants/cookies/session-cookie-options";
-import { WEB_SESSION_COOKIE } from "@/constants/cookies/web-session-cookie";
+import { SESSION_COOKIE_OPTIONS } from "@darsikhoon/frontend-shared/constants/cookies";
+import { WEB_SESSION_COOKIE } from "@/constants/cookies";
 import {
   decodeSession,
   encodeSession,

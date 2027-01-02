@@ -5,6 +5,7 @@ URL paths are English. Persian is unprefixed. English uses `/en`.
 Status values:
 
 - **skeleton**: exists now as a Phase 0 page
+- **phase 1**: shipped on branch `feature/auth-profile`, pending merge to `main`
 - **planned**: required later
 - **out**: excluded from Darsikhoon
 
@@ -33,10 +34,11 @@ Status values:
 | `/workshops/[slug]` | Workshop detail | planned |
 | `/workshops/[slug]/payment/[result]` | Workshop payment result | planned; payments later |
 | `/login` | Email/password login | skeleton |
-| `/register` | Email/password register | skeleton |
-| `/signup` | Alias or later wizard; current skeleton uses `/register` | planned rename/wizard |
-| `/request-reset-password` | Password reset request | planned |
-| `/set-new-password` | Password reset completion | planned |
+| `/register` | Payer signup with Phase 1 account fields | phase 1 |
+| `/signup` | Alias or later wizard; current site uses `/register` | planned rename/wizard |
+| `/confirm-email` | Email confirmation from the MailHog or later email link | phase 1 |
+| `/request-reset-password` | Password reset request | phase 1 |
+| `/set-new-password` | Password reset completion | phase 1 |
 | `/terms-of-use` | Terms | planned |
 | `/privacy-policy` | Privacy | planned |
 | `/report-bug` | Bug report | planned |
@@ -48,13 +50,13 @@ Status values:
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/account` | Current user summary | skeleton |
-| `/account/edit-profile` | Profile edit | planned |
-| `/account/change-profile-picture` | Profile photo | planned |
-| `/account/change-password` | Password change | planned |
-| `/account/students` | Learner list | planned |
-| `/account/students/add` | Add learner | planned |
-| `/account/students/[userId]` | Learner detail | planned |
+| `/account` | Current user summary. Unconfirmed users see the confirmation notice | phase 1 |
+| `/account/edit-profile` | Profile edit | phase 1 |
+| `/account/change-profile-picture` | Profile photo | phase 1 |
+| `/account/change-password` | Password change | phase 1 |
+| `/account/students` | Learner list | phase 1 |
+| `/account/students/add` | Add learner | phase 1 |
+| `/account/students/[userId]` | Learner detail, edit, and delete | phase 1 |
 | `/payer-dashboard` | Payer home | planned |
 | `/payer-dashboard/courses` | Courses | planned |
 | `/payer-dashboard/workshops` | Workshops | planned |
@@ -121,9 +123,21 @@ Web:
 - `POST /api/auth/register`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
+- `POST /api/auth/confirm-email`
+- `POST /api/auth/resend-confirmation`
+- `POST /api/auth/request-password-reset`
+- `POST /api/auth/reset-password`
+- `POST /api/auth/change-password`
+- `GET` and `PUT /api/account/profile`
+- `GET` and `POST /api/account/photo`
+- `GET` and `POST /api/account/learners`
+- `GET`, `PUT`, and `DELETE /api/account/learners/[learnerId]`
+- `GET /api/locations/countries`
+- `GET /api/locations/countries/[countryCode]/provinces`
+- `GET /api/locations/countries/[countryCode]/provinces/[provinceCode]/cities`
 
 Admin:
 
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
-- `GET /api/admin/[...path]` proxy, currently used for `tutors`
+- `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` on `/api/admin/[...path]`, currently used for `tutors`

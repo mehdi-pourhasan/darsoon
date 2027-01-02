@@ -1,8 +1,10 @@
 import "server-only";
 
-import { API_AUTH_ME_PATH } from "@darsikhoon/frontend-shared/constants/api/auth-me-path";
-import { HTTP_STATUS_UNAUTHORIZED } from "@darsikhoon/frontend-shared/constants/http/status-unauthorized";
-import { UNAUTHORIZED_ERROR } from "@darsikhoon/frontend-shared/constants/http/unauthorized-error";
+import { API_AUTH_ME_PATH } from "@darsikhoon/frontend-shared/constants/api";
+import {
+  HTTP_STATUS_UNAUTHORIZED,
+  UNAUTHORIZED_ERROR,
+} from "@darsikhoon/frontend-shared/constants/http";
 import { jsonError } from "@darsikhoon/frontend-shared/lib/bff/json-error";
 import { textResponse } from "@darsikhoon/frontend-shared/lib/bff/text-response";
 import { requestApi } from "@darsikhoon/frontend-shared/lib/http/request-api";

@@ -17,7 +17,8 @@
 - **BFF**: Next.js route handlers that keep API cookies off the browser.
 - **IFileStorage**: Upload abstraction. Local disk now, cloud later.
 - **Single source of truth**: Product data lives in PostgreSQL through the .NET API. Next, URL, and client UI state do not become a second copy of that data.
-- **pnpm**: Root workspace package manager. It owns `pnpm-lock.yaml` and installs `apps/web`, `apps/admin`, and `packages/frontend-shared`.
+- **pnpm**: Root workspace package manager. It owns `pnpm-lock.yaml` and installs `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui`.
 - **Nx**: Monorepo task runner. It runs app and package scripts, caches eligible tasks, and can build or test the .NET projects.
-- **Workspace**: The root pnpm install that treats `apps/web`, `apps/admin`, and `packages/frontend-shared` as packages.
+- **Workspace**: The root pnpm install that treats `apps/web`, `apps/admin`, `packages/frontend-shared`, and `packages/ui` as packages.
 - **frontend-shared**: Workspace package `@darsikhoon/frontend-shared`. It holds public helpers used by both Next apps.
+- **ui**: Workspace package `@darsikhoon/ui`. It holds shared form and button wrappers used by both Next apps.

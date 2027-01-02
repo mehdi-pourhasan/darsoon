@@ -1,64 +1,87 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { ACCOUNT_PATH } from "@/constants/routes/account-path";
-import { BFF_REGISTER_PATH } from "@/constants/routes/bff-register-path";
-import { PAYER_ROLE } from "@/constants/roles/payer-role";
-import { TUTOR_ROLE } from "@/constants/roles/tutor-role";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { ACCOUNT_PATH, BFF_REGISTER_PATH } from "@/constants/routes";
+import {
+  HOW_HEARD_ADVERTISEMENT,
+  HOW_HEARD_FRIEND,
+  HOW_HEARD_OTHER,
+  HOW_HEARD_SEARCH,
+  HOW_HEARD_SOCIAL,
+} from "@/constants/how-heard";
+import { AddressFields } from "@/features/user/components/address-fields";
 import { useAuthForm } from "@darsikhoon/frontend-shared/features/user/hooks/use-auth-form";
-import { registerSchema } from "@/models/auth";
+import { Button } from "@darsikhoon/ui/button/button";
+import { Field } from "@darsikhoon/ui/field/field";
+import { Input } from "@darsikhoon/ui/input/input";
+import { Select } from "@darsikhoon/ui/select/select";
+import type { RegisterFormProps } from "@/models/register-form";
 
-export function RegisterForm() {
+export function RegisterForm({ countries }: RegisterFormProps) {
   const t = useTranslations();
-  const [state, formAction, pending] = useAuthForm(BFF_REGISTER_PATH, registerSchema, ACCOUNT_PATH);
+  const locale = useLocale();
+  const [countryCode, setCountryCode] = useState("");
+  const [provinceCode, setProvinceCode] = useState("");
+  const [cityCode, setCityCode] = useState("");
+  const [state, formAction, pending] = useAuthForm(BFF_REGISTER_PATH, ACCOUNT_PATH);
 
   return (
     <form
       action={formAction}
+      noValidate
       className="flex max-w-md flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
     >
-      <label className="flex flex-col gap-1 text-sm">
-        {t("displayName")}
-        <input
-          name="displayName"
-          required
-          className="rounded-lg border border-stone-300 px-3 py-2"
+      <Field label={t("firstName")}>
+        <Input name="firstName" type="text" defaultValue="" disabled={false} />
+      </Field>
+      <Field label={t("lastName")}>
+        <Input name="lastName" type="text" defaultValue="" disabled={false} />
+      </Field>
+      <Field label={t("email")}>
+        <Input name="email" type="email" defaultValue="" disabled={false} />
+      </Field>
+      <Field label={t("password")}>
+        <Input name="password" type="password" defaultValue="" disabled={false} />
+      </Field>
+      <Field label={t("phone")}>
+        <Input name="phone" type="text" defaultValue="" disabled={false} />
+      </Field>
+      <Field label={t("birthDate")}>
+        <Input name="birthDate" type="date" defaultValue="" disabled={false} />
+      </Field>
+      <AddressFields
+        countries={countries}
+        locale={locale}
+        countryCode={countryCode}
+        provinceCode={provinceCode}
+        cityCode={cityCode}
+        addressLine=""
+        onCountryChange={setCountryCode}
+        onProvinceChange={setProvinceCode}
+        onCityChange={setCityCode}
+      />
+      <Field label={t("howHeard")}>
+        <Select
+          name="howHeard"
+          defaultValue={HOW_HEARD_FRIEND}
+          disabled={false}
+          options={[
+            { value: HOW_HEARD_FRIEND, label: t("howHeardFriend") },
+            { value: HOW_HEARD_SEARCH, label: t("howHeardSearch") },
+            { value: HOW_HEARD_SOCIAL, label: t("howHeardSocial") },
+            { value: HOW_HEARD_ADVERTISEMENT, label: t("howHeardAdvertisement") },
+            { value: HOW_HEARD_OTHER, label: t("howHeardOther") },
+          ]}
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("email")}
-        <input
-          name="email"
-          type="email"
-          required
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("password")}
-        <input
-          name="password"
-          type="password"
-          required
-          minLength={8}
-          className="rounded-lg border border-stone-300 px-3 py-2"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        {t("role")}
-        <select name="role" className="rounded-lg border border-stone-300 px-3 py-2">
-          <option value={PAYER_ROLE}>{t("rolePayer")}</option>
-          <option value={TUTOR_ROLE}>{t("roleTutor")}</option>
-        </select>
-      </label>
+      </Field>
+      <Field label={t("referralCode")}>
+        <Input name="referralCode" type="text" defaultValue="" disabled={false} />
+      </Field>
       {state.error ? <p className="text-sm text-red-700">{state.error}</p> : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-full bg-teal-800 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" disabled={pending} onClick={null}>
         {t("submitRegister")}
-      </button>
+      </Button>
     </form>
   );
 }

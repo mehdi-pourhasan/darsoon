@@ -3,7 +3,7 @@
 import { Refine } from "@refinedev/core";
 import dataProvider from "@refinedev/simple-rest";
 import routerProvider from "@refinedev/nextjs-router";
-import { BFF_ADMIN_PATH } from "@/constants/routes/bff-admin-path";
+import { BFF_ADMIN_PATH } from "@/constants/routes";
 
 export function AdminProviders({ children }: { children: React.ReactNode }) {
   return (

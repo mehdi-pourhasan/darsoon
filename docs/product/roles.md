@@ -27,7 +27,7 @@ A learner attends class. The payer account owns the learner records.
 
 A payer may also be the learner.
 
-Learners do not need a separate login in the current model.
+Learners do not need a separate login in the current model. A learner record stores first name, last name, birth date, and phone.
 
 ## Tutor
 
@@ -47,7 +47,7 @@ Cannot:
 - Buy packages as a tutor unless the same person also has a payer account
 - Receive direct off-platform payment from a payer as the official purchase path
 
-Phase 0 lets a user register as `Tutor`. That creates the Identity role only. Public profile, application review, and tutor dashboard come later.
+Public registration no longer creates a `Tutor`. Tutor application, documents, identity review, public profile, and tutor dashboard come later.
 
 ## Admin
 
@@ -65,9 +65,10 @@ Seeded local admin:
 - Email: `admin@darsikhoon.local`
 - Password: `ChangeMe_Admin_123!`
 
-## Phase 0 actual behavior
+## Current behavior
 
-- Register accepts `Payer` or `Tutor`. Any other role becomes `Payer`.
-- Register signs the user in immediately and marks email as confirmed.
+- Public register creates a `Payer`.
+- Register signs the user in and leaves email unconfirmed.
+- Protected account, learner, photo, password-change, and file routes stay closed until confirmation.
 - Admin login on `apps/admin` succeeds only when `/api/auth/me` includes `Admin`.
 - Web login does not require a specific role.

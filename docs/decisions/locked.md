@@ -45,9 +45,16 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q42 | All vendored skills live under `.agents/skills/`, grouped as `next`, `vercel`, and `dotnet`. Cursor discovers them there recursively. |
 | Q43 | New or changed Next.js features follow vendored `nextjs-app-architecture`, adapted to the BFF and .NET API. SOLID, DRY, and single source of truth are required development rules. |
 | Q44 | Frontend package manager is pnpm. The root workspace owns `pnpm-lock.yaml`. Per-app `package-lock.json` files are removed. |
-| Q45 | Nx is the monorepo task runner for `web`, `admin`, and the .NET projects. |
+| Q45 | Nx is the monorepo task runner for `web`, `admin`, `frontend-shared`, `ui`, and the .NET projects. |
 | Q46 | Local Next apps stay on the host. Docker Compose runs Postgres, MailHog, and the API. |
-| Q47 | Public frontend helpers used by both Next apps live in `@darsikhoon/frontend-shared`. App cookies, BFF forwarding, UI, messages, and Next route files stay in each app. Vercel Root Directory stays per app. |
+| Q47 | Public frontend helpers used by both Next apps live in `@darsikhoon/frontend-shared`. Shared form and button wrappers live in `@darsikhoon/ui`. App cookies, BFF forwarding, app-specific UI, messages, and Next route files stay in each app. Vercel Root Directory stays per app. |
+| Q48 | Phase 1 public registration creates a regular user account with role `Payer`. Tutor signup, documents, and identity review belong to a later tutor phase. |
+| Q49 | Before email confirmation, a visitor can use public pages and the web login and register links. Protected account flows stay closed. `apps/admin` stays a separate app and still requires role `Admin`. |
+| Q50 | An address uses cascading searchable country, province, and city selects, then a free-text address. The API owns the location lists. Next does not keep a second copy of that geography. |
+| Q51 | The paying account owns first name, last name, email, password, phone, birth date, address, how they heard about Darsikhoon, optional referral, and membership date. Membership date is written by the system. |
+| Q52 | A learner owns first name, last name, birth date, and phone. A learner has no password. Subject interests wait until the Phase 2 catalog exists. |
+| Q53 | Frontend projects do not validate user input. All validation lives in the .NET API. A frontend validation rule needs an explanation and approval first. |
+| Q54 | Shared UI wrappers live in `@darsikhoon/ui` and use HTML plus Tailwind. The first set covers only the controls current screens already use. Later screens add more wrappers when needed. |
 
 ## Content correction after Q1/Q11
 
