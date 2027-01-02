@@ -1,18 +1,20 @@
 import "server-only";
 
-import type { ZodType } from "zod";
-import { API_UNAVAILABLE_ERROR } from "../../constants/http/api-unavailable-error";
-import { HTTP_STATUS_BAD_GATEWAY } from "../../constants/http/status-bad-gateway";
-import { INVALID_API_PAYLOAD_ERROR } from "../../constants/http/invalid-api-payload-error";
+import {
+  API_UNAVAILABLE_ERROR,
+  HTTP_STATUS_BAD_GATEWAY,
+  INVALID_API_PAYLOAD_ERROR,
+} from "../../constants/http";
 import { requestApi } from "./request-api";
 import { parseJsonText } from "../../utils/parse-json-text";
-import { apiErrorSchema } from "../../models/api-error";
+import { readApiError } from "../../utils/read-api-error";
 import type { ApiJsonResult } from "../../models/api-json-result";
 import type { ApiRequestInput } from "../../models/api-request-input";
+import type { PayloadMapper } from "../../models/payload-mapper";
 
 export async function requestApiJson<T>(
   input: ApiRequestInput,
-  schema: ZodType<T>,
+  mapPayload: PayloadMapper<T>,
 ): Promise<ApiJsonResult<T>> {
   const result = await requestApi(input);
   if (!result.ok) return result;
@@ -20,20 +22,16 @@ export async function requestApiJson<T>(
   const payload = parseJsonText(result.body);
 
   if (result.status < 200 || result.status >= 300) {
-    const errorBody = apiErrorSchema.safeParse(payload);
-    const error =
-      errorBody.success && errorBody.data.error !== null
-        ? errorBody.data.error
-        : API_UNAVAILABLE_ERROR;
+    const error = readApiError(payload);
     return {
       ok: false,
       status: result.status,
-      error,
+      error: error === null ? API_UNAVAILABLE_ERROR : error,
     };
   }
 
-  const parsed = schema.safeParse(payload);
-  if (!parsed.success) {
+  const mapped = mapPayload(payload);
+  if (mapped === null) {
     return {
       ok: false,
       status: HTTP_STATUS_BAD_GATEWAY,
@@ -44,7 +42,7 @@ export async function requestApiJson<T>(
   return {
     ok: true,
     status: result.status,
-    data: parsed.data,
+    data: mapped,
     setCookie: result.setCookie,
   };
 }

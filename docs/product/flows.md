@@ -1,6 +1,6 @@
 # User flows
 
-These flows describe the target product. Phase 0 implements only a thin slice: home, empty tutors, empty workshops, login, register, account, admin login, admin empty dashboard.
+These flows describe the target product. Current code implements home, empty tutors, empty workshops, Phase 1 auth and profile, admin login, and the admin empty dashboard. Catalog, intro, dashboards, blog, and workshops stay later.
 
 ## Discover a tutor
 
@@ -24,12 +24,13 @@ Target:
 7. Password reset uses an email link.
 8. Google login is a later addition.
 
-Phase 0:
+Current code:
 
-1. `/register` collects display name, email, password, and role `Payer` or `Tutor`.
-2. API creates the user, assigns the role, signs in, and sends a MailHog welcome email.
-3. `/login` signs in with email and password.
-4. `/account` shows display name, email, and roles.
+1. `/register` collects first name, last name, email, password, phone, birth date, cascading address, how heard, and optional referral.
+2. API creates a `Payer`, signs in, leaves email unconfirmed, and sends a MailHog confirmation email.
+3. `/login` signs in with email and password even before confirmation.
+4. Until confirmation, `/account` shows the confirmation notice. After confirmation, the payer can edit the profile, upload a photo, change the password, and manage learners.
+5. `/request-reset-password` and `/set-new-password` complete a MailHog reset.
 
 ## Intro meeting
 
@@ -81,7 +82,7 @@ Future payment rails: rial, PayPal, and crypto. The gateway is not chosen in Pha
 3. Submission is not an interview invitation.
 4. After acceptance: onboarding, profile edit, photo/video, text, availability.
 
-Phase 0 register-as-tutor is only an Identity shortcut for skeleton testing.
+Public register no longer offers a Tutor role.
 
 ## Payer dashboard
 

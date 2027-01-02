@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { locale as rootLocale } from "next/root-params";
-import { LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes/login-path";
-import { ADMIN_ROLE } from "@/constants/roles/admin-role";
+import { LOGIN_PATH } from "@darsikhoon/frontend-shared/constants/routes";
+import { ADMIN_ROLE } from "@/constants/roles";
 import { CurrentUserLoadStatus } from "@darsikhoon/frontend-shared/models/current-user-load-status";
 import { TutorReviewList } from "@/features/dashboard/components/tutor-review-list";
 import { AdminLogoutButton } from "@/features/user/components/admin-logout-button";

@@ -11,6 +11,8 @@
 
 `.vscode/settings.json` hides every `bin` and `obj` folder from the Cursor/VS Code file explorer, search, and file watcher. The folders still exist on disk after `dotnet build` or `dotnet test`. Reload the window if they stay visible.
 
+The same file points DotRush at `apps/api/Darsikhoon.slnx`, so C# go-to-definition and find-references load the API solution from the repo root. Install the DotRush extension. If the .NET 10 SDK is not in the default Program Files location, set the user setting `dotrush.roslyn.dotnetSdkDirectory` to that SDK folder. Reload the window after installing DotRush or changing those settings.
+
 Official formatting stays on the CLI: `pnpm nx format:write` and `pnpm nx format:check --all`. Workspace settings do not pin an editor formatter extension.
 
 ## First-time setup
@@ -132,8 +134,9 @@ pnpm --filter admin exec eslint --fix
 - http://localhost:5001/health should return healthy
 - Web home should show درسخون
 - Admin login should open the empty dashboard with the seed admin
-- Register/login mail appears in MailHog
-- The web account page should show the signed-in user while the API is up
+- Register confirmation mail and password-reset mail appear in MailHog
+- An unconfirmed user can open public pages and `/account`, and cannot open learner or profile-edit flows
+- After confirmation, the web account page should show the signed-in user while the API is up
 
 These checks were last run on the pnpm/Nx daily stack: Compose plus `pnpm nx dev web` and `pnpm nx dev admin`. Format and official lint were also rechecked with `pnpm nx format:check --all`, `pnpm nx lint web`, `pnpm nx lint admin`, and `pnpm nx lint frontend-shared`.
 

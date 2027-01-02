@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
-import { RegisterForm } from "@/features/user/components/register-form";
+import { RegisterPanel, RegisterPanelSkeleton } from "@/features/user/components/register-panel";
 
 async function RegisterHeading() {
   const t = await getTranslations();
@@ -13,7 +13,9 @@ export default function RegisterPage() {
       <Suspense fallback={null}>
         <RegisterHeading />
       </Suspense>
-      <RegisterForm />
+      <Suspense fallback={<RegisterPanelSkeleton />}>
+        <RegisterPanel />
+      </Suspense>
     </main>
   );
 }

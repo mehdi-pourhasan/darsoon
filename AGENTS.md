@@ -27,8 +27,9 @@ These rules apply to every later development stage.
 - Apply SOLID as module boundaries: pages compose, features own reads, API owns business rules, Next depends on API contracts.
 - Keep one source of truth. Product data lives in PostgreSQL through the .NET API. Do not mirror it into a client store.
 - Keep DRY. Public helpers used by both Next apps live in `@darsikhoon/frontend-shared`. App UI, messages, session cookies, and Next route files stay in that app. Price and tax math stay in .NET.
-- Types and schemas live in `models/`, never inline in components, routes, or pages. Shared models live in the frontend package. App-only models stay in that app's `src/models/`. See `docs/architecture/frontend-rules.md`.
-- Shared constants live in `constants/` concern folders, one constant per file. Constants used by both apps live in the frontend package. App-only constants stay in that app. TypeScript `as` assertions, including `as const`, are forbidden. Optional properties are forbidden; a value is present or `null`.
+- Types live in `models/`, never inline in components, routes, or pages. Shared models live in the frontend package. App-only models stay in that app's `src/models/`. See `docs/architecture/frontend-rules.md`.
+- Frontend projects do not validate user input. Forms, BFF routes, and client helpers forward the submitted payload. All validation lives in the .NET API. A frontend validation rule is allowed only after it is explained and approved.
+- Shared constants live in `constants/`, one file per concern such as `routes.ts` or `api.ts`. Constants used by both apps live in the frontend package. App-only constants stay in that app. TypeScript `as` assertions, including `as const`, are forbidden. Optional properties are forbidden; a value is present or `null`.
 - Use `next/root-params` for the locale in `i18n/request.ts`. Do not call `setRequestLocale`, which is deprecated.
 
 Skills:

@@ -23,7 +23,9 @@ export async function LocaleDocument({
     <html lang={locale} dir={locale === routing.defaultLocale ? "rtl" : "ltr"}>
       <body className={`${vazirmatn.variable} min-h-full antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <SiteHeader />
+          <Suspense fallback={null}>
+            <SiteHeader />
+          </Suspense>
           <Suspense fallback={null}>{children}</Suspense>
         </NextIntlClientProvider>
       </body>

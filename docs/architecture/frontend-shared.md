@@ -15,11 +15,11 @@ Web and admin used to keep byte-identical copies of public helpers. The current 
 Shared:
 
 - `src/utils/` JSON helpers
-- `src/lib/http/` API and BFF JSON helpers
+- `src/lib/http/` API and BFF JSON helpers, including `requestApiBytes` and `sendBffJson`
 - `src/lib/bff/json-error.ts` and `text-response.ts`
 - `src/lib/session/encode-session.ts` and `api-auth-cookie.ts`
-- shared models, including `models/login.ts`
-- constants that both apps use: API auth paths, default API URL, API auth cookie name, session cookie options, Vazirmatn, HTTP status and error strings, JSON content type, BFF login/logout paths, login page path
+- shared models, including `models/user.ts` and `models/location.ts`
+- constants that both apps use: API auth paths, default API URL, API auth cookie name, session cookie options, Vazirmatn, HTTP status and error strings including 204, JSON content type, BFF login/logout paths, login page path
 - `src/i18n/routing.ts` and `src/i18n/navigation.ts`
 - `src/features/user/hooks/use-auth-form.ts`
 - `next-config.mjs`, imported as `@darsikhoon/frontend-shared/next-config`
@@ -45,7 +45,7 @@ Package `exports` map each subpath to the TypeScript source file. That map is th
 
 - Each app declares `"@darsikhoon/frontend-shared": "workspace:*"`. pnpm links the local folder and never looks for the package in a registry.
 - `next`, `next-intl`, and `react` are peer dependencies, because the app that uses the package owns them.
-- `zod` and `server-only` are normal dependencies.
+- `server-only` is a normal dependency. Frontend packages do not depend on a validation library.
 - Every version comes from the `catalog` in `pnpm-workspace.yaml`. The package and both apps must resolve to the same copy of `react` and `next`, and one version source keeps that true.
 
 ## Workspace config

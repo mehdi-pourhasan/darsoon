@@ -1,0 +1,10 @@
+export const API_AUTH_REGISTER_PATH = "/api/auth/register";
+export const API_AUTH_CONFIRM_EMAIL_PATH = "/api/auth/confirm-email";
+export const API_AUTH_RESEND_CONFIRMATION_PATH = "/api/auth/resend-confirmation";
+export const API_AUTH_REQUEST_RESET_PATH = "/api/auth/request-password-reset";
+export const API_AUTH_RESET_PASSWORD_PATH = "/api/auth/reset-password";
+export const API_AUTH_CHANGE_PASSWORD_PATH = "/api/auth/change-password";
+export const API_ACCOUNT_PROFILE_PATH = "/api/account/profile";
+export const API_ACCOUNT_PHOTO_PATH = "/api/account/photo";
+export const API_ACCOUNT_LEARNERS_PATH = "/api/account/learners";
+export const API_LOCATIONS_COUNTRIES_PATH = "/api/locations/countries";

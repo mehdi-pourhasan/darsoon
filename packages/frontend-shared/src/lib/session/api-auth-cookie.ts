@@ -1,4 +1,4 @@
-import { API_AUTH_COOKIE } from "../../constants/cookies/api-auth-cookie";
+import { API_AUTH_COOKIE } from "../../constants/cookies";
 
 export function apiAuthCookieHeader(setCookieHeaders: string[]) {
   const pairs = setCookieHeaders

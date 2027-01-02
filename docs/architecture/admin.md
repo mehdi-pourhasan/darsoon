@@ -25,7 +25,8 @@ No Clerk. Refine is headless. UI is custom.
 ## Structure
 
 - Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
-- Admin-only constants: `src/constants/<concern>/`, one constant per file
+- Admin-only constants: `src/constants/`, one file per concern
+- Admin login forwards credentials to the API. The API owns validation.
 - Admin-only types: `src/models/`, one concern per file
 - Session cookie: `src/lib/session/admin-session.ts`
 - Login, logout, and admin proxy: `src/lib/bff/`

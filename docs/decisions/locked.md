@@ -53,6 +53,7 @@ These answers closed the planning grill. Later changes need an explicit new deci
 | Q50 | An address uses cascading searchable country, province, and city selects, then a free-text address. The API owns the location lists. Next does not keep a second copy of that geography. |
 | Q51 | The paying account owns first name, last name, email, password, phone, birth date, address, how they heard about Darsikhoon, optional referral, and membership date. Membership date is written by the system. |
 | Q52 | A learner owns first name, last name, birth date, and phone. A learner has no password. Subject interests wait until the Phase 2 catalog exists. |
+| Q53 | Frontend projects do not validate user input. All validation lives in the .NET API. A frontend validation rule needs an explanation and approval first. |
 
 ## Content correction after Q1/Q11
 

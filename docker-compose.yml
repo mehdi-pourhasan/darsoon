@@ -34,6 +34,7 @@ services:
       Smtp__Port: 1025
       Seed__AdminEmail: admin@darsikhoon.local
       Seed__AdminPassword: ChangeMe_Admin_123!
+      Web__PublicBaseUrl: http://localhost:3000
     ports:
       - "5001:8080"
     volumes:

@@ -6,15 +6,10 @@ All writes go through the API. Next BFF proxies authenticated browser calls.
 
 ## Auth and profile
 
-- Email confirmation
-- Request password reset
-- Set new password
-- Change password
-- Update profile
-- Upload profile photo
+Phase 1 shipped confirmation, reset, change password, profile, photo, learner CRUD, and location lists. Remaining:
+
 - Google login later
-- Payer learner CRUD
-- Country, province, and city lists for address selects
+- Fuller location lists outside Iran
 
 ## Catalog
 

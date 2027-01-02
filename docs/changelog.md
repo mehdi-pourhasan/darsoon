@@ -1,5 +1,23 @@
 # Changelog
 
+## 2027-01-02 — review fixes for Phase 1 frontend and API models
+
+- Split combined C# records so each request, DTO, and HTTP contract lives in its own file.
+- Removed frontend input validation from web, admin, and the shared package. Forms and BFF routes forward the submitted payload. The API remains the only validation owner.
+- Grouped constants into one file per concern. Cleaned API request helpers, split user queries, and replaced the address controls with a searchable combobox.
+- Locked the no-frontend-validation rule in `AGENTS.md`, `docs/architecture/frontend-rules.md`, and `docs/decisions/locked.md`.
+
+## 2027-01-02 — DotRush loads the API solution
+
+- Pointed workspace DotRush settings at `apps/api/Darsikhoon.slnx` so C# navigation works from the repo root.
+- Documented the editor setting in `implement.md` and `docs/operations/local-development.md`.
+
+## 2026-12-29 — Phase 1 auth and profile
+
+- Implemented Phase 1 on `feature/auth-profile`: payer signup, email confirmation, password reset, change password, account profile, profile photo, learner CRUD, and API-owned location lists.
+- Public registration now always creates a `Payer`. Unconfirmed users can use public pages and web login, and protected account flows stay closed until confirmation.
+- Updated the current API, auth, data model, web routes, and Phase 1 docs for review. The feature branch is not merged to `main`.
+
 ## 2026-12-29 — align workspace docs and Phase 1 decisions
 
 - Brought architecture, ADR 0003, Q45, Vercel notes, and local lint notes in line with the root ESLint config, TypeScript base, and Nx project `frontend-shared`.

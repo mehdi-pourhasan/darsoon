@@ -26,19 +26,25 @@ Path: `apps/web`
 - `/` home skeleton
 - `/tutors` empty state
 - `/workshops` empty state
-- `/login`, `/register`
+- `/login`
+- `/register` with the Phase 1 payer fields and cascading address selects
+- `/confirm-email`, `/request-reset-password`, `/set-new-password`
+- `/account`, `/account/edit-profile`, `/account/change-profile-picture`, `/account/change-password`
+- `/account/students`, `/account/students/add`, `/account/students/[userId]`
 - `/account` streams the current user behind Suspense. Cookie and API reads live in `src/features/user/`. `export const instant = false` is not used.
 
-Pages stay synchronous. Layout composes `LocaleDocument`. Feature folders own the reads. Layout wraps children in `Suspense` because Cache Components require a boundary around dynamic reads.
+Pages stay synchronous. Layout composes `LocaleDocument`. Feature folders own the reads. Layout wraps `SiteHeader` and children in `Suspense` because Cache Components require a boundary around dynamic reads. Request-time account panels call `await io()` from `next/cache` before translations or cookie reads. Unconfirmed users can open `/account`, but the other account flows stay closed until the email is confirmed.
 
 ## Structure
 
 - Shared public helpers: `@darsikhoon/frontend-shared`. See [`frontend-shared.md`](frontend-shared.md).
-- Web-only constants: `src/constants/<concern>/`, one constant per file
-- Web-only types and Zod schemas: `src/models/`, one concern per file
+- Web-only constants: `src/constants/`, one file per concern
+- Web-only types: `src/models/`, one concern per file
+- Forms and BFF routes do not validate input. The API owns validation.
 - Session cookie: `src/lib/session/web-session.ts`
 - BFF forwarding: `src/lib/bff/`
 - User reads, forms, and account UI: `src/features/user/`
+- Server reads are split by concern: `user-queries.ts`, `account-queries.ts`, `learner-queries.ts`, and `location-queries.ts`
 - Locale request loading: `src/i18n/request.ts`
 
 ## BFF
@@ -51,7 +57,7 @@ Session cookie helpers:
 - Stores the raw Cookie header as base64url in the Next httpOnly cookie
 - `API_INTERNAL_URL` defaults to `http://localhost:5001`
 
-Browser forms post to `/api/auth/*`, never directly to the API. Route handlers stay thin and call `src/lib/bff/`.
+Browser forms post to `/api/auth/*`, `/api/account/*`, and read `/api/locations/*`. They never call the API directly. Route handlers stay thin and call `src/lib/bff/`. Photo download is `GET /api/account/photo`. Shared `textResponse` returns a body-less 204.
 
 ## UI notes
 

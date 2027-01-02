@@ -1,6 +1,6 @@
 # Darsikhoon
 
-Runnable Phase 0 skeleton for the Darsikhoon tutoring marketplace.
+Darsikhoon tutoring marketplace. `main` holds the Phase 0 skeleton. Phase 1 auth and profile is on `feature/auth-profile`.
 
 Read `implement.md` before changing architecture. The full written map is `docs/README.md`.
 

@@ -71,6 +71,7 @@ darsoon/
 
 - DTOs, not entities, on the API boundary
 - FluentValidation and ProblemDetails
+- All input validation lives in the .NET API. Frontend projects forward payloads and display API errors.
 - `DateTimeOffset` for timestamps
 - Price and tax math only in .NET
 - User uploads never go in `public/` or git

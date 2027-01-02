@@ -44,16 +44,20 @@ The earlier plan sketched Infrastructure -> Application, Domain. The shipped ske
 - CORS allows `http://localhost:3000` and `http://localhost:3001` with credentials
 - Cookie auth returns 401/403 instead of redirecting to a login page
 - Development maps OpenAPI and Scalar
-- Non-testing environments migrate and seed Identity
-- Testing uses InMemory database and skips seed
+- Relational environments migrate and seed locations and roles
+- Non-testing environments also seed the local admin
+- Testing uses an InMemory database, still seeds roles and locations, and skips the admin user
 - Unhandled exceptions become ProblemDetails
 - Validation exceptions become ValidationProblemDetails
 
 ## Current modules
 
 - Health
-- Auth: register, login, logout, me
-- Files: authenticated upload
+- Auth: register, login, logout, me, confirm email, resend confirmation, request password reset, reset password, change password
+- Account: profile and photo
+- Learners: payer-owned CRUD
+- Locations: countries, provinces, cities
+- Files: upload after confirmed email
 - Admin: empty tutor list
 
 ## Conventions for later work
